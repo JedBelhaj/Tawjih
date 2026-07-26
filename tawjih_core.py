@@ -33,6 +33,7 @@ def find_file(filenames):
 MASTER_DB_FILE = find_file(["tawjih_2026_master_database.csv", "master_db.csv"])
 FORMULAS_FILE = find_file(["formulas.csv", "formulas_normalized.csv"])
 LEGEND_FILE = find_file(["subject_legend.csv", "subjects.csv"])
+INSTITUTION_GOVERNORATE_FILE = find_file(["institution_governorate.csv"])
 
 LAST_SCORE_YEAR = 2025
 BAC_CODE = "INFO"
@@ -61,6 +62,20 @@ def load_datasets():
     if master_df is not None and "university" in master_df.columns:
         master_df["university"] = master_df["university"].apply(normalize_university)
     return master_df, formulas_df, legend_df
+
+
+def load_institution_governorates():
+    """institution -> governorate lookup for the geographic bonus (see
+    GEOGRAPHIC BONUS section below). Built by
+    pipeline/derive_institution_governorate.py; returns None if that file
+    hasn't been generated/adopted into data/ yet, in which case the
+    geographic bonus simply doesn't apply to anything (fails open to "no
+    bonus", never to a wrong bonus)."""
+    if not INSTITUTION_GOVERNORATE_FILE:
+        return None
+    df = pd.read_csv(INSTITUTION_GOVERNORATE_FILE, encoding="utf-8-sig")
+    df["institution"] = df["institution"].astype(str).str.strip()
+    return df
 
 
 # Subject metadata (native name + label) — fallback table plus anything
@@ -139,6 +154,189 @@ OPTIONAL_LANGUAGE_SUBJECTS = {"ALL", "ESP", "IT"}
 STUDENT_OPTIONAL_SUBJECTS = {"ESP"}
 
 
+# =====================================================================
+# GEOGRAPHIC BONUS (التنفيل الجغرافي, +7%)
+# =====================================================================
+# Real rule (per tawjih.tn / orientationtunisie.tn): a student gets +7% on
+# their score for a program if that program's institution is in the
+# student's home governorate (the governorate of the lycée where they sat
+# the bac). If the specialization isn't offered there, they still get the
+# bonus by requesting it at the nearest governorate that does offer it.
+# Exempt programs (medicine, engineering-prep, applied ed-science, single-
+# institution-nationwide programs) are already flagged via the source
+# data's has_geographic_bonus column — nothing to derive there.
+#
+# The 24 governorates, Arabic name (as it's expected to appear inside
+# institution/university strings) -> English label for the UI.
+GOVERNORATES = {
+    "تونس": "Tunis", "أريانة": "Ariana", "بن عروس": "Ben Arous", "منوبة": "Manouba",
+    "نابل": "Nabeul", "زغوان": "Zaghouan", "بنزرت": "Bizerte", "باجة": "Béja",
+    "جندوبة": "Jendouba", "الكاف": "Kef", "سليانة": "Siliana", "القيروان": "Kairouan",
+    "القصرين": "Kasserine", "سيدي بوزيد": "Sidi Bouzid", "سوسة": "Sousse",
+    "المنستير": "Monastir", "المهدية": "Mahdia", "صفاقس": "Sfax", "قابس": "Gabès",
+    "مدنين": "Medenine", "تطاوين": "Tataouine", "قفصة": "Gafsa", "توزر": "Tozeur",
+    "قبلي": "Kebili",
+}
+
+# Governorate border graph (unordered edges), used only as a proxy for
+# "nearest governorate" when a specialization isn't offered in the
+# student's own governorate — real MES practice is based on actual
+# distance to the institution, which this project has no data for.
+# Approximate; not authoritative. Programs whose bonus eligibility relies
+# on this fallback (rather than a direct home-governorate match) are
+# flagged as approximate wherever they're surfaced to the student.
+_GOVERNORATE_BORDERS = [
+    ("تونس", "أريانة"), ("تونس", "بن عروس"), ("تونس", "منوبة"),
+    ("أريانة", "بن عروس"), ("أريانة", "منوبة"), ("أريانة", "نابل"),
+    ("بن عروس", "نابل"), ("بن عروس", "زغوان"),
+    ("منوبة", "باجة"), ("منوبة", "زغوان"), ("منوبة", "بنزرت"),
+    ("نابل", "زغوان"), ("نابل", "سوسة"),
+    ("زغوان", "سوسة"), ("زغوان", "القيروان"), ("زغوان", "باجة"), ("زغوان", "سليانة"),
+    ("بنزرت", "باجة"),
+    ("باجة", "جندوبة"), ("باجة", "الكاف"), ("باجة", "سليانة"),
+    ("جندوبة", "الكاف"),
+    ("الكاف", "سليانة"), ("الكاف", "القصرين"),
+    ("سليانة", "القيروان"), ("سليانة", "القصرين"),
+    ("القيروان", "القصرين"), ("القيروان", "سيدي بوزيد"), ("القيروان", "سوسة"), ("القيروان", "المهدية"),
+    ("القصرين", "سيدي بوزيد"), ("القصرين", "قفصة"),
+    ("سيدي بوزيد", "قفصة"), ("سيدي بوزيد", "صفاقس"), ("سيدي بوزيد", "قابس"), ("سيدي بوزيد", "المهدية"),
+    ("سوسة", "المهدية"), ("سوسة", "المنستير"),
+    ("المنستير", "المهدية"),
+    ("المهدية", "صفاقس"),
+    ("صفاقس", "قابس"), ("صفاقس", "قفصة"),
+    ("قابس", "قفصة"), ("قابس", "مدنين"),
+    ("مدنين", "تطاوين"), ("مدنين", "قبلي"),
+    ("قفصة", "توزر"), ("قفصة", "قبلي"),
+    ("توزر", "قبلي"),
+]
+
+_adjacency_sets = {gov: set() for gov in GOVERNORATES}
+for _a, _b in _GOVERNORATE_BORDERS:
+    _adjacency_sets[_a].add(_b)
+    _adjacency_sets[_b].add(_a)
+# Sorted tuples, not sets: str hashing is randomized per-process, so a plain
+# set would make BFS tie-breaks (see nearest_offering_governorate) vary
+# between runs for no good reason.
+GOVERNORATE_ADJACENCY = {gov: tuple(sorted(neighbors)) for gov, neighbors in _adjacency_sets.items()}
+
+# This student's home governorate (governorate of the lycée where they sat
+# the bac) — drives the geographic bonus. Same pattern as the ESP marks
+# above: a placeholder until the real value is filled in.
+# TODO: replace with the real home governorate.
+STUDENT_GOVERNORATE = "مدنين"
+
+
+def nearest_offering_governorate(home_governorate, offering_governorates, adjacency=None):
+    """BFS over the governorate border graph for the closest governorate
+    (by hop count) in offering_governorates to home_governorate. Returns
+    (governorate, is_exact_home_match) or (None, False) if unreachable/no
+    offerings. is_exact_home_match is True only when home_governorate
+    itself is one of the offerings (the "certain" case, per the real rule)."""
+    if adjacency is None:
+        adjacency = GOVERNORATE_ADJACENCY
+    offering_governorates = {g for g in offering_governorates if pd.notna(g)}
+    if not offering_governorates:
+        return None, False
+    if home_governorate in offering_governorates:
+        return home_governorate, True
+
+    from collections import deque
+
+    visited = {home_governorate}
+    queue = deque([home_governorate])
+    while queue:
+        current = queue.popleft()
+        for neighbor in sorted(adjacency.get(current, ())):
+            if neighbor in offering_governorates:
+                return neighbor, False
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+    return None, False
+
+
+def _governorate_series(df, institution_gov_df):
+    """Row-wise institution governorate (aligned to df's index), or all-NaN
+    if no institution->governorate mapping is available yet."""
+    if institution_gov_df is None or institution_gov_df.empty:
+        return pd.Series(pd.NA, index=df.index)
+    merged = df[["institution"]].merge(
+        institution_gov_df[["institution", "governorate"]], on="institution", how="left"
+    )
+    merged.index = df.index
+    return merged["governorate"]
+
+
+def add_geographic_bonus_columns(eligible_db_all_tracks, filtered_db, institution_gov_df,
+                                  student_governorate, group_key="program_name"):
+    """Adds `institution_governorate`, `geo_bonus_applies`, and
+    `geo_bonus_is_approximate` to filtered_db.
+
+    Rule implemented (see GEOGRAPHIC BONUS above): +7% applies if the row's
+    institution is in the student's home governorate, or — if this
+    specialization isn't offered there at all — the nearest governorate
+    (via GOVERNORATE_ADJACENCY) that does offer it. `has_geographic_bonus`
+    gates whether the rule applies to the program at all (it's the source
+    data's own exemption list); this function only decides whether *this
+    particular student* qualifies for it on *this particular row*.
+
+    "Same specialization" is approximated as same `program_name` across
+    eligible_db_all_tracks (all bac types, all institutions) — the source
+    data has no more precise grouping key, so this is an assumption, not a
+    verified mapping to the official guide's own specialization groupings.
+
+    `geo_bonus_is_approximate` is True when eligibility came from the
+    nearest-governorate fallback rather than a direct home-governorate
+    match — GOVERNORATE_ADJACENCY is a border-graph proxy for real
+    distance, so those rows are less certain and should be flagged as such
+    wherever surfaced to the student.
+    """
+    filtered_db = filtered_db.copy()
+    filtered_db["institution_governorate"] = _governorate_series(filtered_db, institution_gov_df)
+
+    if "has_geographic_bonus" in filtered_db.columns:
+        if filtered_db["has_geographic_bonus"].dtype == object:
+            eligible_flag = filtered_db["has_geographic_bonus"].astype(str).str.strip().str.lower().isin(
+                ["true", "1", "yes"]
+            )
+        else:
+            eligible_flag = filtered_db["has_geographic_bonus"] == True  # noqa: E712
+    else:
+        eligible_flag = pd.Series(False, index=filtered_db.index)
+
+    if institution_gov_df is None or institution_gov_df.empty:
+        filtered_db["geo_bonus_applies"] = False
+        filtered_db["geo_bonus_is_approximate"] = False
+        return filtered_db
+
+    all_eligible = eligible_db_all_tracks.copy()
+    all_eligible["institution_governorate"] = _governorate_series(all_eligible, institution_gov_df)
+    offering_by_group = (
+        all_eligible.dropna(subset=["institution_governorate"])
+        .groupby(group_key)["institution_governorate"]
+        .agg(lambda s: frozenset(s))
+    )
+    reference_by_group = {
+        group: nearest_offering_governorate(student_governorate, offerings)
+        for group, offerings in offering_by_group.items()
+    }
+
+    def _row_bonus(row):
+        if not eligible_flag.loc[row.name] or pd.isna(row["institution_governorate"]):
+            return False, False
+        ref = reference_by_group.get(row[group_key])
+        if ref is None or ref[0] is None:
+            return False, False
+        ref_gov, is_exact = ref
+        applies = row["institution_governorate"] == ref_gov
+        return applies, (applies and not is_exact)
+
+    bonus_results = filtered_db.apply(_row_bonus, axis=1, result_type="expand")
+    filtered_db["geo_bonus_applies"] = bonus_results[0]
+    filtered_db["geo_bonus_is_approximate"] = bonus_results[1]
+    return filtered_db
+
+
 def formula_subject_tokens(formula):
     return set(re.findall(r"[A-Za-z]+", str(formula).upper()))
 
@@ -163,7 +361,8 @@ def _row_has_score(df):
     return df["orientation_score"].fillna(0) > 0
 
 
-def prep_data(app_db, formulas_df, selected_bac_code, fallback_label_ar=None, taken_optional_subjects=None):
+def prep_data(app_db, formulas_df, selected_bac_code, fallback_label_ar=None, taken_optional_subjects=None,
+              institution_gov_df=None, student_governorate=None):
     # Filter eligible programs for the selected bac code
     if app_db["is_eligible"].dtype == object:
         eligible_mask = app_db["is_eligible"].astype(str).str.lower().isin(["true", "1", "yes"])
@@ -226,6 +425,13 @@ def prep_data(app_db, formulas_df, selected_bac_code, fallback_label_ar=None, ta
 
     filtered_db["has_own_score"] = _row_has_score(filtered_db)
     filtered_db["is_new"] = ~filtered_db["program_code"].map(program_has_any_score).fillna(False)
+
+    filtered_db = add_geographic_bonus_columns(
+        eligible_db,
+        filtered_db,
+        institution_gov_df,
+        student_governorate if student_governorate is not None else STUDENT_GOVERNORATE,
+    )
 
     return filtered_db
 

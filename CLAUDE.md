@@ -61,9 +61,49 @@ check it before starting work; it's ordered by priority.
   row gets `has_own_score=False` but `is_new=False`, and the UI shows "—"
   for score/margin rather than the 🆕 badge, since the program itself isn't
   new.
-- **Geographic bonus (+7%)**: some programs (`has_geographic_bonus`) give a
-  7% score bonus to students from certain governorates/regions. Not yet
-  validated as fully correct — see todo item 4.
+- **Geographic bonus (+7%, التنفيل الجغرافي)**: real MES rule (confirmed via
+  tawjih.tn / orientationtunisie.tn, not in any project data file) — a
+  student gets +7% on their score for a program if that program's
+  institution is in their **home governorate** (the governorate of the
+  lycée where they sat the bac); if the specialization isn't offered there
+  at all, the bonus still applies at the **nearest** governorate that does
+  offer it. Exempt programs (medicine, engineering-prep, applied
+  ed-science, single-institution-nationwide programs) are already flagged
+  via the source data's `has_geographic_bonus` column — that part needed no
+  extra work. Implemented 2026-07-26 in `tawjih_core.py`:
+  - `GOVERNORATES` (24 governorates) / `GOVERNORATE_ADJACENCY` (border
+    graph) / `STUDENT_GOVERNORATE` (this student's home governorate — a
+    placeholder like the ESP marks; TODO: fill in the real one).
+  - `nearest_offering_governorate()`: BFS over `GOVERNORATE_ADJACENCY` for
+    the closest governorate offering a given specialization. This is a
+    **known approximation** — the real rule is based on actual distance to
+    the institution, not governorate-border hop count, and this project has
+    no distance data to do better. Rows where eligibility came from this
+    fallback (rather than a direct home-governorate match) are flagged
+    `geo_bonus_is_approximate=True` and surfaced as "✅ (approx.)" in the UI
+    rather than a plain "✅".
+  - `add_geographic_bonus_columns()` (called from `prep_data()`): groups
+    programs by `program_name` to figure out which governorates offer a
+    given specialization. **Assumption, not verified**: `program_name` is
+    used as the "same specialization across institutions" key since the
+    source data has no more precise grouping column.
+  - Institution locations aren't in any source data (checked both the
+    master DB and `raw/guide_2026_tp.pdf` — neither has a governorate
+    field, only free-text institution names like "...بصفاقس"). Derived via
+    `pipeline/derive_institution_governorate.py`, which pattern-matches
+    institution names against governorate names (high confidence) and a
+    hand-compiled list of secondary city/delegation names (medium
+    confidence, flagged `needs_review=True` — not cross-checked against an
+    official delegation list). **Not yet run/adopted**: the app looks for
+    `data/institution_governorate.csv` (via
+    `load_institution_governorates()`) and fails open (bonus applies to
+    nothing, never crashes, never guesses) if it's missing — run the
+    pipeline script, review `needs_review` rows, then copy the reviewed
+    output to `data/institution_governorate.csv` yourself, same adoption
+    pattern as the PDF-correction pipeline (see below).
+  - The UI's "Your Score" column is the bonus-*inclusive* effective score
+    (`T_score * 1.07` where the bonus applies) — that's what actually gets
+    compared against the cutoff, not the raw formula score.
 - **Rank**: the national system doesn't admit purely by "score >= cutoff" —
   it ranks all students within a bac track by score and fills programs by
   rank order until seats run out, respecting each student's preference list.
@@ -99,6 +139,11 @@ check it before starting work; it's ordered by priority.
   STI, Ec) to human-readable French subject names.
 - `fiche_details.csv`: extended per-program detail sheets, linked via
   `fiche_id`.
+- `institution_governorate.csv` (not yet adopted): `institution, university,
+  governorate, match_method, needs_review` — derived by
+  `pipeline/derive_institution_governorate.py`, drives the geographic bonus
+  (see Domain concepts above). Doesn't exist in `data/` yet; until it's
+  generated and adopted, the geographic bonus applies to nothing.
 - `analyze_data.py`: read-only EDA/consistency-check script (fiche_id
   overlap, formula token coverage, bac_code<->bac_type mapping, score
   sentinel checks). Run it (`python analyze_data.py`) before trusting the
@@ -179,6 +224,23 @@ mutates `data/*.csv` in place):
   plausibly legitimately out of scope, left untouched) and 20 in the PDF
   with no master match (see above).
 
+## `pipeline/derive_institution_governorate.py` — geographic bonus location data
+Separate, standalone pipeline (not related to the PDF-validation one above)
+that derives `institution -> governorate` for the geographic bonus (see
+Domain concepts). Pattern-matches `institution` strings from the master DB
+against the 24 governorate names, then a hand-compiled secondary list of
+delegation/city names for institutions not named after their governorate
+capital (e.g. "قصر هلال" -> المنستير). Output:
+`pipeline/institution_governorate_extracted.csv` + a console summary
+(match-method counts, per-governorate institution counts as a sanity check,
+unmatched institutions printed for manual lookup). Every match that isn't a
+direct governorate-name hit is flagged `needs_review=True` — the secondary
+city list wasn't cross-checked against an official delegation registry.
+Same adoption pattern as the PDF pipeline: review, hand-correct as needed,
+then copy to `data/institution_governorate.csv` yourself; nothing is
+adopted automatically. **Status: written, not yet run** — the geographic
+bonus is code-complete but inert until this file exists in `data/`.
+
 ## App (`app.py`) and `tawjih_core.py`
 The data/formula logic (file loading, `prep_data()`, FG/formula-eval) lives
 in [tawjih_core.py](tawjih_core.py) — plain Python, no Streamlit import, so
@@ -205,6 +267,12 @@ Pytest suite over `tawjih_core.py`, run with `pytest` from the project root
   `parse_and_eval_formula_strict()` rather than silently falling back to
   plain FG (which is what the app's lenient `parse_and_eval_formula()` does
   on any eval failure).
+- `test_geographic_bonus.py`: governorate-adjacency graph sanity (symmetry,
+  no isolated governorates), `nearest_offering_governorate()` BFS logic on
+  synthetic data, and `add_geographic_bonus_columns()` end-to-end on
+  synthetic institutions (home match, nearest-governorate fallback, exempt
+  programs never getting the bonus, fails-open behavior with no
+  institution_governorate.csv).
 
 This is the primary tool for todo item 3 (validate the data) going forward
 — treat `analyze_data.py` as a secondary/exploratory pass.

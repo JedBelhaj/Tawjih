@@ -55,7 +55,13 @@ def load_datasets_cached():
     return core.load_datasets()
 
 
+@st.cache_data
+def load_institution_governorates_cached():
+    return core.load_institution_governorates()
+
+
 app_db_raw, formulas_raw, legend_raw = load_datasets_cached()
+institution_gov_raw = load_institution_governorates_cached()
 
 if app_db_raw is None:
     st.error("❌ Missing Master Database File! Could not find `tawjih_2026_master_database.csv` or `master_db.csv`.")
@@ -140,15 +146,45 @@ for code in sorted(core.STUDENT_OPTIONAL_SUBJECTS):
             control_val = None
     user_marks[code] = (main_val, control_val)
 
+st.markdown("---")
+st.subheader("🗺️ Home Governorate")
+st.caption(
+    "Drives the +7% geographic bonus (التنفيل الجغرافي): programs whose institution is in "
+    "your home governorate get +7% on your score. If a program isn't offered in your own "
+    "governorate, the bonus still applies at the nearest governorate that does offer it — "
+    "those cases are marked 'approx.' below since 'nearest' is estimated from a governorate "
+    "border map, not real travel distance."
+)
+governorate_options = list(core.GOVERNORATES.keys())
+student_governorate = st.selectbox(
+    "Governorate of the lycée where you sat the bac",
+    options=governorate_options,
+    index=governorate_options.index(core.STUDENT_GOVERNORATE),
+    format_func=lambda g: f"{g} — {core.GOVERNORATES[g]}",
+    key="student_governorate",
+)
+if institution_gov_raw is None:
+    st.warning(
+        "⚠️ No institution→governorate mapping found (data/institution_governorate.csv). "
+        "The geographic bonus won't be applied to any program until that file exists — see "
+        "pipeline/derive_institution_governorate.py."
+    )
+
 calculated_marks = {sub: core.calculate_final_mark(*marks) for sub, marks in user_marks.items()}
 FG = core.compute_fg(calculated_marks, core.BAC_CONFIG["terms"])
 eval_variables = core.build_eval_variables(calculated_marks, FG)
 
-results_df = core.prep_data(app_db_raw, formulas_raw, core.BAC_CODE, core.BAC_CONFIG["label_ar"])
+results_df = core.prep_data(
+    app_db_raw, formulas_raw, core.BAC_CODE, core.BAC_CONFIG["label_ar"],
+    institution_gov_df=institution_gov_raw, student_governorate=student_governorate,
+)
 
 if results_df is not None and not results_df.empty:
     results_df["T_score"] = results_df["formula_clean"].apply(lambda f: core.parse_and_eval_formula(f, eval_variables))
-    results_df["safety_margin"] = results_df["T_score"] - results_df["orientation_score"]
+    # The score actually used for admission includes the geographic bonus
+    # where it applies — see GEOGRAPHIC BONUS in tawjih_core.py.
+    results_df["effective_score"] = results_df["T_score"] * results_df["geo_bonus_applies"].map({True: 1.07, False: 1.0})
+    results_df["safety_margin"] = results_df["effective_score"] - results_df["orientation_score"]
     results_df.loc[~results_df["has_own_score"], "safety_margin"] = pd.NA
 
 st.markdown('<div class="fg-card">', unsafe_allow_html=True)
@@ -173,10 +209,11 @@ if results_df is None or results_df.empty:
 st.subheader(f"📋 All Eligible Programs — {core.BAC_CONFIG['label_en']} ({len(results_df)})")
 st.caption(
     "Every program the database marks eligible for Bac Info, sorted by safety margin "
-    "(your score minus last year's cutoff). Positive = you'd have cleared it in 2025; "
-    "negative = you'd have missed it. 🆕 = the whole program has no cutoff history yet for "
-    "any bac type. '—' = the program itself isn't new, but this specific bac type doesn't "
-    "have a cutoff to compare against."
+    "(your score minus last year's cutoff). 'Your Score' already includes the +7% geographic "
+    "bonus wherever it applies to you (see the Geo Bonus column). Positive margin = you'd have "
+    "cleared it in 2025; negative = you'd have missed it. 🆕 = the whole program has no cutoff "
+    "history yet for any bac type. '—' = the program itself isn't new, but this specific bac "
+    "type doesn't have a cutoff to compare against."
 )
 
 table_cols = {
@@ -187,15 +224,14 @@ table_cols = {
     "capacity_2026": "Capacity",
     "formula_clean": "Formula",
     "orientation_score": f"{core.LAST_SCORE_YEAR} Cutoff Score",
-    "T_score": "Your Score",
+    "effective_score": "Your Score",
     "safety_margin": "Safety Margin",
-    "has_geographic_bonus": "Geo Bonus 7%",
     "requires_prereq_test": "Prereq Test",
     "has_special_conditions": "Special Conditions",
 }
 
 table_df = results_df.dropna(subset=["T_score"]).copy()
-view = table_df[list(table_cols.keys()) + ["is_new", "has_own_score"]].rename(columns=table_cols)
+view = table_df[list(table_cols.keys()) + ["is_new", "has_own_score", "geo_bonus_applies", "geo_bonus_is_approximate"]].rename(columns=table_cols)
 view = view.sort_values(by="Safety Margin", ascending=False, na_position="last").reset_index(drop=True)
 
 # "NEW" means the whole program has no historical cutoff for any bac type.
@@ -224,10 +260,25 @@ def to_yes_no(val):
     return "Yes" if is_yes else "No"
 
 
-view["Geo Bonus 7%"] = view["Geo Bonus 7%"].apply(to_yes_no)
 view["Prereq Test"] = view["Prereq Test"].apply(to_yes_no)
 view["Special Conditions"] = view["Special Conditions"].apply(to_yes_no)
-view = view.drop(columns=["is_new", "has_own_score"])
+
+
+def geo_bonus_label(row):
+    if not row["geo_bonus_applies"]:
+        return "—"
+    return "✅ (approx.)" if row["geo_bonus_is_approximate"] else "✅"
+
+
+view["Geo Bonus 7%"] = view.apply(geo_bonus_label, axis=1)
+view = view.drop(columns=["is_new", "has_own_score", "geo_bonus_applies", "geo_bonus_is_approximate"])
+
+final_col_order = [
+    "Code", "Program Name", "Institution", "University", "Capacity", "Formula",
+    f"{core.LAST_SCORE_YEAR} Cutoff Score", "Your Score", "Safety Margin", "Geo Bonus 7%",
+    "Prereq Test", "Special Conditions",
+]
+view = view[final_col_order]
 
 
 def style_margin_cells(val):
