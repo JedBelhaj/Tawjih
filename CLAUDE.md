@@ -53,7 +53,14 @@ check it before starting work; it's ordered by priority.
   7), `STUDENT_OPTIONAL_SUBJECTS` needs to become a real user input.
 - **Orientation score / cutoff (`orientation_score`, `score_2025`)**: the
   minimum score that got someone into that program last cycle (2025). A
-  program with no prior cutoff is "new" (`status_code == ELIGIBLE_NO_CUTOFF`).
+  program is "new" (`is_new`, 🆕 badge) only if **no bac type at all** has a
+  cutoff for it (checked across the full multi-track master DB in
+  `prep_data()`, not just the currently-selected bac_code) — decided
+  2026-07-26. An established program can still lack a cutoff for one
+  specific bac type (e.g. just opened up to INFO students this year); that
+  row gets `has_own_score=False` but `is_new=False`, and the UI shows "—"
+  for score/margin rather than the 🆕 badge, since the program itself isn't
+  new.
 - **Geographic bonus (+7%)**: some programs (`has_geographic_bonus`) give a
   7% score bonus to students from certain governorates/regions. Not yet
   validated as fully correct — see todo item 4.

@@ -23,15 +23,50 @@ def test_formula_clean_never_blank(info_df):
 
 
 def test_new_programs_have_no_positive_cutoff(info_df):
-    # is_new is derived from status_code == ELIGIBLE_NO_CUTOFF; cross-check
-    # that it actually lines up with orientation_score being absent/zero,
-    # since the app treats "is_new" rows as having no comparable safety margin.
+    # is_new means the whole program has no cutoff for ANY bac type (see
+    # prep_data()'s program_has_any_score), which implies this row's own
+    # orientation_score must be absent/zero too — cross-check that holds.
     new_rows = info_df[info_df["is_new"]]
     bad = new_rows[new_rows["orientation_score"].fillna(0) > 0]
     assert bad.empty, (
         f"{len(bad)} programs flagged is_new but have a positive orientation_score: "
         f"{bad['program_code'].tolist()}"
     )
+
+
+def test_is_new_implies_no_own_score(info_df):
+    new_rows = info_df[info_df["is_new"]]
+    assert not new_rows["has_own_score"].any(), (
+        "is_new rows should never have has_own_score True: "
+        f"{new_rows.loc[new_rows['has_own_score'], 'program_code'].tolist()}"
+    )
+
+
+def test_established_program_can_lack_score_for_one_bac_type(master_df):
+    # A program isn't "new" just because THIS bac type's row has no cutoff —
+    # only if every eligible bac type for that program_code lacks one. Find
+    # a program with a mix (some bac types scored, some not) and confirm
+    # prep_data() doesn't mark the unscored ones "new".
+    eligible = master_df[master_df["is_eligible"].astype(str).str.lower().isin(["true", "1"])]
+    has_score = core._row_has_score(eligible)
+    per_program = eligible.assign(_has_score=has_score).groupby("program_code")["_has_score"]
+    any_score = per_program.any()
+    all_score = per_program.all()
+    mixed = any_score[any_score & ~all_score]
+    if mixed.empty:
+        pytest.skip("no program in the current data mixes scored and unscored bac types")
+
+    sample_program = mixed.index[0]
+    rows_df = core.prep_data(master_df, None, core.BAC_CODE, core.BAC_CONFIG["label_ar"])
+    sample_rows = rows_df[rows_df["program_code"] == sample_program]
+    if sample_rows.empty:
+        pytest.skip("sampled mixed-score program has no INFO row to check")
+    for _, row in sample_rows.iterrows():
+        if not row["has_own_score"]:
+            assert not row["is_new"], (
+                f"program {sample_program} has other bac types with real scores, so its "
+                "INFO row shouldn't be flagged is_new just because INFO itself lacks one"
+            )
 
 
 def test_formula_clean_is_sourced_only_from_formulas_csv(info_df, formulas_df):

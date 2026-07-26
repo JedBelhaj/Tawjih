@@ -149,7 +149,7 @@ results_df = core.prep_data(app_db_raw, formulas_raw, core.BAC_CODE, core.BAC_CO
 if results_df is not None and not results_df.empty:
     results_df["T_score"] = results_df["formula_clean"].apply(lambda f: core.parse_and_eval_formula(f, eval_variables))
     results_df["safety_margin"] = results_df["T_score"] - results_df["orientation_score"]
-    results_df.loc[results_df["is_new"], "safety_margin"] = pd.NA
+    results_df.loc[~results_df["has_own_score"], "safety_margin"] = pd.NA
 
 st.markdown('<div class="fg-card">', unsafe_allow_html=True)
 fg_col1, fg_col2 = st.columns([1, 2])
@@ -174,7 +174,9 @@ st.subheader(f"📋 All Eligible Programs — {core.BAC_CONFIG['label_en']} ({le
 st.caption(
     "Every program the database marks eligible for Bac Info, sorted by safety margin "
     "(your score minus last year's cutoff). Positive = you'd have cleared it in 2025; "
-    "negative = you'd have missed it. 🆕 = no prior cutoff to compare against."
+    "negative = you'd have missed it. 🆕 = the whole program has no cutoff history yet for "
+    "any bac type. '—' = the program itself isn't new, but this specific bac type doesn't "
+    "have a cutoff to compare against."
 )
 
 table_cols = {
@@ -193,14 +195,21 @@ table_cols = {
 }
 
 table_df = results_df.dropna(subset=["T_score"]).copy()
-view = table_df[list(table_cols.keys()) + ["is_new"]].rename(columns=table_cols)
+view = table_df[list(table_cols.keys()) + ["is_new", "has_own_score"]].rename(columns=table_cols)
 view = view.sort_values(by="Safety Margin", ascending=False, na_position="last").reset_index(drop=True)
 
+# "NEW" means the whole program has no historical cutoff for any bac type.
+# A program that's established but just doesn't have a cutoff for THIS bac
+# type yet (has_own_score False, is_new False) shows "—" instead — it's not
+# a new program, there's just nothing to compare this track's score against.
 view[f"{core.LAST_SCORE_YEAR} Cutoff Score"] = view.apply(
-    lambda r: "🆕 NEW" if r["is_new"] else f"{r[f'{core.LAST_SCORE_YEAR} Cutoff Score']:.2f}", axis=1
+    lambda r: "🆕 NEW" if r["is_new"] else (
+        f"{r[f'{core.LAST_SCORE_YEAR} Cutoff Score']:.2f}" if r["has_own_score"] else "—"
+    ),
+    axis=1,
 )
 view["Safety Margin"] = view.apply(
-    lambda r: "—" if r["is_new"] else f"{r['Safety Margin']:+.2f}", axis=1
+    lambda r: "—" if not r["has_own_score"] else f"{r['Safety Margin']:+.2f}", axis=1
 )
 view["Program Name"] = view.apply(
     lambda r: ("🆕 " if r["is_new"] else "") + str(r["Program Name"]), axis=1
@@ -218,7 +227,7 @@ def to_yes_no(val):
 view["Geo Bonus 7%"] = view["Geo Bonus 7%"].apply(to_yes_no)
 view["Prereq Test"] = view["Prereq Test"].apply(to_yes_no)
 view["Special Conditions"] = view["Special Conditions"].apply(to_yes_no)
-view = view.drop(columns=["is_new"])
+view = view.drop(columns=["is_new", "has_own_score"])
 
 
 def style_margin_cells(val):

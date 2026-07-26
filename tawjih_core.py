@@ -155,12 +155,31 @@ def formula_string(terms):
     return "FG = " + " + ".join(parts)
 
 
+def _row_has_score(df):
+    """True where a row has a real historical cutoff, per the existing
+    ELIGIBLE_NO_CUTOFF / 0-sentinel convention (see prep_data())."""
+    if "status_code" in df.columns:
+        return df["status_code"] != "ELIGIBLE_NO_CUTOFF"
+    return df["orientation_score"].fillna(0) > 0
+
+
 def prep_data(app_db, formulas_df, selected_bac_code, fallback_label_ar=None, taken_optional_subjects=None):
     # Filter eligible programs for the selected bac code
     if app_db["is_eligible"].dtype == object:
         eligible_mask = app_db["is_eligible"].astype(str).str.lower().isin(["true", "1", "yes"])
     else:
         eligible_mask = app_db["is_eligible"] == True
+
+    # A program is genuinely "new" only if NONE of its eligible bac-type
+    # rows (across all tracks) have a real historical cutoff — not just this
+    # one bac_code's row. Some established programs only recently opened up
+    # to a particular bac track, so that one (program, bac_code) row has no
+    # cutoff yet even though the program itself has plenty of history.
+    eligible_db = app_db[eligible_mask]
+    row_has_score = _row_has_score(eligible_db)
+    program_has_any_score = (
+        eligible_db.assign(_has_score=row_has_score).groupby("program_code")["_has_score"].any()
+    )
 
     if "bac_code" in app_db.columns:
         filtered_db = app_db[(app_db["bac_code"].astype(str).str.upper() == selected_bac_code) & eligible_mask].copy()
@@ -205,10 +224,8 @@ def prep_data(app_db, formulas_df, selected_bac_code, fallback_label_ar=None, ta
         )
     ].copy()
 
-    if "status_code" in filtered_db.columns:
-        filtered_db["is_new"] = filtered_db["status_code"] == "ELIGIBLE_NO_CUTOFF"
-    else:
-        filtered_db["is_new"] = filtered_db["orientation_score"].fillna(0) <= 0
+    filtered_db["has_own_score"] = _row_has_score(filtered_db)
+    filtered_db["is_new"] = ~filtered_db["program_code"].map(program_has_any_score).fillna(False)
 
     return filtered_db
 
