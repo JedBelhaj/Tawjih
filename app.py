@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
-import re
-from pathlib import Path
+
+import tawjih_core as core
 
 # =====================================================================
 # 1. PAGE CONFIGURATION & GLOBAL STYLE
@@ -49,170 +49,27 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-
-# File Finders
-def find_file(filenames):
-    candidate_dirs = [
-        PROJECT_ROOT,
-        PROJECT_ROOT / "data",
-        PROJECT_ROOT / "data" / "final",
-        PROJECT_ROOT / "data" / "cleaned",
-        PROJECT_ROOT / "data" / "chosen",
-    ]
-    for name in filenames:
-        for d in candidate_dirs:
-            p = d / name
-            if p.exists():
-                return p
-    return None
-
-MASTER_DB_FILE = find_file(["tawjih_2026_master_database.csv", "master_db.csv"])
-FORMULAS_FILE = find_file(["formulas.csv", "formulas_normalized.csv"])
-LEGEND_FILE = find_file(["subject_legend.csv", "subjects.csv"])
-
-LAST_SCORE_YEAR = 2025
-BAC_CODE = "INFO"
-
-
-# =====================================================================
-# 2. DATA LOADING & PREPARATION
-# =====================================================================
-# Same physical university appears under several near-duplicate spellings in
-# the source data (extra whitespace, or the city name with "جامعة" dropped),
-# which fragments the University filter. Canonicalize to one label each.
-UNIVERSITY_ALIASES = {
-    "قابس": "جامعة قابس",
-    "قفصة": "جامعة قفصة",
-    "منوبة": "جامعة منوبة",
-}
-
-
-def normalize_university(name):
-    if pd.isna(name):
-        return name
-    cleaned = re.sub(r"\s+", " ", str(name)).strip()
-    return UNIVERSITY_ALIASES.get(cleaned, cleaned)
-
 
 @st.cache_data
-def load_datasets():
-    master_df = pd.read_csv(MASTER_DB_FILE, encoding="utf-8-sig") if MASTER_DB_FILE else None
-    formulas_df = pd.read_csv(FORMULAS_FILE, encoding="utf-8-sig") if FORMULAS_FILE else None
-    legend_df = pd.read_csv(LEGEND_FILE, encoding="utf-8-sig") if LEGEND_FILE else None
-    if master_df is not None and "university" in master_df.columns:
-        master_df["university"] = master_df["university"].apply(normalize_university)
-    return master_df, formulas_df, legend_df
+def load_datasets_cached():
+    return core.load_datasets()
 
-app_db_raw, formulas_raw, legend_raw = load_datasets()
+
+app_db_raw, formulas_raw, legend_raw = load_datasets_cached()
 
 if app_db_raw is None:
     st.error("❌ Missing Master Database File! Could not find `tawjih_2026_master_database.csv` or `master_db.csv`.")
     st.stop()
 
-
-# Subject metadata (native name + label) — fallback table plus anything
-# extra found in subject_legend.csv.
-SUBJECT_META = {
-    "MG":      {"native": "المعدل النهائي للباكالوريا", "label": "General Average (MG)"},
-    "M":       {"native": "رياضيات", "label": "Mathematics"},
-    "Algo":    {"native": "الخوارزميات والبرمجة", "label": "Algorithms"},
-    "SP":      {"native": "علوم فيزيائية", "label": "Physics"},
-    "STI":     {"native": "أنظمة وتكنولوجيات المعلوماتية", "label": "Information Systems & Tech."},
-    "F":       {"native": "فرنسية", "label": "French"},
-    "Ang":     {"native": "انڨليزية", "label": "English"},
-}
-
-if legend_raw is not None:
-    for _, row in legend_raw.iterrows():
-        code = str(row.get("subject_code", "")).strip()
-        if code and code not in SUBJECT_META:
-            name = str(row.get("subject_name", code)).strip()
-            SUBJECT_META[code] = {"native": name, "label": name}
-
-BAC_CONFIG = {
-    "code": "INFO",
-    "label_ar": "علوم الإعلامية",
-    "label_en": "Computer Science (INFO)",
-    "terms": [("MG", 4.0), ("M", 1.5), ("Algo", 1.5), ("SP", 0.5), ("STI", 0.5), ("F", 1.0), ("Ang", 1.0)],
-}
-
-# The user's own real bac marks — the app always boots up pre-filled with
-# these so it doesn't need to be re-entered every session.
-DEFAULT_MAIN_MARKS = {
-    "MG": 9.16, "M": 7.25, "Algo": 8.5, "SP": 3.75, "STI": 10.4, "F": 8.0, "Ang": 15.0,
-}
-
-DEFAULT_CONTROL_MARKS = {
-    "MG": 10.0, "M": 8.0, "Algo": 9.16, "SP": 3.75, "STI": 12.65, "F": 6.25, "Ang": 17.5,
-}
-
-# Full mark set (all subject codes referenced by any program formula), used
-# to backfill formula variables the INFO track itself doesn't collect —
-# e.g. an ECO-track bonus formula referencing Arabic. Defaulted to a neutral
-# 10.0 since these don't belong to this student's actual bac track.
-OTHER_SUBJECT_DEFAULTS = {
-    "A": 10.0, "PH": 10.0, "EP": 10.0, "HG": 10.0, "SVT": 10.0,
-    "SB": 10.0, "TE": 10.0, "Ec": 10.0, "Ge": 10.0, "SpSport": 10.0,
-}
-
-
-def formula_string(terms):
-    parts = [f"{coef:g}×{code}" for code, coef in terms]
-    return "FG = " + " + ".join(parts)
-
-
-def prep_data(app_db, formulas_df, selected_bac_code):
-    # Filter eligible programs for the selected bac code
-    if app_db["is_eligible"].dtype == object:
-        eligible_mask = app_db["is_eligible"].astype(str).str.lower().isin(["true", "1", "yes"])
-    else:
-        eligible_mask = app_db["is_eligible"] == True
-
-    if "bac_code" in app_db.columns:
-        filtered_db = app_db[(app_db["bac_code"].astype(str).str.upper() == selected_bac_code) & eligible_mask].copy()
-    else:
-        filtered_db = app_db[(app_db["bac_type"] == BAC_CONFIG["label_ar"]) & eligible_mask].copy()
-
-    if filtered_db.empty:
-        return filtered_db
-
-    filtered_db["program_code_3digit"] = filtered_db["program_code"].astype(str).str[-3:].str.strip().str.zfill(3)
-
-    # Enrich / Merge formulas from formulas.csv if available
-    if formulas_df is not None and not formulas_df.empty:
-        f_df = formulas_df.copy()
-        bac_col = "bac_code" if "bac_code" in f_df.columns else "bac_type"
-        f_df["bac_match"] = f_df[bac_col].astype(str).str.upper().str.strip()
-        f_df["code_3d"] = f_df["program_code_3digit"].astype(str).str.strip().str.zfill(3)
-
-        sub_f = f_df[f_df["bac_match"] == selected_bac_code][["code_3d", "formula"]].drop_duplicates(subset=["code_3d"])
-
-        filtered_db = filtered_db.merge(sub_f, left_on="program_code_3digit", right_on="code_3d", how="left")
-
-        if "formula" in filtered_db.columns:
-            filtered_db["formula_clean"] = filtered_db["formula"].fillna(filtered_db.get("formula_clean", "FG"))
-            filtered_db.drop(columns=["formula", "code_3d"], errors="ignore", inplace=True)
-
-    filtered_db["formula_clean"] = filtered_db["formula_clean"].fillna("FG")
-    filtered_db["formula_clean"] = filtered_db["formula_clean"].apply(
-        lambda x: "FG" if str(x).strip() in ["", "nan", "None"] else str(x).strip()
-    )
-
-    if "status_code" in filtered_db.columns:
-        filtered_db["is_new"] = filtered_db["status_code"] == "ELIGIBLE_NO_CUTOFF"
-    else:
-        filtered_db["is_new"] = filtered_db["orientation_score"].fillna(0) <= 0
-
-    return filtered_db
+SUBJECT_META = core.build_subject_meta(legend_raw)
 
 
 # =====================================================================
-# 3. MARKS INPUT & FG SCORE CALCULATOR
+# 2. MARKS INPUT & FG SCORE CALCULATOR
 # =====================================================================
-st.subheader(f"📊 Your Marks — {BAC_CONFIG['label_en']}")
+st.subheader(f"📊 Your Marks — {core.BAC_CONFIG['label_en']}")
 st.caption("Formula for this track:")
-st.markdown(f'<span class="formula-pill">{formula_string(BAC_CONFIG["terms"])}</span>', unsafe_allow_html=True)
+st.markdown(f'<span class="formula-pill">{core.formula_string(core.BAC_CONFIG["terms"])}</span>', unsafe_allow_html=True)
 
 sat_control_session = st.toggle(
     "📝 I sat for the control / makeup session",
@@ -220,7 +77,7 @@ sat_control_session = st.toggle(
     key="global_control_toggle",
 )
 
-active_codes = [code for code, _ in BAC_CONFIG["terms"]]
+active_codes = [code for code, _ in core.BAC_CONFIG["terms"]]
 user_marks = {}
 
 n_cols = 4
@@ -228,8 +85,8 @@ cols = st.columns(n_cols)
 
 for i, code in enumerate(active_codes):
     meta = SUBJECT_META.get(code, {"native": code, "label": code})
-    default_main = DEFAULT_MAIN_MARKS.get(code, 10.0)
-    default_control = DEFAULT_CONTROL_MARKS.get(code, default_main)
+    default_main = core.DEFAULT_MAIN_MARKS.get(code, 10.0)
+    default_control = core.DEFAULT_CONTROL_MARKS.get(code, default_main)
 
     with cols[i % n_cols]:
         with st.container(border=True):
@@ -251,62 +108,46 @@ for i, code in enumerate(active_codes):
                 control_val = None
         user_marks[code] = (main_val, control_val)
 
+st.markdown("---")
+st.subheader("🌐 Optional Subject")
+st.caption(
+    "Some programs' bonus formulas require an optional 3rd foreign language mark. "
+    "Programs that need one you didn't take are excluded from the table below rather "
+    "than given a fake bonus."
+)
 
-def calculate_final_mark(main, control=None):
-    return main if control is None else (2 * main + control) / 3
+for code in sorted(core.STUDENT_OPTIONAL_SUBJECTS):
+    meta = SUBJECT_META.get(code, {"native": code, "label": code})
+    default_main = core.DEFAULT_MAIN_MARKS.get(code, 10.0)
+    default_control = core.DEFAULT_CONTROL_MARKS.get(code, default_main)
 
+    with st.container(border=True):
+        st.markdown(f"**{meta['label']}**  \n{meta['native']}")
+        if sat_control_session:
+            main_val = st.number_input(
+                "Main", min_value=0.0, max_value=20.0,
+                value=float(default_main), step=0.25, key=f"{code}_main",
+            )
+            control_val = st.number_input(
+                "Control", min_value=0.0, max_value=20.0,
+                value=float(default_control), step=0.25, key=f"{code}_ctrl",
+            )
+        else:
+            main_val = st.number_input(
+                "Mark", min_value=0.0, max_value=20.0,
+                value=float(default_main), step=0.25, key=f"{code}_main",
+            )
+            control_val = None
+    user_marks[code] = (main_val, control_val)
 
-calculated_marks = {sub: calculate_final_mark(*marks) for sub, marks in user_marks.items()}
-FG = sum(coef * calculated_marks[code] for code, coef in BAC_CONFIG["terms"])
+calculated_marks = {sub: core.calculate_final_mark(*marks) for sub, marks in user_marks.items()}
+FG = core.compute_fg(calculated_marks, core.BAC_CONFIG["terms"])
+eval_variables = core.build_eval_variables(calculated_marks, FG)
 
-# Prepare variable dictionary for dynamic program formula parsing
-eval_variables = {
-    "FG": FG, "fg": FG,
-    "MG": FG, "Mg": FG, "mg": FG,
-    "max": max, "MAX": max, "Max": max,
-}
-
-for k, v in calculated_marks.items():
-    eval_variables[k] = v
-    eval_variables[k.upper()] = v
-    eval_variables[k.lower()] = v
-
-for code, default_val in OTHER_SUBJECT_DEFAULTS.items():
-    eval_variables.setdefault(code, default_val)
-    eval_variables.setdefault(code.upper(), default_val)
-    eval_variables.setdefault(code.lower(), default_val)
-
-# Subject alias handling (formula_clean uses abbreviations that don't match SUBJECT_META codes)
-eval_variables.setdefault("Info", eval_variables["STI"])
-eval_variables.setdefault("INFO", eval_variables["STI"])
-eval_variables.setdefault("AR", eval_variables["A"])
-eval_variables.setdefault("FR", eval_variables["F"])
-eval_variables.setdefault("GEST", eval_variables["Ge"])
-eval_variables.setdefault("ECO", eval_variables["Ec"])
-eval_variables.setdefault("Inf", eval_variables["Info"])
-eval_variables.setdefault("Spt", eval_variables["SpSport"])
-
-
-def parse_and_eval_formula(formula, variables):
-    if pd.isna(formula) or not str(formula).strip():
-        return variables.get("FG", None)
-
-    f_str = str(formula).strip()
-    f_str = f_str.replace("Sp-sport", "SpSport").replace("SP-SPORT", "SpSport")
-    f_str = re.sub(r'(\d+(?:\.\d+)?)([a-zA-Z]+)', r'\1*\2', f_str)
-    f_str = f_str.replace("|", ",")
-
-    try:
-        res = eval(f_str, {"__builtins__": {}}, variables)
-        return float(res)
-    except Exception:
-        return variables.get("FG", None)
-
-
-results_df = prep_data(app_db_raw, formulas_raw, BAC_CODE)
+results_df = core.prep_data(app_db_raw, formulas_raw, core.BAC_CODE, core.BAC_CONFIG["label_ar"])
 
 if results_df is not None and not results_df.empty:
-    results_df["T_score"] = results_df["formula_clean"].apply(lambda f: parse_and_eval_formula(f, eval_variables))
+    results_df["T_score"] = results_df["formula_clean"].apply(lambda f: core.parse_and_eval_formula(f, eval_variables))
     results_df["safety_margin"] = results_df["T_score"] - results_df["orientation_score"]
     results_df.loc[results_df["is_new"], "safety_margin"] = pd.NA
 
@@ -316,20 +157,20 @@ with fg_col1:
     st.metric(label="🧮 Your Global Formula Score (FG)", value=f"{FG:.2f} / 20")
 with fg_col2:
     st.caption("Active formula:")
-    st.markdown(f'<span class="formula-pill">{formula_string(BAC_CONFIG["terms"])}</span>', unsafe_allow_html=True)
+    st.markdown(f'<span class="formula-pill">{core.formula_string(core.BAC_CONFIG["terms"])}</span>', unsafe_allow_html=True)
 st.markdown("</div>", unsafe_allow_html=True)
 
 st.markdown("---")
 
 
 # =====================================================================
-# 4. ALL ELIGIBLE PROGRAMS TABLE
+# 3. ALL ELIGIBLE PROGRAMS TABLE
 # =====================================================================
 if results_df is None or results_df.empty:
-    st.info(f"No eligible programs found in database for Bac track **{BAC_CODE}**.")
+    st.info(f"No eligible programs found in database for Bac track **{core.BAC_CODE}**.")
     st.stop()
 
-st.subheader(f"📋 All Eligible Programs — {BAC_CONFIG['label_en']} ({len(results_df)})")
+st.subheader(f"📋 All Eligible Programs — {core.BAC_CONFIG['label_en']} ({len(results_df)})")
 st.caption(
     "Every program the database marks eligible for Bac Info, sorted by safety margin "
     "(your score minus last year's cutoff). Positive = you'd have cleared it in 2025; "
@@ -343,7 +184,7 @@ table_cols = {
     "university": "University",
     "capacity_2026": "Capacity",
     "formula_clean": "Formula",
-    "orientation_score": f"{LAST_SCORE_YEAR} Cutoff Score",
+    "orientation_score": f"{core.LAST_SCORE_YEAR} Cutoff Score",
     "T_score": "Your Score",
     "safety_margin": "Safety Margin",
     "has_geographic_bonus": "Geo Bonus 7%",
@@ -355,8 +196,8 @@ table_df = results_df.dropna(subset=["T_score"]).copy()
 view = table_df[list(table_cols.keys()) + ["is_new"]].rename(columns=table_cols)
 view = view.sort_values(by="Safety Margin", ascending=False, na_position="last").reset_index(drop=True)
 
-view[f"{LAST_SCORE_YEAR} Cutoff Score"] = view.apply(
-    lambda r: "🆕 NEW" if r["is_new"] else f"{r[f'{LAST_SCORE_YEAR} Cutoff Score']:.2f}", axis=1
+view[f"{core.LAST_SCORE_YEAR} Cutoff Score"] = view.apply(
+    lambda r: "🆕 NEW" if r["is_new"] else f"{r[f'{core.LAST_SCORE_YEAR} Cutoff Score']:.2f}", axis=1
 )
 view["Safety Margin"] = view.apply(
     lambda r: "—" if r["is_new"] else f"{r['Safety Margin']:+.2f}", axis=1

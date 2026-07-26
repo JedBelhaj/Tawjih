@@ -20,17 +20,37 @@ check it before starting work; it's ordered by priority.
 
 ## Domain concepts
 - **Bac track (`bac_code`)**: INFO, MATH, EXP, ECO, LET, TECH, SPORT. Each
-  track has its own FG formula (different subject coefficients) — see
-  `BAC_CONFIGS` in [app.py](app.py).
-- **FG (Formule Générale)**: the student's global weighted score out of 20,
-  computed from their bac subject marks using the track's coefficients.
+  track has its own FG formula (different subject coefficients). Only INFO
+  is currently implemented — see `BAC_CONFIG` in
+  [tawjih_core.py](tawjih_core.py) (generalizing to the rest is todo item 7).
+- **FG (Formule Générale)**: the student's weighted score computed from bac
+  subject marks using `BAC_CONFIG["terms"]`, whose coefficients sum to 10 —
+  `FG = sum(coef * mark)`, **not** divided by that 10. This is intentional,
+  not a bug: real Tunisian orientation cutoffs run well above 20 (e.g. a
+  cutoff of 129.5 shows up in the sample data), so FG/T_score are meant to
+  be on that same ~0-200 scale, not a /20 scale. (The app's own UI label
+  "FG / 20" is arguably the misleading part, not the calculation.)
 - **Main vs. control marks**: Tunisian bac has a main session and an optional
   control/makeup session (رسوب/دورة تدارك). If the student sat the control
   session, the final subject mark is `(2*main + control) / 3`.
 - **Program formula (`formula_clean`)**: many programs add bonus terms on top
   of FG (e.g. `FG+(M+Info)/2`) using subject codes from
-  [data/subject_legend.csv](data/subject_legend.csv). Parsed/evaluated
-  dynamically in `parse_and_eval_formula()`.
+  [data/subject_legend.csv](data/subject_legend.csv), sourced from
+  `formulas.csv` (see Data section below). Parsed/evaluated dynamically in
+  `parse_and_eval_formula()`.
+- **Optional 3rd-language subjects (`ALL`/`ESP`/`IT`)**: German/Spanish/
+  Italian. Unlike the other bonus-formula subjects (Arabic, Philosophy,
+  etc.), which get a neutral filler mark via `OTHER_SUBJECT_DEFAULTS` since
+  they don't apply to this student's track but everyone still gets *some*
+  grade in them, these are subjects a student may or may not have chosen to
+  sit at all — no neutral default makes sense. Decided 2026-07-26: this
+  student took Spanish (ESP) — real mark still a placeholder, see TODO in
+  `DEFAULT_MAIN_MARKS`/`DEFAULT_CONTROL_MARKS` — so programs needing ESP are
+  scored normally, while programs needing ALL or IT are **excluded** from
+  the eligible-programs table entirely (`STUDENT_OPTIONAL_SUBJECTS` /
+  `is_eligible_for_optional_subjects()` / `prep_data()`), not given a fake
+  bonus. If this app is ever generalized past this one student (todo item
+  7), `STUDENT_OPTIONAL_SUBJECTS` needs to become a real user input.
 - **Orientation score / cutoff (`orientation_score`, `score_2025`)**: the
   minimum score that got someone into that program last cycle (2025). A
   program with no prior cutoff is "new" (`status_code == ELIGIBLE_NO_CUTOFF`).
@@ -59,9 +79,14 @@ check it before starting work; it's ordered by priority.
   `orientation_score`, `has_geographic_bonus`, `requires_prereq_test`,
   `has_special_conditions`, `academic_prospects`, `career_prospects`,
   `fiche_id`.
-- `formulas.csv`: `program_code_3digit, formula, bac_code` — alternate/
-  authoritative source for bonus formulas, merged over `formula_clean` in
-  `prep_data()` when present.
+- `formulas.csv`: `program_code_3digit, formula, bac_code` — the **sole**
+  source of truth for bonus formulas. The master DB's own `formula_clean`
+  column is discarded entirely by `prep_data()` (decided 2026-07-26, after
+  finding ~122 INFO programs where the two sources genuinely disagreed —
+  not just case/alias differences, e.g. program 57318 was `FG+M` in
+  formulas.csv vs `FG+(M+SP+Algo)/3` in formula_clean). A program with no
+  formulas.csv entry for its 3-digit code + bac_code falls back to plain
+  `FG` (no bonus), never to the master DB's formula_clean value.
 - `subject_legend.csv`: `subject_code, subject_name` — maps formula tokens
   (F, M, PH, SP, Ang, A, SVT, Info, HG, Algo, EP, SB, TE, ALL, ESP, IT, Ge,
   STI, Ec) to human-readable French subject names.
@@ -73,21 +98,40 @@ check it before starting work; it's ordered by priority.
   data or after any data file changes — this is the main validation tool
   referenced in todo item 3.
 
-## App (`app.py`)
-Single-file Streamlit app (`streamlit run app.py`). Currently a full-featured
-explorer (marks input → FG calculator → filterable program table → detailed
-program "fiche" inspector with the 7% bonus and alternate-location lookup).
-Per current priorities, this is being deliberately stripped down to a
-minimal table-only testing UI for Bac Info before other tracks/features are
-built out — don't be surprised if large parts of this file get removed
-rather than extended.
+## App (`app.py`) and `tawjih_core.py`
+The data/formula logic (file loading, `prep_data()`, FG/formula-eval) lives
+in [tawjih_core.py](tawjih_core.py) — plain Python, no Streamlit import, so
+it can be unit-tested directly (see `tests/`). `app.py` is Streamlit-only:
+it imports `tawjih_core` and just renders the marks form + results table.
+Per current priorities this is a minimal table-only testing UI for Bac Info
+only (not yet generalized to other tracks — that's todo item 7).
 
 Styling/theme: dark theme via [.streamlit/config.toml](.streamlit/config.toml)
 plus inline CSS in `app.py`.
 
+## Tests (`tests/`)
+Pytest suite over `tawjih_core.py`, run with `pytest` from the project root
+(config in [pytest.ini](pytest.ini); `pytest` is in requirements.txt).
+- `test_fg_calculation.py`: pure formula/marks-math checks, no data files
+  needed.
+- `test_data_integrity.py`: general master-database sanity checks
+  (duplicates, bac_code↔bac_type consistency, non-negative scores/capacity,
+  fiche_id linkage).
+- `test_info_track.py`: INFO-specific checks, including pinning that
+  `formula_clean` is sourced only from formulas.csv (see Data section above).
+- `test_formula_parsing.py`: parametrized over every distinct `formula_clean`
+  used by an INFO-eligible program — asserts each one evaluates cleanly via
+  `parse_and_eval_formula_strict()` rather than silently falling back to
+  plain FG (which is what the app's lenient `parse_and_eval_formula()` does
+  on any eval failure).
+
+This is the primary tool for todo item 3 (validate the data) going forward
+— treat `analyze_data.py` as a secondary/exploratory pass.
+
 ## Conventions
-- No test suite yet. Validate changes by running the Streamlit app and by
-  running `analyze_data.py` for data-integrity checks.
+- Validate changes by running `pytest` (data/formula logic) and by running
+  the Streamlit app. `analyze_data.py` remains available for open-ended
+  exploratory EDA beyond what the test suite asserts.
 - Keep Arabic labels/native subject names intact where they come from the
   source data — don't translate data, only UI chrome/comments.
 - `.venv` and `todo.md` are gitignored; data files under `data/` are
