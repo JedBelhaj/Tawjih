@@ -1,0 +1,55 @@
+Wrote 3249 rows to data\final\capacity_2026_merged.csv
+
+Merged dataset: 3249 rows, columns: ['program_code', 'bac_type', 'formula', 'score_2025', 'capacity_2026', 'orientation_score']
+
+bac_type value counts:
+bac_type
+علوم تجريبية      711
+رياضيات           698
+علوم تقنية        557
+علوم الإعلامية    510
+اقتصاد وتصرف      332
+آداب              243
+رياضة             198
+
+[OK] every formula value starts with (-)FG as expected.
+
+48 unique formula strings across 3249 rows.
+Top 15 most common formulas:
+formula
+FG+PH               481
+FG+(M+Info)/2       312
+FG+(M+SP)/2         309
+FG+M                294
+FG+SVT              178
+FG+F                174
+FG                  160
+FG+(M+SP+Info)/3    132
+FG+(AR+FR)/2        117
+FG+ANG              112
+FG+(M+Algo)/2        91
+FG+AR                76
+FG+(M+SP+TE)/3       69
+FG+SP                68
+FG+(AR+ANG+F)/3      61
+
+[CHECK] 5 rows with unbalanced parentheses in `formula` -- likely truncated by a PDF line wrap (same shape as the 10377 bug). Formula is informational only (not part of the merge key), so this doesn't affect correctness, but worth knowing about:
+program_code       bac_type      formula
+       10377 علوم الإعلامية -FG+Max((Ang
+       10377        رياضيات -FG+Max((Ang
+       10377   علوم تجريبية -FG+Max((Ang
+       10377     علوم تقنية -FG+Max((Ang
+       10377   اقتصاد وتصرف -FG+Max((Ang
+
+score_2025: 758 blank ('-' in PDF, no one admitted under that formula).
+score_2025 range: min=61.07, max=221.35, mean=114.42, median=109.70
+[CHECK] 1 rows with score_2025 outside [0, 200] -- may be legitimate (weighted formulas) but worth a glance:
+program_code   bac_type formula  score_2025
+       14318 علوم تقنية    FG+M      221.35
+
+orientation_score: 147 rows with no tawjih match (no 2025 reference score attached) -- should roughly match the 'capacity rows with no tawjih match' count from validate_capacity_merge.py.
+
+capacity_2026 range: min=1, max=670, mean=25.3, median=7.0
+  0 rows with capacity_2026 == 0, 0 rows negative (should be 0).
+
+[OK] no duplicate ['program_code', 'bac_type'] rows in the merged output.

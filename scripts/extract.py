@@ -25,10 +25,7 @@ EXTRACTED_DIR = PROJECT_ROOT / "data" / "extracted"
 
 # --- the four known files (edit if you add more later) -----------------
 PDF_FILENAMES = [
-    "SD_TN_2025.pdf",
-    "sd_par_typbac_23_24_25.pdf",
-    "sd_par_univ_23_24_25.pdf",
-    "sd_par_dom_23_24_25.pdf",
+    "guide_2026_tp.pdf",
 ]
 
 

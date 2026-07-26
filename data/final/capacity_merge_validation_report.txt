@@ -1,0 +1,257 @@
+capacity_2026_extracted.csv: 3249 rows
+tawjih_scraped.csv: 22358 rows total, 3194 for year=2025 ([np.int64(2019), np.int64(2020), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024), np.int64(2025)] years present overall)
+[OK] capacity_2026_extracted.csv: no duplicate ['program_code', 'bac_type'] rows (3249 rows total).
+[OK] tawjih_scraped.csv (year=2025): no duplicate ['program_code', 'bac_type'] rows (3194 rows total).
+[OK] capacity_2026_extracted.csv: all program_code values are 5 digits.
+[OK] tawjih_scraped.csv: all program_code values are 5 digits.
+
+bac_type values -- capacity file: ['آداب', 'اقتصاد وتصرف', 'رياضة', 'رياضيات', 'علوم الإعلامية', 'علوم تجريبية', 'علوم تقنية']
+bac_type values -- tawjih file (year=2025): ['آداب', 'اقتصاد وتصرف', 'رياضة', 'رياضيات', 'علوم الإعلامية', 'علوم تجريبية', 'علوم تقنية']
+[OK] both files use exactly the same 7 bac_type values.
+
+Merge on ['program_code', 'bac_type'], tawjih filtered to year=2025:
+  matched on both sides: 3102
+  capacity rows with no tawjih match: 147
+  tawjih rows with no capacity match: 92
+  capacity-only rows, by bac_type:
+    {'رياضيات': 35, 'علوم تجريبية': 35, 'علوم تقنية': 28, 'علوم الإعلامية': 23, 'اقتصاد وتصرف': 12, 'رياضة': 7, 'آداب': 7}
+  capacity-only unique program_codes (37): ['10163', '10360', '10440', '10442', '10453', '10509', '10616', '11529', '24479', '30162', '30315', '30533', '30671', '34504', '34600', '34841', '40125', '40126', '40513', '40671', '40674', '42523', '50566', '50600', '50615', '60629', '61629', '70629', '73629', '75534', '75535', '80850', '82629', '84616', '84761', '85570', '86318']
+  tawjih-only rows, by bac_type:
+    {'رياضيات': 31, 'علوم تجريبية': 19, 'علوم تقنية': 15, 'علوم الإعلامية': 11, 'آداب': 7, 'اقتصاد وتصرف': 6, 'رياضة': 3}
+  tawjih-only unique program_codes (36): ['11512', '11629', '11744', '11832', '13522', '13524', '18318', '20512', '20528', '23318', '30573', '30750', '31311', '31503', '34503', '34629', '34741', '40103', '40162', '40570', '40841', '41523', '42570', '50207', '50301', '50311', '51797', '54604', '60479', '60522', '60573', '70209', '75506', '82546', '83318', '83844']
+
+  PDF context for tawjih-only codes (from guide_2026_tp.txt):
+
+  --- 11512 ---
+(code not found as a standalone line in guide text)
+
+  --- 11629 ---
+(code not found as a standalone line in guide text)
+
+  --- 11744 ---
+11744
+88.24 12 FG+SVT (+)ﺏﺍﺩﺁ ﻲﻌﻴﺒﻄﻟﺍ ﺝﻼﻌﻟﺍ- ﺔﺤﺼﻟﺍ ﺕﺎﻴﻨﻘﺗﻭ ﻡﻮﻠﻌﻟ ﺎﻴﻠﻌﻟﺍ ﺔﺳﺭﺪﻤﻟﺍ
+(ﺭﺎﻨﻤﻟﺍ ﺲﻧﻮﺗ ﺔﻌﻣﺎﺟ)ﺲﻧﻮﺘﺑ
+ﻦﻣ ﻦﻴﺤﺟﺎﻨﻠﻟ ﺔﺼﺼﺨﻣ ﺔﺒﻌﺷ
+ﺕﺍﺫ ﺔﺒﻌﺷﻭ ﻦﻴﻓﻮﻔﻜﻤﻟﺍ ﺪﻫﺎﻌﻣ
+ﻞﻴﻔﻨﺘﻟﺎﺑ ﺔﻴﻨﻌﻣ ﺮﻴﻏﻭ ﺭﺎﺒﺘﺧﺍ
+ﻲﻓﺍﺮﻐﺠﻟﺍ
+
+  --- 11832 ---
+11832
+ﺎﻴﺟﻮﻟﻮﻴﺟ - ﺎﻴﺟﻮﻟﻮﻴﺑ- ﺔﻴﺒﻄﻟﺍ ﺕﺎﻴﺟﻮﻟﻮﻨﻜﺘﻠﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+(ﺭﺎﻨﻤﻟﺍ ﺲﻧﻮﺗ ﺔﻌﻣﺎﺟ)ﺲﻧﻮﺘﺑ
+115.68 27 FG+(M+SP+SVT)/3 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+
+  --- 13522 ---
+13522
+ﺀﺎﻴﻤﻴﻛ - ﺀﺎﻳﺰﻴﻓ/ﺀﺎﻳﺰﻴﻓ - ﺕﺎﻴﺿﺎﻳﺭ- ﺕﺎﺳﺍﺭﺪﻠﻟ ﻱﺮﻴﻀﺤﺘﻟﺍ ﺪﻬﻌﻤﻟﺍ
+ﺲﻧﻮﺗ ﺔﻌﻣﺎﺟ)ﺭﺎﻨﻤﻟﺎﺑ ﺔﻴﺳﺪﻨﻬﻟﺍ
+(ﺭﺎﻨﻤﻟﺍ
+154.94 77 FG+(M+SP)/2 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+170.91 10 FG+(M+SP)/2 ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+
+  --- 13524 ---
+(code not found as a standalone line in guide text)
+
+  --- 18318 ---
+(code not found as a standalone line in guide text)
+
+  --- 20512 ---
+20512
+ﺔﺌﻴﺒﻠﻟ ﺔﻴﺟﻮﻟﻮﻴﺒﻟﺍ ﺔﺒﻗﺍﺮﻤﻟﺍ- (ﺝﺎﻃﺮﻗ ﺔﻌﻣﺎﺟ)ﺕﺭﺰﻨﺒﺑ ﻡﻮﻠﻌﻟﺍ ﺔﻴﻠﻛ
+80.8 33 FG+SVT ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+
+  --- 20528 ---
+(code not found as a standalone line in guide text)
+
+  --- 23318 ---
+(code not found as a standalone line in guide text)
+
+  --- 30573 ---
+30573
+ﺕﻻﺎﺼﺗﻹﺍ- ﻭ ﺔﻴﻣﻼﻋﻼﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+ﺔﻌﻣﺎﺟ)ﺔﺳﻮﺴﺑ ﻝﺎﺼﺗﻻﺍ ﺕﺎﻴﺟﻮﻟﻮﻨﻜﺗ
+(ﺔﺳﻮﺳ
+123.73 13 FG+(M+SP+Info)/3 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+156.75 4 FG+(M+SP+Info)/3 ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+126.41 41 FG+(M+SP+Algo)/3 ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+
+  --- 30750 ---
+30750
+ﺔﻴﺣﺍﺮﺠﻟﺍ ﺕﺎﻴﻠﻤﻌﻟﺍ ﺔﻋﺎﻗ ﺔﻴﺗﺍﻭﺩﺃ- ﺕﺎﻴﻨﻘﺗ ﻭ ﻡﻮﻠﻌﻟ ﺎﻴﻠﻌﻟﺍ ﺔﺳﺭﺪﻤﻟﺍ
+(ﺔﺳﻮﺳ ﺔﻌﻣﺎﺟ)ﺔﺳﻮﺴﺑ ﺔﺤﺼﻟﺍ
+149.22 21 FG+SVT ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+
+  --- 31311 ---
+(code not found as a standalone line in guide text)
+
+  --- 31503 ---
+(code not found as a standalone line in guide text)
+
+  --- 34503 ---
+(code not found as a standalone line in guide text)
+
+  --- 34629 ---
+34629
+ﻲﻋﺎﻨﺼﻟﺍ ﻚﻴﻧﻭﺮﺘﻜﻟﻻﺍ- ﺔﻌﻣﺎﺟ)ﺮﻴﺘﺴﻨﻤﻟﺎﺑ ﻡﻮﻠﻌﻟﺍ ﺔﻴﻠﻛ
+ﺔﻴﺗﺍﻭﺩﻷﺍﻭ ﺕﺎﺳﺎﻴﻘﻟﺍ- (ﺮﻴﺘﺴﻨﻤﻟﺍ
+ﺔﻟﻮﻤﺤﻤﻟﺍ ﻢﻈﻨﻟﺍ-
+98.83 36 FG+(M+SP)/2 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+107.79 160 FG+(M+SP+TE)/3 ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+120.58 4 FG+(M+SP)/2 ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+
+  --- 34741 ---
+34741
+ﺔﻌﺷﻷﺎﺑ ﺓﺍﻭﺍﺪﻤﻟﺍﻭ ﻲﺒﻄﻟﺍ ﺮﻳﻮﺼﺘﻟﺍ- ﺔﺤﺼﻟﺍ ﺕﺎﻴﻨﻘﺗﻭ ﻡﻮﻠﻌﻟ ﺎﻴﻠﻌﻟﺍ ﺔﺳﺭﺪﻤﻟﺍ
+(ﺮﻴﺘﺴﻨﻤﻟﺍ ﺔﻌﻣﺎﺟ)ﺮﻴﺘﺴﻨﻤﻟﺎﺑ
+150.95 48 FG+SVT ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+
+  --- 40103 ---
+40103
+ﺔﻴﺴﻧﺮﻔﻟﺍ ﺓﺭﺎﻀﺤﻟﺍﻭ ﺏﺍﺩﻵﺍﻭ ﺔﻐﻠﻟﺍ- ﺔﻴﻧﺎﺴﻧﻹﺍ ﻡﻮﻠﻌﻟﺍﻭ ﺏﺍﺩﻵﺍ ﺔﻴﻠﻛ
+(ﺲﻗﺎﻔﺻ ﺔﻌﻣﺎﺟ)ﺲﻗﺎﻔﺼﺑ
+- 1 FG+F ﺕﺎﻴﺿﺎﻳﺭ
+119.46 1 FG+F ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+77.04 15 FG+F ﻑﺮﺼﺗﻭ ﺩﺎﺼﺘﻗﺇ
+104.59 1 FG+F ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+- 1 FG+F ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+- 1 FG+F ﺔﺿﺎﻳﺭ
+
+  --- 40162 ---
+(code not found as a standalone line in guide text)
+
+  --- 40570 ---
+(code not found as a standalone line in guide text)
+
+  --- 40841 ---
+40841
+ﺔﻴﺋﺍﺬﻐﻟﺍ ﺐﻴﻟﺎﺳﻷﺍ ﺔﺳﺪﻨﻫ- ﺎﻴﺟﻮﻟﻮﻨﻜﺗﻮﻴﺒﻠﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+ﺔﻴﻛﺬﻟﺍ ﺔﺤﺼﻟﺍﻭ ﺔﻳﺬﻐﺘﻟﺍ- (ﺲﻗﺎﻔﺻ ﺔﻌﻣﺎﺟ)ﺲﻗﺎﻔﺼﺑ
+ﺕﺎﺠﺘﻨﻤﻟﺍ ﻲﻓ ﻢﻜﺤﺘﻟﺍﻭ ﺔﻣﻼﺴﻟﺍﻭ ﺓﺩﻮﺠﻟﺍ-
+103.09 23 FG+(SP+SVT)/2 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ ﺔﻴﺋﺍﺬﻐﻟﺍ
+
+  --- 41523 ---
+41523
+ﺕﺎﻧﺎﻴﺒﻟﺍ ﻞﻴﻠﺤﺗﻭ ﺔﻤﺨﻀﻟﺍ ﺕﺎﻧﺎﻴﺒﻟﺍ- ﺎﻳﺪﻴﻤﺘﻠﻤﻟﺍ ﻭ ﺔﻴﻣﻼﻋﻼﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+ﺔﻴﻠﻋﺎﻔﺘﻟﺍ ﺔﻤﻈﻧﻷﺍﻭ ﺕﺎﻴﺠﻣﺮﺒﻟﺍ ﺔﺳﺪﻨﻫ- (ﺲﻗﺎﻔﺻ ﺔﻌﻣﺎﺟ)ﺲﻗﺎﻔﺼﺑ
+138.9 58 FG+(M+Info)/2 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+155.49 8 FG+(M+Info)/2 ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+128.1 185 FG+(M+Algo)/2 ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+
+  --- 42570 ---
+(code not found as a standalone line in guide text)
+
+  --- 50207 ---
+50207
+ﺔﻴﻠﺧﺍﺩ ﺔﺳﺪﻨﻫ- ﻑﺮﺤﻟﺍ ﻭ ﻥﻮﻨﻔﻠﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+(ﺲﺑﺎﻗ ﺔﻌﻣﺎﺟ)ﺲﺑﺎﻘﺑ
+- 3 FG+PH ﺕﺎﻴﺿﺎﻳﺭ
+122.58 5 FG+PH ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+93.71 67 FG+PH ﻑﺮﺼﺗﻭ ﺩﺎﺼﺘﻗﺇ
+86.77 31 FG+PH ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+82.83 20 FG+PH ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+122.86 1 FG+PH ﺔﺿﺎﻳﺭ
+
+  --- 50301 ---
+50301
+ﺹﺎﺨﻟﺍ ﻥﻮﻧﺎﻘﻟﺍ- ﺔﻴﻧﻮﻧﺎﻘﻟﺍ ﺕﺎﺳﺍﺭﺪﻠﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+ﻡﺎﻌﻟﺍ ﻥﻮﻧﺎﻘﻟﺍ- (ﺲﺑﺎﻗ ﺔﻌﻣﺎﺟ)ﺲﺑﺎﻘﺑ
+106.21 6 FG+(AR+FR)/2 ﺕﺎﻴﺿﺎﻳﺭ
+116.4 9 FG+(AR+FR)/2 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+78.38 58 FG+(AR+FR)/2 ﻑﺮﺼﺗﻭ ﺩﺎﺼﺘﻗﺇ
+77.5 1 FG+(AR+FR)/2 ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+119.34 1 FG+(AR+FR)/2 ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+150.05 8 FG+(AR+FR)/2 ﺔﺿﺎﻳﺭ
+
+  --- 50311 ---
+50311
+ﺔﻴﻧﻭﺮﺘﻜﻟﻹﺍ ﻝﺎﻤﻋﻷﺍ- ﺔﻌﻣﺎﺟ)ﺲﺑﺎﻘﺑ ﻑﺮﺼﺘﻠﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+ﻝﺎﻤﻋﻷﺍ ﺀﺎﻛﺫ- (ﺲﺑﺎﻗ
+ﻝﺎﻤﻋﻷﺍ ﺕﺎﻣﻮﻠﻌﻣ ﻢﻈﻧ-
+112.13 11 FG+(M+Info)/2 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+113.81 95 FG+(M+Info)/2 ﻑﺮﺼﺗﻭ ﺩﺎﺼﺘﻗﺇ
+104.35 2 FG+(M+Info)/2 ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+102.37 78 FG+(M+Algo)/2 ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+
+  --- 51797 ---
+(code not found as a standalone line in guide text)
+
+  --- 54604 ---
+(code not found as a standalone line in guide text)
+
+  --- 60479 ---
+(code not found as a standalone line in guide text)
+
+  --- 60522 ---
+60522
+ﺀﺎﻴﻤﻴﻛ - ﺀﺎﻳﺰﻴﻓ/ﺀﺎﻳﺰﻴﻓ - ﺕﺎﻴﺿﺎﻳﺭ- ﺕﺎﺳﺍﺭﺪﻠﻟ ﻱﺮﻴﻀﺤﺘﻟﺍ ﺪﻬﻌﻤﻟﺍ
+(ﺔﺼﻔﻗ ﺔﻌﻣﺎﺟ)ﺔﺼﻔﻘﺑ ﺔﻴﺳﺪﻨﻬﻟﺍ
+87.87 59 FG+(M+SP)/2 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+75.54 7 FG+(M+SP)/2 ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+
+  --- 60573 ---
+60573
+ﺕﻻﺎﺼﺗﻹﺍ- ﻭ ﺔﻴﻘﻴﺒﻄﺘﻟﺍ ﻡﻮﻠﻌﻠﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+ﻲﻋﺎﻨﻄﺻﻹﺍ ﺀﺎﻛﺬﻟﺍ- (ﺔﺼﻔﻗ ﺔﻌﻣﺎﺟ)ﺔﺼﻔﻘﺑ ﺎﻴﺟﻮﻟﻮﻨﻜﺘﻟﺍ
+87.18 16 FG+(M+SP+Info)/3 ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+102.81 6 FG+(M+SP+Info)/3 ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+77.94 53 FG+(M+SP+Algo)/3 ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+
+  --- 70209 ---
+70209
+ﻱﺮﺼﺑ ﻲﻌﻤﺳ ﺭﺎﻬﺷﺇ- ﻑﺮﺤﻟﺍﻭ ﻥﻮﻨﻔﻠﻟ ﻲﻟﺎﻌﻟﺍ ﺪﻬﻌﻤﻟﺍ
+ﻲﻄﺨﻟﺍ ﻢﻴﻤﺼﺘﻟﺍ- (ﻥﺍﻭﺮﻴﻘﻟﺍ ﺔﻌﻣﺎﺟ)ﻥﺍﻭﺮﻴﻘﻟﺎﺑ
+- 6 FG+PH ﺕﺎﻴﺿﺎﻳﺭ
+85.23 6 FG+PH ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+69.67 76 FG+PH ﻑﺮﺼﺗﻭ ﺩﺎﺼﺘﻗﺇ
+75.29 32 FG+PH ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+79.35 36 FG+PH ﺔﻴﻣﻼﻋﻹﺍ ﻡﻮﻠﻋ
+135.42 2 FG+PH ﺔﺿﺎﻳﺭ
+
+  --- 75506 ---
+75506
+- 6 FG ﺕﺎﻴﺿﺎﻳﺭ ﺓﺩﺪﺠﺘﻤﻟﺍ ﺕﺎﻗﺎﻄﻟﺍﻭ ﺩﺍﻮﻤﻟﺍ- ﻱﺪﻴﺴﺑ ﺕﺎﻴﻨﻘﺘﻟﺍ ﻭ ﻡﻮﻠﻌﻟﺍ ﺔﻴﻠﻛ ﺩﺍﻮﻤﻟﺍ ﻡﻮﻠﻋ ﻲﻓ ﺓﺯﺎﺟﻹﺍ
+(ﻥﺍﻭﺮﻴﻘﻟﺍ ﺔﻌﻣﺎﺟ)ﺪﻳﺯﻮﺑ (ﺪﻣﺃ)ﺕﺍﻮﻨﺳ 3
+- 58 FG ﺔﻴﺒﻳﺮﺠﺗ ﻡﻮﻠﻋ
+- 8 FG ﺔﻴﻨﻘﺘﻟﺍ ﻡﻮﻠﻌﻟﺍ
+
+  --- 82546 ---
+(code not found as a standalone line in guide text)
+
+  --- 83318 ---
+(code not found as a standalone line in guide text)
+
+  --- 83844 ---
+(code not found as a standalone line in guide text)
+
+Score agreement (score_2025 vs orientation_score, year=2025):
+  {'ok_match': 2296, 'ok_blank': 640, 'PROBLEM_mismatch': 165, 'PROBLEM_blank_but_taw_nonzero': 1}
+  NOTE: score_2025 (capacity/PDF) is the confirmed source of truth for the merge -- mismatches below are informational only, not blocking.
+[INFO] 166 rows where score_2025 and orientation_score disagree:
+    {'program_code': '10104', 'bac_type': 'علوم الإعلامية', 'score_2025': 96.36, 'orientation_score': 120.3, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10106', 'bac_type': 'آداب', 'score_2025': 88.69, 'orientation_score': 90.38, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10106', 'bac_type': 'اقتصاد وتصرف', 'score_2025': 85.13, 'orientation_score': 89.21, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10106', 'bac_type': 'علوم الإعلامية', 'score_2025': 124.08, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10107', 'bac_type': 'علوم الإعلامية', 'score_2025': 113.62, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10107', 'bac_type': 'علوم تقنية', 'score_2025': 99.33, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10118', 'bac_type': 'علوم الإعلامية', 'score_2025': 104.08, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10118', 'bac_type': 'علوم تقنية', 'score_2025': 83.87, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10122', 'bac_type': 'علوم الإعلامية', 'score_2025': 127.57, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10123', 'bac_type': 'علوم الإعلامية', 'score_2025': 112.49, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10162', 'bac_type': 'اقتصاد وتصرف', 'score_2025': 77.13, 'orientation_score': 102.22, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10162', 'bac_type': 'رياضة', 'score_2025': 104.74, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10162', 'bac_type': 'علوم الإعلامية', 'score_2025': 88.57, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10167', 'bac_type': 'اقتصاد وتصرف', 'score_2025': 90.84, 'orientation_score': 93.64, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10167', 'bac_type': 'علوم الإعلامية', 'score_2025': 104.04, 'orientation_score': 104.43, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10192', 'bac_type': 'علوم الإعلامية', 'score_2025': 118.0, 'orientation_score': 126.5, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10193', 'bac_type': 'رياضة', 'score_2025': 128.09, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10193', 'bac_type': 'علوم الإعلامية', 'score_2025': 91.97, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10195', 'bac_type': 'اقتصاد وتصرف', 'score_2025': 96.72, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    {'program_code': '10195', 'bac_type': 'علوم تجريبية', 'score_2025': 114.64, 'orientation_score': 0.0, 'score_check': 'PROBLEM_mismatch'}
+    ... and 146 more rows not shown
+
+[OK] no negative capacity_2026 values.
+
+============================================================
+No problems found.

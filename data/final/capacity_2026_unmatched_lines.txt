@@ -1,0 +1,3 @@
+0 unmatched candidate lines (contain 'FG' or a recognized row shape, but couldn't be fully parsed)
+Extend BAC_TYPE_TOKENS in parse_capacity_2026.py if these reveal new token variants.
+

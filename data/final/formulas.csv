@@ -1,678 +1,738 @@
-program_code_3digit,formula,bac_type
-101,FG+A,Informatique
-101,FG+A,Lettres
-101,FG+A,Mathematiques
-101,FG+A,Sciences Experimentales
-101,FG+A,Economie et Gestion
-102,FG+Ang,Informatique
-102,FG+Ang,Lettres
-102,FG+Ang,Mathematiques
-102,FG+Ang,Sciences Experimentales
-102,FG+Ang,Sciences Techniques
-102,FG+Ang,Sport
-102,FG+Ang,Economie et Gestion
-103,FG+F,Informatique
-103,FG+F,Lettres
-103,FG+F,Mathematiques
-103,FG+F,Sciences Experimentales
-103,FG+F,Sciences Techniques
-103,FG+F,Sport
-103,FG+F,Economie et Gestion
-104,FG+ESP,Informatique
-104,FG+ESP,Lettres
-104,FG+ESP,Mathematiques
-104,FG+ESP,Sciences Experimentales
-104,FG+ESP,Sciences Techniques
-104,FG+ESP,Sport
-104,FG+ESP,Economie et Gestion
-105,FG+IT,Informatique
-105,FG+IT,Lettres
-105,FG+IT,Mathematiques
-105,FG+IT,Sciences Experimentales
-105,FG+IT,Sciences Techniques
-105,FG+IT,Sport
-105,FG+IT,Economie et Gestion
-106,FG+ALL,Informatique
-106,FG+ALL,Lettres
-106,FG+ALL,Mathematiques
-106,FG+ALL,Sciences Experimentales
-106,FG+ALL,Sciences Techniques
-106,FG+ALL,Sport
-106,FG+ALL,Economie et Gestion
-107,FG+(A+Ang+F)/3,Informatique
-107,FG+(A+Ang+F)/3,Lettres
-107,FG+(A+Ang+F)/3,Mathematiques
-107,FG+(A+Ang+F)/3,Sciences Experimentales
-107,FG+(A+Ang+F)/3,Sciences Techniques
-107,FG+(A+Ang+F)/3,Sport
-107,FG+(A+Ang+F)/3,Economie et Gestion
-108,FG+(A+Ang+F)/3,Informatique
-108,FG+(A+Ang+F)/3,Lettres
-108,FG+(A+Ang+F)/3,Mathematiques
-108,FG+(A+Ang+F)/3,Sciences Experimentales
-108,FG+(A+Ang+F)/3,Sciences Techniques
-108,FG+(A+Ang+F)/3,Sport
-108,FG+(A+Ang+F)/3,Economie et Gestion
-118,FG+PH,Informatique
-118,FG+(HG+PH)/2,Lettres
-118,FG+PH,Mathematiques
-118,FG+PH,Sciences Experimentales
-118,FG+PH,Sciences Techniques
-118,FG+PH,Sport
-118,FG+(HG+PH)/2,Economie et Gestion
-119,FG+(A+F)/2,Informatique
-119,FG+(A+F)/2,Lettres
-119,FG+(A+F)/2,Mathematiques
-119,FG+(A+F)/2,Sciences Experimentales
-119,FG+(A+F)/2,Sciences Techniques
-119,FG+(A+F)/2,Sport
-119,FG+(A+F)/2,Economie et Gestion
-120,FG+PH,Informatique
-120,FG+(HG+PH)/2,Lettres
-120,FG+PH,Mathematiques
-120,FG+PH,Sciences Experimentales
-120,FG+PH,Sciences Techniques
-120,FG+(HG+PH)/2,Economie et Gestion
-121,FG+PH,Informatique
-121,FG+PH,Lettres
-121,FG+PH,Mathematiques
-121,FG+PH,Sciences Experimentales
-121,FG+PH,Sciences Techniques
-121,FG+PH,Sport
-121,FG+PH,Economie et Gestion
-122,FG+PH,Informatique
-122,FG+PH,Lettres
-122,FG+PH,Mathematiques
-122,FG+PH,Sciences Experimentales
-122,FG+PH,Sciences Techniques
-122,FG+PH,Sport
-122,FG+PH,Economie et Gestion
-123,FG+F,Informatique
-123,FG+(F+HG)/2,Lettres
-123,FG+F,Mathematiques
-123,FG+F,Sciences Experimentales
-123,FG+F,Sciences Techniques
-123,FG+F,Sport
-123,FG+(F+HG)/2,Economie et Gestion
-124,FG+F,Informatique
-124,FG+(F+HG)/2,Lettres
-124,FG+F,Mathematiques
-124,FG+F,Sciences Experimentales
-124,FG+F,Sciences Techniques
-124,FG+(F+HG)/2,Economie et Gestion
-138,FG+A,Informatique
-138,FG+A,Lettres
-138,FG+A,Mathematiques
-138,FG+A,Sciences Experimentales
-138,FG+A,Sciences Techniques
-138,FG+A,Sport
-138,FG+A,Economie et Gestion
-139,FG+A,Informatique
-139,FG+A,Lettres
-139,FG+A,Mathematiques
-139,FG+A,Sciences Experimentales
-139,FG+A,Sciences Techniques
-139,FG+A,Sport
-139,FG+A,Economie et Gestion
-147,FG+(A+Ang+F)/3,Informatique
-147,FG+(A+Ang+F)/3,Lettres
-147,FG+(A+Ang+F)/3,Mathematiques
-147,FG+(A+Ang+F)/3,Sciences Experimentales
-147,FG+(A+Ang+F)/3,Sciences Techniques
-147,FG+(A+Ang+F)/3,Sport
-147,FG+(A+Ang+F)/3,Economie et Gestion
-158,FG+(M+Algo)/2,Informatique
-158,FG+(M+Info)/2,Mathematiques
-158,FG+(M+Info)/2,Sciences Experimentales
-158,FG+(M+Info)/2,Sciences Techniques
-159,FG+F,Informatique
-159,FG+(F+HG)/2,Lettres
-159,FG+F,Mathematiques
-159,FG+F,Sciences Experimentales
-159,FG+F,Sciences Techniques
-159,FG+(F+HG)/2,Economie et Gestion
-160,FG+(F+Ang)/2,Informatique
-160,FG+(F+Ang+HG)/3,Lettres
-160,FG+(F+Ang)/2,Mathematiques
-160,FG+(F+Ang)/2,Sciences Experimentales
-160,FG+(F+Ang)/2,Sciences Techniques
-160,FG+(F+Ang+HG)/3,Economie et Gestion
-161,FG+F,Informatique
-161,FG+(F+HG)/2,Lettres
-161,FG+F,Mathematiques
-161,FG+F,Sciences Experimentales
-161,FG+F,Sciences Techniques
-161,FG+F,Sport
-161,FG+(F+HG)/2,Economie et Gestion
-162,FG+F,Informatique
-162,FG+(F+HG)/2,Lettres
-162,FG+F,Mathematiques
-162,FG+F,Sciences Experimentales
-162,FG+F,Sciences Techniques
-162,FG+F,Sport
-162,FG+(F+HG)/2,Economie et Gestion
-164,FG+(M+Algo)/2,Informatique
-164,FG+(M+Info)/2,Mathematiques
-164,FG+(M+Info)/2,Sciences Experimentales
-164,FG+(M+Info)/2,Sciences Techniques
-167,FG+F,Informatique
-167,FG+(F+HG)/2,Lettres
-167,FG+F,Mathematiques
-167,FG+F,Sciences Experimentales
-167,FG+F,Sciences Techniques
-167,FG+F,Sport
-167,FG+(F+HG)/2,Economie et Gestion
-168,FG+(M+Algo)/2,Informatique
-168,FG+(M+Info)/2,Mathematiques
-168,FG+(M+Info)/2,Sciences Experimentales
-168,FG+(M+Info)/2,Sciences Techniques
-190,FG+(2A+Ang+F)/4,Informatique
-190,FG+(2A+Ang+F)/4,Lettres
-190,FG+(2A+Ang+F)/4,Mathematiques
-190,FG+(2A+Ang+F)/4,Sciences Experimentales
-190,FG+(2A+Ang+F)/4,Sciences Techniques
-190,FG+(2A+Ang+F)/4,Sport
-190,FG+(2A+Ang+F)/4,Economie et Gestion
-191,FG+(A+Ang+2F)/4,Informatique
-191,FG+(A+Ang+2F)/4,Lettres
-191,FG+(A+Ang+2F)/4,Mathematiques
-191,FG+(A+Ang+2F)/4,Sciences Experimentales
-191,FG+(A+Ang+2F)/4,Sciences Techniques
-191,FG+(A+Ang+2F)/4,Sport
-191,FG+(A+Ang+2F)/4,Economie et Gestion
-192,FG+(A+2Ang+F)/4,Informatique
-192,FG+(A+2Ang+F)/4,Lettres
-192,FG+(A+2Ang+F)/4,Mathematiques
-192,FG+(A+2Ang+F)/4,Sciences Experimentales
-192,FG+(A+2Ang+F)/4,Sciences Techniques
-192,FG+(A+2Ang+F)/4,Sport
-192,FG+(A+2Ang+F)/4,Economie et Gestion
-193,FG+(A+Ang+F+PH)/4,Informatique
-193,FG+(A+F+HG+PH)/4,Lettres
-193,FG+(A+Ang+F+PH)/4,Mathematiques
-193,FG+(A+Ang+F+PH)/4,Sciences Experimentales
-193,FG+(A+Ang+F+PH)/4,Sciences Techniques
-193,FG+(A+Ang+F+PH)/4,Sport
-193,FG+(A+F+HG+PH)/4,Economie et Gestion
-194,FG+(A+Ang+F+PH)/4,Informatique
-194,FG+(A+F+HG+PH)/4,Lettres
-194,FG+(A+Ang+F+PH)/4,Mathematiques
-194,FG+(A+Ang+F+PH)/4,Sciences Experimentales
-194,FG+(A+Ang+F+PH)/4,Sciences Techniques
-194,FG+(A+Ang+F+PH)/4,Sport
-194,FG+(A+F+HG+PH)/4,Economie et Gestion
-195,FG+(A+Ang+F+PH)/4,Informatique
-195,FG+(A+F+HG+PH)/4,Lettres
-195,FG+(A+Ang+F+PH)/4,Mathematiques
-195,FG+(A+Ang+F+PH)/4,Sciences Experimentales
-195,FG+(A+Ang+F+PH)/4,Sciences Techniques
-195,FG+(A+Ang+F+PH)/4,Sport
-195,FG+(A+F+HG+PH)/4,Economie et Gestion
-200,FG+PH,Informatique
-200,FG+PH,Lettres
-200,FG+PH,Mathematiques
-200,FG+PH,Sciences Experimentales
-200,FG+PH,Sciences Techniques
-200,FG+PH,Sport
-200,FG+PH,Economie et Gestion
-201,FG+PH,Informatique
-201,FG+PH,Lettres
-201,FG+PH,Mathematiques
-201,FG+PH,Sciences Experimentales
-201,FG+PH,Sciences Techniques
-201,FG+PH,Sport
-201,FG+PH,Economie et Gestion
-202,FG+PH,Informatique
-202,FG+PH,Lettres
-202,FG+PH,Mathematiques
-202,FG+PH,Sciences Experimentales
-202,FG+PH,Sciences Techniques
-202,FG+PH,Sport
-202,FG+PH,Economie et Gestion
-203,FG+PH,Informatique
-203,FG+PH,Mathematiques
-203,FG+PH,Lettres
-203,FG+PH,Sciences Experimentales
-203,FG+PH,Sciences Techniques
-203,FG+PH,Sport
-203,FG+PH,Economie et Gestion
-207,FG+PH,Informatique
-207,FG+PH,Lettres
-207,FG+PH,Mathematiques
-207,FG+PH,Sciences Experimentales
-207,FG+PH,Sciences Techniques
-207,FG+PH,Sport
-207,FG+PH,Economie et Gestion
-208,FG+PH,Informatique
-208,FG+PH,Lettres
-208,FG+PH,Mathematiques
-208,FG+PH,Sciences Experimentales
-208,FG+PH,Sciences Techniques
-208,FG+PH,Sport
-208,FG+PH,Economie et Gestion
-209,FG+PH,Informatique
-209,FG+PH,Lettres
-209,FG+PH,Mathematiques
-209,FG+PH,Sciences Experimentales
-209,FG+PH,Sciences Techniques
-209,FG+PH,Sport
-209,FG+PH,Economie et Gestion
-244,FG+PH,Lettres
-244,FG+PH,Mathematiques
-244,FG+PH,Sciences Experimentales
-244,FG+PH,Sciences Techniques
-244,FG+PH,Economie et Gestion
-246,FG+STI,Informatique
-246,FG+Info,Mathematiques
-246,FG+Info,Sciences Experimentales
-246,FG+Info,Sciences Techniques
-247,FG+STI,Informatique
-247,FG+Info,Mathematiques
-247,FG+Info,Sciences Experimentales
-247,FG+Info,Sciences Techniques
-260,FG+STI,Informatique
-260,FG+Info,Lettres
-260,FG+Info,Mathematiques
-260,FG+Info,Sciences Experimentales
-260,FG+Info,Sciences Techniques
-260,FG+Info,Economie et Gestion
-265,FG+PH,Informatique
-265,FG+PH,Lettres
-265,FG+PH,Mathematiques
-265,FG+PH,Sciences Experimentales
-265,FG+PH,Sciences Techniques
-265,FG+PH,Economie et Gestion
-301,FG+(A+F)/2,Informatique
-301,FG+(A+F)/2,Lettres
-301,FG+(A+F)/2,Mathematiques
-301,FG+(A+F)/2,Sciences Experimentales
-301,FG+(A+F)/2,Sciences Techniques
-301,FG+(A+F)/2,Sport
-301,FG+(A+F)/2,Economie et Gestion
-311,FG+(M+Algo)/2,Informatique
-311,FG+(M+Info)/2,Mathematiques
-311,FG+(M+Info)/2,Sciences Experimentales
-311,FG+(M+Info)/2,Sciences Techniques
-311,FG+(M+Info)/2,Economie et Gestion
-312,FG+M,Mathematiques
-312,FG+M,Sciences Experimentales
-312,FG+(M+Ec)/2,Economie et Gestion
-318,FG+M,Informatique
-318,FG+M,Mathematiques
-318,FG+M,Sciences Experimentales
-318,FG+M,Sciences Techniques
-318,FG+(M+Ge)/2,Economie et Gestion
-322,FG+(M+SP)/2,Informatique
-322,FG+(M+SP)/2,Mathematiques
-322,FG+(M+SP)/2,Sciences Experimentales
-346,FG+(A+F)/2,Lettres
-346,FG+(A+F)/2,Economie et Gestion
-347,FG+PH,Informatique
-347,FG+HG,Lettres
-347,FG+PH,Mathematiques
-347,FG+PH,Sciences Experimentales
-347,FG+PH,Sciences Techniques
-347,FG+HG,Economie et Gestion
-355,FG+(HG+PH)/2,Lettres
-355,FG+(HG+PH)/2,Economie et Gestion
-360,FG+Algo,Informatique
-360,FG+Info,Mathematiques
-360,FG+Info,Sciences Experimentales
-360,FG+Info,Economie et Gestion
-362,FG+(A+Ang+F)/3,Informatique
-362,FG+(A+Ang+F)/3,Lettres
-362,FG+(A+Ang+F)/3,Mathematiques
-362,FG+(A+Ang+F)/3,Sciences Experimentales
-362,FG+(A+Ang+F)/3,Sciences Techniques
-362,FG+(A+Ang+F)/3,Economie et Gestion
-363,FG+(A+Ang+F)/3,Informatique
-363,FG+(A+Ang+F)/3,Lettres
-363,FG+(A+Ang+F)/3,Mathematiques
-363,FG+(A+Ang+F)/3,Sciences Experimentales
-363,FG+(A+Ang+F)/3,Sciences Techniques
-363,FG+(A+Ang+F)/3,Economie et Gestion
-377,FG+Max((Ang-15)|0)+Max((M-12)|0),Informatique
-377,FG+Max((Ang-15)|0)+Max((M-12)|0),Mathematiques
-377,FG+Max((Ang-15)|0)+Max((M-12)|0),Sciences Experimentales
-377,FG+Max((Ang-15)|0)+Max((M-12)|0),Sciences Techniques
-377,FG+Max((Ang-15)|0)+Max((M-12)|0),Economie et Gestion
-391,FG+M,Informatique
-391,FG+M,Mathematiques
-391,FG+M,Sciences Experimentales
-391,FG+M,Sciences Techniques
-391,FG+(M+Ge)/2,Economie et Gestion
-394,FG+M,Informatique
-394,FG+M,Mathematiques
-394,FG+M,Sciences Experimentales
-394,FG+M,Sciences Techniques
-394,FG+(M+Ge)/2,Economie et Gestion
-396,FG+M,Informatique
-396,FG+M,Mathematiques
-396,FG+M,Sciences Experimentales
-396,FG+M,Sciences Techniques
-396,FG+(M+Ge)/2,Economie et Gestion
-422,FG+(M+SP)/2,Informatique
-422,FG+(M+SP)/2,Mathematiques
-422,FG+(M+SP)/2,Sciences Experimentales
-440,FG+(F+Ang+EP)/3,Informatique
-440,FG+(F+Ang+EP)/3,Lettres
-440,FG+(F+Ang+EP)/3,Mathematiques
-440,FG+(F+Ang+EP)/3,Sciences Experimentales
-440,FG+(F+Ang+EP)/3,Sciences Techniques
-440,FG+(F+Ang+EP)/3,Sport
-440,FG+(F+Ang+EP)/3,Economie et Gestion
-443,FG+PH,Informatique
-443,FG+PH,Lettres
-443,FG+PH,Mathematiques
-443,FG+PH,Sciences Experimentales
-443,FG+PH,Sciences Techniques
-443,FG+PH,Sport
-443,FG+PH,Economie et Gestion
-450,FG+EP,Informatique
-450,FG+EP,Lettres
-450,FG+EP,Mathematiques
-450,FG+EP,Sciences Experimentales
-450,FG+EP,Sciences Techniques
-450,FG+SB,Sport
-450,FG+EP,Economie et Gestion
-452,FG+(F+Ang)/2,Informatique
-452,FG+(F+Ang)/2,Lettres
-452,FG+(F+Ang)/2,Mathematiques
-452,FG+(F+Ang)/2,Sciences Experimentales
-452,FG+(F+Ang)/2,Sciences Techniques
-452,FG+(F+Ang)/2,Sport
-452,FG+(F+Ang)/2,Economie et Gestion
-453,FG+(F+Ang)/2,Informatique
-453,FG+(F+Ang)/2,Lettres
-453,FG+(F+Ang)/2,Mathematiques
-453,FG+(F+Ang)/2,Sciences Experimentales
-453,FG+(F+Ang)/2,Sciences Techniques
-453,FG+(F+Ang)/2,Sport
-453,FG+(F+Ang)/2,Economie et Gestion
-470,FG+PH,Informatique
-470,FG+PH,Lettres
-470,FG+PH,Mathematiques
-470,FG+PH,Sciences Experimentales
-470,FG+PH,Sciences Techniques
-470,FG+PH,Sport
-470,FG+PH,Economie et Gestion
-473,FG+(F+Ang+PH)/3,Informatique
-473,FG+(F+Ang+PH)/3,Lettres
-473,FG+(F+Ang+PH)/3,Mathematiques
-473,FG+(F+Ang+PH)/3,Sciences Experimentales
-473,FG+(F+Ang+PH)/3,Sciences Techniques
-473,FG+(F+Ang+PH)/3,Sport
-473,FG+(F+Ang+PH)/3,Economie et Gestion
-477,FG+(A+F)/2,Informatique
-477,FG+(A+F)/2,Lettres
-477,FG+(A+F)/2,Mathematiques
-477,FG+(A+F)/2,Sciences Experimentales
-477,FG+(A+F)/2,Sciences Techniques
-477,FG+(A+F)/2,Economie et Gestion
-501,FG+(M+SP)/2,Mathematiques
-501,FG+(M+SP)/2,Sciences Experimentales
-501,FG+(M+SP)/2,Sciences Techniques
-502,FG+(M+SP)/2,Mathematiques
-502,FG+(M+SP)/2,Sciences Experimentales
-502,FG+(M+SP)/2,Sciences Techniques
-503,FG+(M+SP)/2,Mathematiques
-503,FG+(M+SP)/2,Sciences Experimentales
-503,FG+(M+SP)/2,Sciences Techniques
-504,FG+(M+SP)/2,Mathematiques
-504,FG+(M+SP)/2,Sciences Experimentales
-504,FG+(M+SP)/2,Sciences Techniques
-505,FG+M,Informatique
-505,FG+M,Mathematiques
-505,FG+M,Sciences Experimentales
-505,FG+M,Sciences Techniques
-506,FG+(M+SP+TE)/3,Sciences Techniques
-507,FG+M,Informatique
-507,FG+M,Mathematiques
-507,FG+M,Sciences Experimentales
-507,FG+M,Sciences Techniques
-509,FG+SVT,Mathematiques
-509,FG+SVT,Sciences Experimentales
-510,FG+SVT,Mathematiques
-510,FG+SVT,Sciences Experimentales
-510,FG+SP,Sciences Techniques
-512,FG+SVT,Mathematiques
-512,FG+SVT,Sciences Experimentales
-513,FG+SVT,Mathematiques
-513,FG+SVT,Sciences Experimentales
-514,FG+(M+SP)/2,Mathematiques
-514,FG+(M+SP)/2,Sciences Experimentales
-514,FG+(M+SP)/2,Sciences Techniques
-515,FG+(M+SP)/2,Informatique
-515,FG+(M+SP+SVT)/3,Mathematiques
-515,FG+(M+SP+SVT)/3,Sciences Experimentales
-515,FG+(M+SP)/2,Sciences Techniques
-516,FG+(M+SP)/2,Informatique
-516,FG+(M+SP+SVT)/3,Mathematiques
-516,FG+(M+SP+SVT)/3,Sciences Experimentales
-516,FG+(M+SP)/2,Sciences Techniques
-517,FG+(M+SP+SVT)/3,Mathematiques
-517,FG+(M+SP+SVT)/3,Sciences Experimentales
-518,FG+(M+SP+Algo)/3,Informatique
-518,FG+(M+SP+Info)/3,Mathematiques
-518,FG+(M+SP+Info)/3,Sciences Experimentales
-518,FG+(M+SP+Info)/3,Sciences Techniques
-519,FG+(M+SP+Algo)/3,Informatique
-519,FG+(M+SP+Info)/3,Mathematiques
-519,FG+(M+SP+Info)/3,Sciences Experimentales
-519,FG+(M+SP+Info)/3,Sciences Techniques
-520,FG+(M+SP+Algo)/3,Informatique
-520,FG+(M+SP+Info)/3,Mathematiques
-520,FG+(M+SP+Info)/3,Sciences Experimentales
-520,FG+(M+SP+Info)/3,Sciences Techniques
-521,FG+(M+SP+SVT)/3,Mathematiques
-521,FG+(M+SP+SVT)/3,Sciences Experimentales
-522,FG+(M+SP)/2,Informatique
-522,FG+(M+SP)/2,Mathematiques
-522,FG+(M+SP)/2,Sciences Experimentales
-523,FG+(M+Algo)/2,Informatique
-523,FG+(M+Info)/2,Mathematiques
-523,FG+(M+Info)/2,Sciences Experimentales
-523,FG+(M+Info)/2,Sciences Techniques
-524,FG+(M+Algo)/2,Informatique
-524,FG+(M+Info)/2,Mathematiques
-524,FG+(M+Info)/2,Sciences Experimentales
-524,FG+(M+Info)/2,Sciences Techniques
-525,FG+(M+Algo+2Ang)/4,Informatique
-525,FG+(M+Info+2Ang)/4,Mathematiques
-525,FG+(M+Info+2Ang)/4,Sciences Experimentales
-525,FG+(M+Info+2Ang)/4,Sciences Techniques
-526,FG+(M+Algo+2Ang)/4,Informatique
-526,FG+(M+Info+2Ang)/4,Mathematiques
-526,FG+(M+Info+2Ang)/4,Sciences Experimentales
-526,FG+(M+Info+2Ang)/4,Sciences Techniques
-532,FG+(M+SP+TE)/3,Sciences Techniques
-545,FG+(SP+SVT)/2,Mathematiques
-545,FG+(SP+SVT)/2,Sciences Experimentales
-546,FG+(SP+SVT)/2,Mathematiques
-546,FG+(SP+SVT)/2,Sciences Experimentales
-547,FG+SP,Sciences Experimentales
-547,FG+SP,Sciences Techniques
-547,FG+Ge,Economie et Gestion
-548,FG+(HG+PH)/2,Lettres
-548,FG+(HG+PH)/2,Economie et Gestion
-550,FG+(M+SP)/2,Mathematiques
-550,FG+(M+SP)/2,Sciences Experimentales
-550,FG+(M+SP)/2,Sciences Techniques
-551,FG+(M+SP)/2,Mathematiques
-551,FG+(M+SP)/2,Sciences Experimentales
-551,FG+(M+SP)/2,Sciences Techniques
-566,FG+(M+Algo)/2,Informatique
-566,FG+(M+Info)/2,Mathematiques
-566,FG+(M+Info)/2,Sciences Experimentales
-566,FG+(M+Info)/2,Sciences Techniques
-566,FG+(M+Info)/2,Economie et Gestion
-568,FG+(M+SP+Algo)/3,Informatique
-568,FG+(M+SP+Info)/3,Mathematiques
-568,FG+(M+SP+Info)/3,Sciences Experimentales
-568,FG+(M+SP+TE)/3,Sciences Techniques
-570,FG+(M+SP)/2,Informatique
-570,FG+(M+SP)/2,Mathematiques
-570,FG+(M+SP)/2,Sciences Experimentales
-570,FG+(M+SP+TE)/3,Sciences Techniques
-571,FG+SP,Informatique
-571,FG+SP,Mathematiques
-571,FG+SP,Sciences Experimentales
-571,FG+(SP+TE)/2,Sciences Techniques
-572,FG+(M+SP+Algo)/3,Informatique
-572,FG+(M+SP+Info)/3,Mathematiques
-572,FG+(M+SP+Info)/3,Sciences Experimentales
-572,FG+(M+SP+Info)/3,Sciences Techniques
-573,FG+(M+SP+Algo)/3,Informatique
-573,FG+(M+SP+Info)/3,Mathematiques
-573,FG+(M+SP+Info)/3,Sciences Experimentales
-573,FG+(M+SP+Info)/3,Sciences Techniques
-574,FG+(M+Algo)/2,Informatique
-574,FG+(M+Info)/2,Mathematiques
-574,FG+(M+Info)/2,Sciences Experimentales
-574,FG+(M+TE)/2,Sciences Techniques
-574,FG+(M+Info)/2,Economie et Gestion
-576,FG+(M+SP)/2,Informatique
-576,FG+(M+SP)/2,Mathematiques
-576,FG+(M+SP)/2,Sciences Experimentales
-576,FG+(M+SP)/2,Sciences Techniques
-577,FG+(M+SP)/2,Informatique
-577,FG+(M+SP)/2,Mathematiques
-577,FG+(M+SP)/2,Sciences Experimentales
-577,FG+(M+SP)/2,Sciences Techniques
-580,FG+(M+SP+Info)/3,Mathematiques
-580,FG+(M+SP+Info)/3,Sciences Experimentales
-580,FG+(M+SP+Info)/3,Sciences Techniques
-597,FG+(M+SP)/2,Mathematiques
-597,FG+(M+SP)/2,Sciences Experimentales
-597,FG+(M+SP)/2,Sciences Techniques
-603,FG+(M+SP+Info)/3,Mathematiques
-603,FG+(M+SP+Info)/3,Sciences Experimentales
-603,FG+(M+SP+Info)/3,Sciences Techniques
-604,FG+(M+SP)/2,Mathematiques
-604,FG+(M+SP)/2,Sciences Experimentales
-604,FG+(M+SP+TE)/3,Sciences Techniques
-611,FG+(A+Ang+F+PH)/4,Informatique
-611,FG+(A+Ang+F+PH)/4,Lettres
-611,FG+(A+Ang+F+PH)/4,Mathematiques
-611,FG+(A+Ang+F+PH)/4,Sciences Experimentales
-611,FG+(A+Ang+F+PH)/4,Sciences Techniques
-611,FG+(A+Ang+F+PH)/4,Sport
-611,FG+(A+Ang+F+PH)/4,Economie et Gestion
-612,FG+(A+Ang+F+PH)/4,Informatique
-612,FG+(A+Ang+F+PH)/4,Lettres
-612,FG+(A+Ang+F+PH)/4,Mathematiques
-612,FG+(A+Ang+F+PH)/4,Sciences Experimentales
-612,FG+(A+Ang+F+PH)/4,Sciences Techniques
-612,FG+(A+Ang+F+PH)/4,Sport
-612,FG+(A+Ang+F+PH)/4,Economie et Gestion
-622,FG+STI,Informatique
-622,FG+Info,Lettres
-622,FG+Info,Mathematiques
-622,FG+Info,Sciences Experimentales
-622,FG+Info,Sciences Techniques
-622,FG+Info,Economie et Gestion
-629,FG+(M+SP)/2,Informatique
-629,FG+(M+SP)/2,Mathematiques
-629,FG+(M+SP)/2,Sciences Experimentales
-629,FG+(M+SP+TE)/3,Sciences Techniques
-671,FG+(M+SP)/2,Informatique
-671,FG+(M+SP)/2,Mathematiques
-671,FG+(M+SP)/2,Sciences Experimentales
-671,FG+(M+SP+TE)/3,Sciences Techniques
-672,FG+(M+SP+Algo)/3,Informatique
-672,FG+(M+SP+Info)/3,Mathematiques
-672,FG+(M+SP+Info)/3,Sciences Experimentales
-672,FG+(M+SP+Info)/3,Sciences Techniques
-673,FG+M,Informatique
-673,FG+M,Mathematiques
-673,FG+M,Sciences Experimentales
-673,FG+M,Sciences Techniques
-673,FG+M,Economie et Gestion
-700,FG+SVT,Lettres
-700,FG+SVT,Mathematiques
-700,FG+SVT,Sciences Experimentales
-700,FG+SB,Sport
-701,FG+SVT,Lettres
-701,FG+(SP+SVT)/2,Mathematiques
-701,FG+(SP+SVT)/2,Sciences Experimentales
-701,FG+(SP+SB)/2,Sport
-702,FG+SVT,Lettres
-702,FG+SVT,Mathematiques
-702,FG+SVT,Sciences Experimentales
-702,FG+SB,Sport
-739,FG+SVT,Mathematiques
-739,FG+SVT,Sciences Experimentales
-739,FG+SP,Sciences Techniques
-740,FG+SVT,Mathematiques
-740,FG+SVT,Sciences Experimentales
-741,FG+SVT,Mathematiques
-741,FG+SVT,Sciences Experimentales
-742,FG+SVT,Lettres
-742,FG+SVT,Mathematiques
-742,FG+SVT,Sciences Experimentales
-742,FG+SB,Sport
-743,FG+(SP+SVT)/2,Mathematiques
-743,FG+(SP+SVT)/2,Sciences Experimentales
-744,FG+SVT,Lettres
-744,FG+SVT,Mathematiques
-744,FG+SVT,Sciences Experimentales
-744,FG+SB,Sport
-745,FG+SVT,Lettres
-745,FG+SVT,Mathematiques
-745,FG+SVT,Sciences Experimentales
-746,FG+SVT,Mathematiques
-746,FG+SVT,Sciences Experimentales
-747,FG+SVT,Lettres
-747,FG+SVT,Mathematiques
-747,FG+SVT,Sciences Experimentales
-747,FG+SVT,Sport
-748,FG+SVT,Lettres
-748,FG+SVT,Mathematiques
-748,FG+SVT,Sciences Experimentales
-748,FG+SB,Sport
-749,FG+(M+SP)/2,Mathematiques
-749,FG+(M+SP)/2,Sciences Experimentales
-750,FG+SVT,Mathematiques
-750,FG+SVT,Sciences Experimentales
-752,FG+SVT,Lettres
-752,FG+SVT,Mathematiques
-752,FG+SVT,Sciences Experimentales
-752,FG+SB,Sport
-753,FG+(SP+SVT)/2,Mathematiques
-753,FG+(SP+SVT)/2,Sciences Experimentales
-754,FG+SVT,Lettres
-754,FG+SVT,Mathematiques
-754,FG+SVT,Sciences Experimentales
-754,FG+SB,Sport
-759,FG+SP,Informatique
-759,FG+(SP+SVT)/2,Mathematiques
-759,FG+(SP+SVT)/2,Sciences Experimentales
-759,FG+SP,Sciences Techniques
-760,FG+SVT,Lettres
-760,FG+SVT,Mathematiques
-760,FG+SVT,Sciences Experimentales
-760,FG+SB,Sport
-797,FG+SVT,Lettres
-797,FG+SVT,Mathematiques
-797,FG+SVT,Sciences Experimentales
-797,FG+SB,Sport
-799,FG+SVT,Lettres
-799,FG+SVT,Mathematiques
-799,FG+SVT,Sciences Experimentales
-799,FG+SB,Sport
-832,FG+(M+SP+SVT)/3,Mathematiques
-832,FG+(M+SP+SVT)/3,Sciences Experimentales
-840,FG+(SP+SVT)/2,Mathematiques
-840,FG+(SP+SVT)/2,Sciences Experimentales
-841,FG+(SP+SVT)/2,Mathematiques
-841,FG+(SP+SVT)/2,Sciences Experimentales
-842,FG+SVT,Lettres
-842,FG+SVT,Mathematiques
-842,FG+SVT,Sciences Experimentales
-842,FG+SP,Sciences Techniques
-844,FG+SVT,Mathematiques
-844,FG+SVT,Sciences Experimentales
-844,FG+TE,Sciences Techniques
-846,FG+(SP+SVT)/2,Mathematiques
-846,FG+(SP+SVT)/2,Sciences Experimentales
-846,FG+SP,Sciences Techniques
+﻿program_code_3digit,formula,bac_code
+101,FG+A,INFO
+101,FG+A,LET
+101,FG+A,MATH
+101,FG+A,EXP
+101,FG+A,ECO
+102,FG+Ang,INFO
+102,FG+Ang,LET
+102,FG+Ang,MATH
+102,FG+Ang,EXP
+102,FG+Ang,TECH
+102,FG+Ang,SPORT
+102,FG+Ang,ECO
+103,FG+F,INFO
+103,FG+F,LET
+103,FG+F,MATH
+103,FG+F,EXP
+103,FG+F,TECH
+103,FG+F,SPORT
+103,FG+F,ECO
+104,FG+ESP,INFO
+104,FG+ESP,LET
+104,FG+ESP,MATH
+104,FG+ESP,EXP
+104,FG+ESP,TECH
+104,FG+ESP,SPORT
+104,FG+ESP,ECO
+105,FG+IT,INFO
+105,FG+IT,LET
+105,FG+IT,MATH
+105,FG+IT,EXP
+105,FG+IT,TECH
+105,FG+IT,SPORT
+105,FG+IT,ECO
+106,FG+ALL,INFO
+106,FG+ALL,LET
+106,FG+ALL,MATH
+106,FG+ALL,EXP
+106,FG+ALL,TECH
+106,FG+ALL,SPORT
+106,FG+ALL,ECO
+107,FG+(A+Ang+F)/3,INFO
+107,FG+(A+Ang+F)/3,LET
+107,FG+(A+Ang+F)/3,MATH
+107,FG+(A+Ang+F)/3,EXP
+107,FG+(A+Ang+F)/3,TECH
+107,FG+(A+Ang+F)/3,SPORT
+107,FG+(A+Ang+F)/3,ECO
+108,FG+(A+Ang+F)/3,INFO
+108,FG+(A+Ang+F)/3,LET
+108,FG+(A+Ang+F)/3,MATH
+108,FG+(A+Ang+F)/3,EXP
+108,FG+(A+Ang+F)/3,TECH
+108,FG+(A+Ang+F)/3,SPORT
+108,FG+(A+Ang+F)/3,ECO
+118,FG+PH,INFO
+118,FG+(HG+PH)/2,LET
+118,FG+PH,MATH
+118,FG+PH,EXP
+118,FG+PH,TECH
+118,FG+PH,SPORT
+118,FG+(HG+PH)/2,ECO
+119,FG+(A+F)/2,INFO
+119,FG+(A+F)/2,LET
+119,FG+(A+F)/2,MATH
+119,FG+(A+F)/2,EXP
+119,FG+(A+F)/2,TECH
+119,FG+(A+F)/2,SPORT
+119,FG+(A+F)/2,ECO
+120,FG+PH,INFO
+120,FG+(HG+PH)/2,LET
+120,FG+PH,MATH
+120,FG+PH,EXP
+120,FG+PH,TECH
+120,FG+(HG+PH)/2,ECO
+121,FG+PH,INFO
+121,FG+PH,LET
+121,FG+PH,MATH
+121,FG+PH,EXP
+121,FG+PH,TECH
+121,FG+PH,SPORT
+121,FG+PH,ECO
+122,FG+PH,INFO
+122,FG+PH,LET
+122,FG+PH,MATH
+122,FG+PH,EXP
+122,FG+PH,TECH
+122,FG+PH,SPORT
+122,FG+PH,ECO
+123,FG+F,INFO
+123,FG+(F+HG)/2,LET
+123,FG+F,MATH
+123,FG+F,EXP
+123,FG+F,TECH
+123,FG+F,SPORT
+123,FG+(F+HG)/2,ECO
+124,FG+F,INFO
+124,FG+(F+HG)/2,LET
+124,FG+F,MATH
+124,FG+F,EXP
+124,FG+F,TECH
+124,FG+(F+HG)/2,ECO
+138,FG+A,INFO
+138,FG+A,LET
+138,FG+A,MATH
+138,FG+A,EXP
+138,FG+A,TECH
+138,FG+A,SPORT
+138,FG+A,ECO
+139,FG+A,INFO
+139,FG+A,LET
+139,FG+A,MATH
+139,FG+A,EXP
+139,FG+A,TECH
+139,FG+A,SPORT
+139,FG+A,ECO
+147,FG+(A+Ang+F)/3,INFO
+147,FG+(A+Ang+F)/3,LET
+147,FG+(A+Ang+F)/3,MATH
+147,FG+(A+Ang+F)/3,EXP
+147,FG+(A+Ang+F)/3,TECH
+147,FG+(A+Ang+F)/3,SPORT
+147,FG+(A+Ang+F)/3,ECO
+158,FG+(M+Algo)/2,INFO
+158,FG+(M+Info)/2,MATH
+158,FG+(M+Info)/2,EXP
+158,FG+(M+Info)/2,TECH
+159,FG+F,INFO
+159,FG+(F+HG)/2,LET
+159,FG+F,MATH
+159,FG+F,EXP
+159,FG+F,TECH
+159,FG+(F+HG)/2,ECO
+160,FG+(F+Ang)/2,INFO
+160,FG+(F+Ang+HG)/3,LET
+160,FG+(F+Ang)/2,MATH
+160,FG+(F+Ang)/2,EXP
+160,FG+(F+Ang)/2,TECH
+160,FG+(F+Ang+HG)/3,ECO
+161,FG+F,INFO
+161,FG+(F+HG)/2,LET
+161,FG+F,MATH
+161,FG+F,EXP
+161,FG+F,TECH
+161,FG+F,SPORT
+161,FG+(F+HG)/2,ECO
+162,FG+F,INFO
+162,FG+(F+HG)/2,LET
+162,FG+F,MATH
+162,FG+F,EXP
+162,FG+F,TECH
+162,FG+F,SPORT
+162,FG+(F+HG)/2,ECO
+164,FG+(M+Algo)/2,INFO
+164,FG+(M+Info)/2,MATH
+164,FG+(M+Info)/2,EXP
+164,FG+(M+Info)/2,TECH
+167,FG+F,INFO
+167,FG+(F+HG)/2,LET
+167,FG+F,MATH
+167,FG+F,EXP
+167,FG+F,TECH
+167,FG+F,SPORT
+167,FG+(F+HG)/2,ECO
+168,FG+(M+Algo)/2,INFO
+168,FG+(M+Info)/2,MATH
+168,FG+(M+Info)/2,EXP
+168,FG+(M+Info)/2,TECH
+190,FG+(2A+Ang+F)/4,INFO
+190,FG+(2A+Ang+F)/4,LET
+190,FG+(2A+Ang+F)/4,MATH
+190,FG+(2A+Ang+F)/4,EXP
+190,FG+(2A+Ang+F)/4,TECH
+190,FG+(2A+Ang+F)/4,SPORT
+190,FG+(2A+Ang+F)/4,ECO
+191,FG+(A+Ang+2F)/4,INFO
+191,FG+(A+Ang+2F)/4,LET
+191,FG+(A+Ang+2F)/4,MATH
+191,FG+(A+Ang+2F)/4,EXP
+191,FG+(A+Ang+2F)/4,TECH
+191,FG+(A+Ang+2F)/4,SPORT
+191,FG+(A+Ang+2F)/4,ECO
+192,FG+(A+2Ang+F)/4,INFO
+192,FG+(A+2Ang+F)/4,LET
+192,FG+(A+2Ang+F)/4,MATH
+192,FG+(A+2Ang+F)/4,EXP
+192,FG+(A+2Ang+F)/4,TECH
+192,FG+(A+2Ang+F)/4,SPORT
+192,FG+(A+2Ang+F)/4,ECO
+193,FG+(A+Ang+F+PH)/4,INFO
+193,FG+(A+F+HG+PH)/4,LET
+193,FG+(A+Ang+F+PH)/4,MATH
+193,FG+(A+Ang+F+PH)/4,EXP
+193,FG+(A+Ang+F+PH)/4,TECH
+193,FG+(A+Ang+F+PH)/4,SPORT
+193,FG+(A+F+HG+PH)/4,ECO
+194,FG+(A+Ang+F+PH)/4,INFO
+194,FG+(A+F+HG+PH)/4,LET
+194,FG+(A+Ang+F+PH)/4,MATH
+194,FG+(A+Ang+F+PH)/4,EXP
+194,FG+(A+Ang+F+PH)/4,TECH
+194,FG+(A+Ang+F+PH)/4,SPORT
+194,FG+(A+F+HG+PH)/4,ECO
+195,FG+(A+Ang+F+PH)/4,INFO
+195,FG+(A+F+HG+PH)/4,LET
+195,FG+(A+Ang+F+PH)/4,MATH
+195,FG+(A+Ang+F+PH)/4,EXP
+195,FG+(A+Ang+F+PH)/4,TECH
+195,FG+(A+Ang+F+PH)/4,SPORT
+195,FG+(A+F+HG+PH)/4,ECO
+200,FG+PH,INFO
+200,FG+PH,LET
+200,FG+PH,MATH
+200,FG+PH,EXP
+200,FG+PH,TECH
+200,FG+PH,SPORT
+200,FG+PH,ECO
+201,FG+PH,INFO
+201,FG+PH,LET
+201,FG+PH,MATH
+201,FG+PH,EXP
+201,FG+PH,TECH
+201,FG+PH,SPORT
+201,FG+PH,ECO
+202,FG+PH,INFO
+202,FG+PH,LET
+202,FG+PH,MATH
+202,FG+PH,EXP
+202,FG+PH,TECH
+202,FG+PH,SPORT
+202,FG+PH,ECO
+203,FG+PH,INFO
+203,FG+PH,MATH
+203,FG+PH,LET
+203,FG+PH,EXP
+203,FG+PH,TECH
+203,FG+PH,SPORT
+203,FG+PH,ECO
+207,FG+PH,INFO
+207,FG+PH,LET
+207,FG+PH,MATH
+207,FG+PH,EXP
+207,FG+PH,TECH
+207,FG+PH,SPORT
+207,FG+PH,ECO
+208,FG+PH,INFO
+208,FG+PH,LET
+208,FG+PH,MATH
+208,FG+PH,EXP
+208,FG+PH,TECH
+208,FG+PH,SPORT
+208,FG+PH,ECO
+209,FG+PH,INFO
+209,FG+PH,LET
+209,FG+PH,MATH
+209,FG+PH,EXP
+209,FG+PH,TECH
+209,FG+PH,SPORT
+209,FG+PH,ECO
+244,FG+PH,LET
+244,FG+PH,MATH
+244,FG+PH,EXP
+244,FG+PH,TECH
+244,FG+PH,ECO
+246,FG+STI,INFO
+246,FG+Info,MATH
+246,FG+Info,EXP
+246,FG+Info,TECH
+247,FG+STI,INFO
+247,FG+Info,MATH
+247,FG+Info,EXP
+247,FG+Info,TECH
+260,FG+STI,INFO
+260,FG+Info,LET
+260,FG+Info,MATH
+260,FG+Info,EXP
+260,FG+Info,TECH
+260,FG+Info,ECO
+265,FG+PH,INFO
+265,FG+PH,LET
+265,FG+PH,MATH
+265,FG+PH,EXP
+265,FG+PH,TECH
+265,FG+PH,ECO
+301,FG+(A+F)/2,INFO
+301,FG+(A+F)/2,LET
+301,FG+(A+F)/2,MATH
+301,FG+(A+F)/2,EXP
+301,FG+(A+F)/2,TECH
+301,FG+(A+F)/2,SPORT
+301,FG+(A+F)/2,ECO
+311,FG+(M+Algo)/2,INFO
+311,FG+(M+Info)/2,MATH
+311,FG+(M+Info)/2,EXP
+311,FG+(M+Info)/2,TECH
+311,FG+(M+Info)/2,ECO
+312,FG+M,MATH
+312,FG+M,EXP
+312,FG+(M+Ec)/2,ECO
+318,FG+M,INFO
+318,FG+M,MATH
+318,FG+M,EXP
+318,FG+M,TECH
+318,FG+(M+Ge)/2,ECO
+322,FG+(M+SP)/2,INFO
+322,FG+(M+SP)/2,MATH
+322,FG+(M+SP)/2,EXP
+346,FG+(A+F)/2,LET
+346,FG+(A+F)/2,ECO
+347,FG+PH,INFO
+347,FG+HG,LET
+347,FG+PH,MATH
+347,FG+PH,EXP
+347,FG+PH,TECH
+347,FG+HG,ECO
+355,FG+(HG+PH)/2,LET
+355,FG+(HG+PH)/2,ECO
+360,FG+Algo,INFO
+360,FG+Info,MATH
+360,FG+Info,EXP
+360,FG+Info,ECO
+362,FG+(A+Ang+F)/3,INFO
+362,FG+(A+Ang+F)/3,LET
+362,FG+(A+Ang+F)/3,MATH
+362,FG+(A+Ang+F)/3,EXP
+362,FG+(A+Ang+F)/3,TECH
+362,FG+(A+Ang+F)/3,ECO
+363,FG+(A+Ang+F)/3,INFO
+363,FG+(A+Ang+F)/3,LET
+363,FG+(A+Ang+F)/3,MATH
+363,FG+(A+Ang+F)/3,EXP
+363,FG+(A+Ang+F)/3,TECH
+363,FG+(A+Ang+F)/3,ECO
+377,FG+Max((Ang-15)|0)+Max((M-12)|0),INFO
+377,FG+Max((Ang-15)|0)+Max((M-12)|0),MATH
+377,FG+Max((Ang-15)|0)+Max((M-12)|0),EXP
+377,FG+Max((Ang-15)|0)+Max((M-12)|0),TECH
+377,FG+Max((Ang-15)|0)+Max((M-12)|0),ECO
+391,FG+M,INFO
+391,FG+M,MATH
+391,FG+M,EXP
+391,FG+M,TECH
+391,FG+(M+Ge)/2,ECO
+394,FG+M,INFO
+394,FG+M,MATH
+394,FG+M,EXP
+394,FG+M,TECH
+394,FG+(M+Ge)/2,ECO
+396,FG+M,INFO
+396,FG+M,MATH
+396,FG+M,EXP
+396,FG+M,TECH
+396,FG+(M+Ge)/2,ECO
+422,FG+(M+SP)/2,INFO
+422,FG+(M+SP)/2,MATH
+422,FG+(M+SP)/2,EXP
+440,FG+(F+Ang+EP)/3,INFO
+440,FG+(F+Ang+EP)/3,LET
+440,FG+(F+Ang+EP)/3,MATH
+440,FG+(F+Ang+EP)/3,EXP
+440,FG+(F+Ang+EP)/3,TECH
+440,FG+(F+Ang+EP)/3,SPORT
+440,FG+(F+Ang+EP)/3,ECO
+443,FG+PH,INFO
+443,FG+PH,LET
+443,FG+PH,MATH
+443,FG+PH,EXP
+443,FG+PH,TECH
+443,FG+PH,SPORT
+443,FG+PH,ECO
+450,FG+EP,INFO
+450,FG+EP,LET
+450,FG+EP,MATH
+450,FG+EP,EXP
+450,FG+EP,TECH
+450,FG+SB,SPORT
+450,FG+EP,ECO
+452,FG+(F+Ang)/2,INFO
+452,FG+(F+Ang)/2,LET
+452,FG+(F+Ang)/2,MATH
+452,FG+(F+Ang)/2,EXP
+452,FG+(F+Ang)/2,TECH
+452,FG+(F+Ang)/2,SPORT
+452,FG+(F+Ang)/2,ECO
+453,FG+(F+Ang)/2,INFO
+453,FG+(F+Ang)/2,LET
+453,FG+(F+Ang)/2,MATH
+453,FG+(F+Ang)/2,EXP
+453,FG+(F+Ang)/2,TECH
+453,FG+(F+Ang)/2,SPORT
+453,FG+(F+Ang)/2,ECO
+470,FG+PH,INFO
+470,FG+PH,LET
+470,FG+PH,MATH
+470,FG+PH,EXP
+470,FG+PH,TECH
+470,FG+PH,SPORT
+470,FG+PH,ECO
+473,FG+(F+Ang+PH)/3,INFO
+473,FG+(F+Ang+PH)/3,LET
+473,FG+(F+Ang+PH)/3,MATH
+473,FG+(F+Ang+PH)/3,EXP
+473,FG+(F+Ang+PH)/3,TECH
+473,FG+(F+Ang+PH)/3,SPORT
+473,FG+(F+Ang+PH)/3,ECO
+477,FG+(A+F)/2,INFO
+477,FG+(A+F)/2,LET
+477,FG+(A+F)/2,MATH
+477,FG+(A+F)/2,EXP
+477,FG+(A+F)/2,TECH
+477,FG+(A+F)/2,ECO
+501,FG+(M+SP)/2,MATH
+501,FG+(M+SP)/2,EXP
+501,FG+(M+SP)/2,TECH
+502,FG+(M+SP)/2,MATH
+502,FG+(M+SP)/2,EXP
+502,FG+(M+SP)/2,TECH
+503,FG+(M+SP)/2,MATH
+503,FG+(M+SP)/2,EXP
+503,FG+(M+SP)/2,TECH
+504,FG+(M+SP)/2,MATH
+504,FG+(M+SP)/2,EXP
+504,FG+(M+SP)/2,TECH
+505,FG+M,INFO
+505,FG+M,MATH
+505,FG+M,EXP
+505,FG+M,TECH
+506,FG+(M+SP+TE)/3,TECH
+507,FG+M,INFO
+507,FG+M,MATH
+507,FG+M,EXP
+507,FG+M,TECH
+509,FG+SVT,MATH
+509,FG+SVT,EXP
+510,FG+SVT,MATH
+510,FG+SVT,EXP
+510,FG+SP,TECH
+512,FG+SVT,MATH
+512,FG+SVT,EXP
+513,FG+SVT,MATH
+513,FG+SVT,EXP
+514,FG+(M+SP)/2,MATH
+514,FG+(M+SP)/2,EXP
+514,FG+(M+SP)/2,TECH
+515,FG+(M+SP)/2,INFO
+515,FG+(M+SP+SVT)/3,MATH
+515,FG+(M+SP+SVT)/3,EXP
+515,FG+(M+SP)/2,TECH
+516,FG+(M+SP)/2,INFO
+516,FG+(M+SP+SVT)/3,MATH
+516,FG+(M+SP+SVT)/3,EXP
+516,FG+(M+SP)/2,TECH
+517,FG+(M+SP+SVT)/3,MATH
+517,FG+(M+SP+SVT)/3,EXP
+518,FG+(M+SP+Algo)/3,INFO
+518,FG+(M+SP+Info)/3,MATH
+518,FG+(M+SP+Info)/3,EXP
+518,FG+(M+SP+Info)/3,TECH
+519,FG+(M+SP+Algo)/3,INFO
+519,FG+(M+SP+Info)/3,MATH
+519,FG+(M+SP+Info)/3,EXP
+519,FG+(M+SP+Info)/3,TECH
+520,FG+(M+SP+Algo)/3,INFO
+520,FG+(M+SP+Info)/3,MATH
+520,FG+(M+SP+Info)/3,EXP
+520,FG+(M+SP+Info)/3,TECH
+521,FG+(M+SP+SVT)/3,MATH
+521,FG+(M+SP+SVT)/3,EXP
+522,FG+(M+SP)/2,INFO
+522,FG+(M+SP)/2,MATH
+522,FG+(M+SP)/2,EXP
+523,FG+(M+Algo)/2,INFO
+523,FG+(M+Info)/2,MATH
+523,FG+(M+Info)/2,EXP
+523,FG+(M+Info)/2,TECH
+524,FG+(M+Algo)/2,INFO
+524,FG+(M+Info)/2,MATH
+524,FG+(M+Info)/2,EXP
+524,FG+(M+Info)/2,TECH
+525,FG+(M+Algo+2Ang)/4,INFO
+525,FG+(M+Info+2Ang)/4,MATH
+525,FG+(M+Info+2Ang)/4,EXP
+525,FG+(M+Info+2Ang)/4,TECH
+526,FG+(M+Algo+2Ang)/4,INFO
+526,FG+(M+Info+2Ang)/4,MATH
+526,FG+(M+Info+2Ang)/4,EXP
+526,FG+(M+Info+2Ang)/4,TECH
+532,FG+(M+SP+TE)/3,TECH
+545,FG+(SP+SVT)/2,MATH
+545,FG+(SP+SVT)/2,EXP
+546,FG+(SP+SVT)/2,MATH
+546,FG+(SP+SVT)/2,EXP
+547,FG+SP,EXP
+547,FG+SP,TECH
+547,FG+Ge,ECO
+548,FG+(HG+PH)/2,LET
+548,FG+(HG+PH)/2,ECO
+550,FG+(M+SP)/2,MATH
+550,FG+(M+SP)/2,EXP
+550,FG+(M+SP)/2,TECH
+551,FG+(M+SP)/2,MATH
+551,FG+(M+SP)/2,EXP
+551,FG+(M+SP)/2,TECH
+566,FG+(M+Algo)/2,INFO
+566,FG+(M+Info)/2,MATH
+566,FG+(M+Info)/2,EXP
+566,FG+(M+Info)/2,TECH
+566,FG+(M+Info)/2,ECO
+568,FG+(M+SP+Algo)/3,INFO
+568,FG+(M+SP+Info)/3,MATH
+568,FG+(M+SP+Info)/3,EXP
+568,FG+(M+SP+TE)/3,TECH
+570,FG+(M+SP)/2,INFO
+570,FG+(M+SP)/2,MATH
+570,FG+(M+SP)/2,EXP
+570,FG+(M+SP+TE)/3,TECH
+571,FG+SP,INFO
+571,FG+SP,MATH
+571,FG+SP,EXP
+571,FG+(SP+TE)/2,TECH
+572,FG+(M+SP+Algo)/3,INFO
+572,FG+(M+SP+Info)/3,MATH
+572,FG+(M+SP+Info)/3,EXP
+572,FG+(M+SP+Info)/3,TECH
+573,FG+(M+SP+Algo)/3,INFO
+573,FG+(M+SP+Info)/3,MATH
+573,FG+(M+SP+Info)/3,EXP
+573,FG+(M+SP+Info)/3,TECH
+574,FG+(M+Algo)/2,INFO
+574,FG+(M+Info)/2,MATH
+574,FG+(M+Info)/2,EXP
+574,FG+(M+TE)/2,TECH
+574,FG+(M+Info)/2,ECO
+576,FG+(M+SP)/2,INFO
+576,FG+(M+SP)/2,MATH
+576,FG+(M+SP)/2,EXP
+576,FG+(M+SP)/2,TECH
+577,FG+(M+SP)/2,INFO
+577,FG+(M+SP)/2,MATH
+577,FG+(M+SP)/2,EXP
+577,FG+(M+SP)/2,TECH
+580,FG+(M+SP+Info)/3,MATH
+580,FG+(M+SP+Info)/3,EXP
+580,FG+(M+SP+Info)/3,TECH
+597,FG+(M+SP)/2,MATH
+597,FG+(M+SP)/2,EXP
+597,FG+(M+SP)/2,TECH
+603,FG+(M+SP+Info)/3,MATH
+603,FG+(M+SP+Info)/3,EXP
+603,FG+(M+SP+Info)/3,TECH
+604,FG+(M+SP)/2,MATH
+604,FG+(M+SP)/2,EXP
+604,FG+(M+SP+TE)/3,TECH
+611,FG+(A+Ang+F+PH)/4,INFO
+611,FG+(A+Ang+F+PH)/4,LET
+611,FG+(A+Ang+F+PH)/4,MATH
+611,FG+(A+Ang+F+PH)/4,EXP
+611,FG+(A+Ang+F+PH)/4,TECH
+611,FG+(A+Ang+F+PH)/4,SPORT
+611,FG+(A+Ang+F+PH)/4,ECO
+612,FG+(A+Ang+F+PH)/4,INFO
+612,FG+(A+Ang+F+PH)/4,LET
+612,FG+(A+Ang+F+PH)/4,MATH
+612,FG+(A+Ang+F+PH)/4,EXP
+612,FG+(A+Ang+F+PH)/4,TECH
+612,FG+(A+Ang+F+PH)/4,SPORT
+612,FG+(A+Ang+F+PH)/4,ECO
+622,FG+STI,INFO
+622,FG+Info,LET
+622,FG+Info,MATH
+622,FG+Info,EXP
+622,FG+Info,TECH
+622,FG+Info,ECO
+629,FG+(M+SP)/2,INFO
+629,FG+(M+SP)/2,MATH
+629,FG+(M+SP)/2,EXP
+629,FG+(M+SP+TE)/3,TECH
+671,FG+(M+SP)/2,INFO
+671,FG+(M+SP)/2,MATH
+671,FG+(M+SP)/2,EXP
+671,FG+(M+SP+TE)/3,TECH
+672,FG+(M+SP+Algo)/3,INFO
+672,FG+(M+SP+Info)/3,MATH
+672,FG+(M+SP+Info)/3,EXP
+672,FG+(M+SP+Info)/3,TECH
+673,FG+M,INFO
+673,FG+M,MATH
+673,FG+M,EXP
+673,FG+M,TECH
+673,FG+M,ECO
+700,FG+SVT,LET
+700,FG+SVT,MATH
+700,FG+SVT,EXP
+700,FG+SB,SPORT
+701,FG+SVT,LET
+701,FG+(SP+SVT)/2,MATH
+701,FG+(SP+SVT)/2,EXP
+701,FG+(SP+SB)/2,SPORT
+702,FG+SVT,LET
+702,FG+SVT,MATH
+702,FG+SVT,EXP
+702,FG+SB,SPORT
+739,FG+SVT,MATH
+739,FG+SVT,EXP
+739,FG+SP,TECH
+740,FG+SVT,MATH
+740,FG+SVT,EXP
+741,FG+SVT,MATH
+741,FG+SVT,EXP
+742,FG+SVT,LET
+742,FG+SVT,MATH
+742,FG+SVT,EXP
+742,FG+SB,SPORT
+743,FG+(SP+SVT)/2,MATH
+743,FG+(SP+SVT)/2,EXP
+744,FG+SVT,LET
+744,FG+SVT,MATH
+744,FG+SVT,EXP
+744,FG+SB,SPORT
+745,FG+SVT,LET
+745,FG+SVT,MATH
+745,FG+SVT,EXP
+746,FG+SVT,MATH
+746,FG+SVT,EXP
+747,FG+SVT,LET
+747,FG+SVT,MATH
+747,FG+SVT,EXP
+747,FG+SVT,SPORT
+748,FG+SVT,LET
+748,FG+SVT,MATH
+748,FG+SVT,EXP
+748,FG+SB,SPORT
+749,FG+(M+SP)/2,MATH
+749,FG+(M+SP)/2,EXP
+750,FG+SVT,MATH
+750,FG+SVT,EXP
+752,FG+SVT,LET
+752,FG+SVT,MATH
+752,FG+SVT,EXP
+752,FG+SB,SPORT
+753,FG+(SP+SVT)/2,MATH
+753,FG+(SP+SVT)/2,EXP
+754,FG+SVT,LET
+754,FG+SVT,MATH
+754,FG+SVT,EXP
+754,FG+SB,SPORT
+759,FG+SP,INFO
+759,FG+(SP+SVT)/2,MATH
+759,FG+(SP+SVT)/2,EXP
+759,FG+SP,TECH
+760,FG+SVT,LET
+760,FG+SVT,MATH
+760,FG+SVT,EXP
+760,FG+SB,SPORT
+797,FG+SVT,LET
+797,FG+SVT,MATH
+797,FG+SVT,EXP
+797,FG+SB,SPORT
+799,FG+SVT,LET
+799,FG+SVT,MATH
+799,FG+SVT,EXP
+799,FG+SB,SPORT
+832,FG+(M+SP+SVT)/3,MATH
+832,FG+(M+SP+SVT)/3,EXP
+840,FG+(SP+SVT)/2,MATH
+840,FG+(SP+SVT)/2,EXP
+841,FG+(SP+SVT)/2,MATH
+841,FG+(SP+SVT)/2,EXP
+842,FG+SVT,LET
+842,FG+SVT,MATH
+842,FG+SVT,EXP
+842,FG+SP,TECH
+844,FG+SVT,MATH
+844,FG+SVT,EXP
+844,FG+TE,TECH
+846,FG+(SP+SVT)/2,MATH
+846,FG+(SP+SVT)/2,EXP
+846,FG+SP,TECH
+478,FG,EXP
+478,FG,MATH
+478,FG,TECH
+313,FG,ECO
+313,FG,EXP
+313,FG,MATH
+165,FG,ECO
+165,FG,EXP
+165,FG,INFO
+165,FG,LET
+165,FG,MATH
+166,FG,ECO
+166,FG,EXP
+166,FG,INFO
+166,FG,LET
+166,FG,MATH
+511,FG,EXP
+511,FG,MATH
+527,FG,EXP
+527,FG,MATH
+163,FG,ECO
+163,FG,EXP
+163,FG,INFO
+163,FG,LET
+163,FG,MATH
+442,FG,ECO
+442,FG,EXP
+442,FG,INFO
+442,FG,LET
+442,FG,MATH
+442,FG,SPORT
+442,FG,TECH
+616,FG,EXP
+616,FG,MATH
+616,FG,TECH
+479,FG,ECO
+479,FG,EXP
+479,FG,LET
+479,FG,MATH
+479,FG,TECH
+600,FG,TECH
+615,FG,TECH
+674,FG,TECH
+552,FG,EXP
+552,FG,INFO
+552,FG,MATH
+552,FG,TECH
+588,FG,EXP
+588,FG,INFO
+588,FG,MATH
+588,FG,TECH
+530,FG,EXP
+530,FG,MATH
+613,FG,ECO
+613,FG,EXP
+613,FG,INFO
+613,FG,LET
+613,FG,MATH
+613,FG,SPORT
+613,FG,TECH
