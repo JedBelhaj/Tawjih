@@ -6,9 +6,11 @@ FG/formula-eval logic can be unit-tested without spinning up Streamlit —
 see tests/.
 """
 
+import math
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -225,6 +227,16 @@ GOVERNORATE_ADJACENCY = {gov: tuple(sorted(neighbors)) for gov, neighbors in _ad
 # TODO: replace with the real home governorate.
 STUDENT_GOVERNORATE = "مدنين"
 
+# This student's real, official rank from the Ministry (رتبة المجموعة,
+# a.k.a. "group"/FG rank — confirmed 2026-07-26 to be the same ranking as
+# "rank by FG", not a separate metric) among all 9906 Bac Info candidates
+# nationally. Unlike STUDENT_GOVERNORATE/ESP marks above, this isn't a
+# placeholder — it's a real confirmed value, used to anchor
+# add_rank_prediction_columns()'s rank estimate (see RANK-BASED ADMISSION
+# PREDICTION below) since cross-checking the model against it found the
+# curve's own absolute-position estimate ~2% off.
+STUDENT_KNOWN_RANK = 7407
+
 
 def nearest_offering_governorate(home_governorate, offering_governorates, adjacency=None):
     """BFS over the governorate border graph for the closest governorate
@@ -354,20 +366,80 @@ def formula_string(terms):
 
 
 def _row_has_score(df):
-    """True where a row has a real historical cutoff, per the existing
-    ELIGIBLE_NO_CUTOFF / 0-sentinel convention (see prep_data())."""
+    """True where a row has a real historical cutoff.
+
+    Must be a positive check (== ELIGIBLE_WITH_CUTOFF), not a negative one
+    (!= ELIGIBLE_NO_CUTOFF) -- status_code has a third value, NOT_ELIGIBLE
+    (bug found 2026-07-27: program 34588 has status_code=NOT_ELIGIBLE and
+    orientation_score=0 for every bac_code, but the old `!=
+    ELIGIBLE_NO_CUTOFF` check treated NOT_ELIGIBLE as "has a score",
+    wrongly marking it has_own_score=True and is_new=False). This was
+    latent but harmless while eligibility came from the master DB's own
+    is_eligible flag, since NOT_ELIGIBLE rows never reached this function
+    at all; now that eligibility is sourced from formulas.csv (see
+    _formulas_eligibility_mask()), a row can be NOT_ELIGIBLE per the
+    master DB yet still eligible per formulas.csv, so the distinction
+    matters."""
     if "status_code" in df.columns:
-        return df["status_code"] != "ELIGIBLE_NO_CUTOFF"
+        return df["status_code"] == "ELIGIBLE_WITH_CUTOFF"
     return df["orientation_score"].fillna(0) > 0
+
+
+def _master_is_eligible_mask(df):
+    """The master DB's own is_eligible column -- unreliable (see
+    _formulas_eligibility_mask's docstring) and only used as a fallback
+    when formulas.csv can't be used to derive eligibility instead."""
+    if df["is_eligible"].dtype == object:
+        return df["is_eligible"].astype(str).str.lower().isin(["true", "1", "yes"])
+    return df["is_eligible"] == True  # noqa: E712
+
+
+def _formulas_eligibility_mask(app_db, formulas_df):
+    """A row is eligible iff formulas.csv has an entry for its (3-digit
+    program code, bac_code) pair -- NOT the master DB's own is_eligible /
+    status_code columns.
+
+    Confirmed unreliable 2026-07-27: program 34588 (بالمنستير, 3-digit
+    "588") is marked is_eligible=False/NOT_ELIGIBLE for INFO in the
+    master DB, yet formulas.csv has a real ("588", "FG", "INFO") entry --
+    and checking every other 3-digit code the master DB marks eligible
+    for INFO showed formulas.csv already covers all of them (plus 6 more
+    it wrongly excludes: 159, 161, 391, 394, 396, 576). Since eligibility
+    rules are structurally a property of the specialization (3-digit
+    code + bac_code), not a specific institution, and every institution
+    sharing a 3-digit code should share the same bac-type eligibility,
+    formulas.csv's coverage is the trustworthy signal -- consistent with
+    it already being the sole source of truth for formula *content* (see
+    the comment below on discarding formula_clean).
+
+    Falls back to _master_is_eligible_mask() if formulas_df isn't usable
+    (None/empty) or app_db has no bac_code column to match against --
+    there's nothing else to derive eligibility from in that case."""
+    if formulas_df is None or formulas_df.empty or "bac_code" not in app_db.columns:
+        return _master_is_eligible_mask(app_db)
+
+    code_3digit = app_db["program_code"].astype(str).str[-3:].str.strip().str.zfill(3)
+    bac_upper = app_db["bac_code"].astype(str).str.upper().str.strip()
+
+    f_df = formulas_df.copy()
+    bac_col = "bac_code" if "bac_code" in f_df.columns else "bac_type"
+    f_code_3d = f_df["program_code_3digit"].astype(str).str.strip().str.zfill(3)
+    f_bac_upper = f_df[bac_col].astype(str).str.upper().str.strip()
+    valid_pairs = set(zip(f_code_3d, f_bac_upper))
+
+    return pd.Series(
+        [pair in valid_pairs for pair in zip(code_3digit, bac_upper)],
+        index=app_db.index,
+    )
 
 
 def prep_data(app_db, formulas_df, selected_bac_code, fallback_label_ar=None, taken_optional_subjects=None,
               institution_gov_df=None, student_governorate=None):
-    # Filter eligible programs for the selected bac code
-    if app_db["is_eligible"].dtype == object:
-        eligible_mask = app_db["is_eligible"].astype(str).str.lower().isin(["true", "1", "yes"])
-    else:
-        eligible_mask = app_db["is_eligible"] == True
+    # Filter eligible programs for the selected bac code -- see
+    # _formulas_eligibility_mask()'s docstring for why this is sourced
+    # from formulas.csv rather than the master DB's own is_eligible /
+    # status_code columns.
+    eligible_mask = _formulas_eligibility_mask(app_db, formulas_df)
 
     # A program is genuinely "new" only if NONE of its eligible bac-type
     # rows (across all tracks) have a real historical cutoff — not just this
@@ -507,3 +579,270 @@ def parse_and_eval_formula_strict(formula, variables):
         return float(eval(f_str, {"__builtins__": {}}, variables))
     except Exception as exc:
         raise FormulaEvalError(f"formula {formula!r} (parsed as {f_str!r}) failed: {exc}") from exc
+
+
+# =====================================================================
+# RANK-BASED ADMISSION PREDICTION
+# =====================================================================
+# No source file has a per-student rank or the true size of the Bac Info
+# applicant pool -- the national orientation algorithm doesn't publish
+# that. This estimates rank from what the data does have: each program's
+# capacity_2026 (used as a proxy for last year's capacity -- there's no
+# capacity_2025 column) and its 2025 cutoff (orientation_score).
+#
+# Model: treat the whole INFO-eligible program menu as one waterfall --
+# sort programs by cutoff descending and accumulate capacity. The
+# cumulative capacity at a given cutoff level estimates how many students
+# nationally scored at or above that cutoff. This is exactly the todo
+# item's own description: "check whether there are still available seats
+# left for the student's rank once higher-ranked students have taken
+# their spots in higher-score programs/places".
+#
+# Known approximation: this pools cutoffs computed under different
+# per-program bonus formulas as if they were one consistent scale. Bonus
+# terms are secondary next to FG's ~0-200 range but do shift things
+# slightly, so there's no single "your national rank" number -- rank is
+# estimated separately per program, using that program's own formula
+# score against the curve built from that program's own peers.
+
+
+def build_rank_curve(filtered_db):
+    """(orientation_score, cumulative_capacity) mesh across every row in
+    filtered_db with a real historical cutoff (has_own_score), used as a
+    piecewise-linear interpolation curve for rank estimation -- see the
+    RANK-BASED ADMISSION PREDICTION note above for the model. Ties on
+    orientation_score are collapsed to one point (combined cumulative
+    capacity) so the mesh has strictly increasing x-values, and the
+    result is sorted ascending by score (what np.interp expects)."""
+    scored = filtered_db[filtered_db["has_own_score"]].copy()
+    scored["capacity_2026"] = scored["capacity_2026"].fillna(0)
+    scored = scored.sort_values("orientation_score", ascending=False)
+    scored["cumulative_capacity"] = scored["capacity_2026"].cumsum()
+    return (
+        scored.groupby("orientation_score", as_index=False)["cumulative_capacity"]
+        .max()
+        .sort_values("orientation_score")
+        .reset_index(drop=True)
+    )
+
+
+def estimate_rank(score, rank_curve):
+    """Estimated rank (~ number of students scoring >= `score`), via
+    linear interpolation over rank_curve's discrete cutoff points.
+
+    Deliberately interpolated rather than a step function keyed on the
+    sparse set of actual cutoff values (~190 points): a step function
+    would let a score sitting strictly BELOW some program's cutoff still
+    land in the same "band" as that cutoff and read as a coin-flip,
+    contradicting a plain score-vs-cutoff comparison for that exact
+    program. Linear interpolation is monotonically non-increasing in
+    score by construction, so a higher score never estimates a worse
+    rank than a lower one, and evaluating it at a program's own cutoff
+    always reproduces that program's own rank_needed() exactly (cushion
+    0, the coin-flip case) -- consistent with a cutoff being defined as
+    the marginal/last-admitted student's score.
+
+    Scores outside the observed cutoff range clamp to the nearest edge
+    (np.interp's default) -- there's no data past the most/least
+    competitive program on file to extrapolate further."""
+    if rank_curve.empty:
+        return None
+    return float(np.interp(score, rank_curve["orientation_score"], rank_curve["cumulative_capacity"]))
+
+
+def rank_needed(cutoff, rank_curve):
+    """The rank a student needs to reach (numerically <=) to clear a given
+    cutoff -- the same interpolation as estimate_rank(), kept as a
+    separate name for readability at call sites (program's cutoff vs.
+    student's score)."""
+    return estimate_rank(cutoff, rank_curve)
+
+
+# (min prediction_score, label) bands, checked highest-first. Thresholds
+# are a judgment call, not derived from data -- tune freely.
+PREDICTION_BANDS = [
+    (70, "Safety"),
+    (30, "Match"),
+    (0, "Reach"),
+]
+
+
+def prediction_label(prediction_score):
+    for threshold, label in PREDICTION_BANDS:
+        if prediction_score >= threshold:
+            return label
+    return "Reach"
+
+
+# Steepness constants for compute_prediction_score()'s two sigmoids --
+# smaller = more gradual/forgiving (fewer hard 0s/100s, more Match-range
+# results), larger = sharper cutoff nearer a hard threshold. Tuned by feel
+# (2026-07-27, "too many 0s, not hopeful enough, a green margin still said
+# Reach"), not derived from data -- adjust freely.
+RANK_CUSHION_STEEPNESS = 0.8  # per one program-capacity's worth of rank cushion
+SCORE_MARGIN_STEEPNESS = 0.08  # per one point of raw score-vs-cutoff margin
+
+
+def _sigmoid(x):
+    """Numerically stable logistic sigmoid -- math.exp(-x) overflows for
+    large negative x (e.g. a new/small-capacity program with a big
+    negative rank cushion), so never evaluate exp() on a large positive
+    argument regardless of x's sign."""
+    if x >= 0:
+        return 1.0 / (1.0 + math.exp(-x))
+    z = math.exp(x)
+    return z / (1.0 + z)
+
+
+def compute_prediction_score(rank_cushion, capacity, score_margin):
+    """Blends two independent 0-100 signals:
+      - rank-based: rank_cushion normalized by the program's own capacity
+        (as before), through a sigmoid instead of a hard linear clip.
+      - score-based: the plain score-vs-cutoff margin (safety_margin),
+        through its own sigmoid.
+    Averaging the two matters most when known_rank is a fixed value used
+    across every program (see add_rank_prediction_columns): the rank
+    signal alone is then blind to each program's own bonus formula, which
+    is exactly why a program with a favorable formula and a genuinely
+    positive score margin could still come back "Reach" from rank alone.
+    The score-margin signal fixes that. Sigmoids (rather than a hard
+    clip) mean extreme inputs approach but never slam into 0/100, so the
+    overall spread leans more forgiving and lands more results in the
+    Match range instead of piling up at the extremes."""
+    capacity = capacity if capacity and capacity > 0 else 1
+    rank_component = 100 * _sigmoid(RANK_CUSHION_STEEPNESS * rank_cushion / capacity)
+    score_component = 100 * _sigmoid(SCORE_MARGIN_STEEPNESS * score_margin)
+    return (rank_component + score_component) / 2
+
+
+def estimate_new_program_cutoffs(filtered_db):
+    """Adds estimated_cutoff and cutoff_estimate_basis for is_new rows
+    (has_own_score False for every bac type, per prep_data()) -- there's
+    no way to distinguish a genuinely brand-new program from one that's
+    simply never filled its seats (status_code only has
+    ELIGIBLE_WITH_CUTOFF / ELIGIBLE_NO_CUTOFF / NOT_ELIGIBLE, confirmed by
+    checking the actual data), so this is a theorized cutoff from
+    comparable programs, not a real one.
+
+    Blends two comparator groups, each the mean orientation_score of
+    other (different program_code) rows with a real cutoff:
+      - same institution (any specialization) -- captures institution-
+        level reputation/location effects.
+      - same program_name at other institutions -- captures how
+        competitive this specific specialization is nationally.
+    Averages whichever of the two groups are non-empty; falls back to
+    the track-wide median cutoff if neither comparator group has any
+    data (rare -- only for a specialization+institution combination with
+    zero comparables anywhere in the track).
+
+    Non-new rows get NaN/None -- there's nothing to estimate for a
+    program that already has its own real cutoff."""
+    filtered_db = filtered_db.copy()
+    scored = filtered_db[filtered_db["has_own_score"]]
+    track_median = scored["orientation_score"].median() if not scored.empty else None
+
+    def _estimate(row):
+        if not row["is_new"]:
+            return pd.Series({"estimated_cutoff": pd.NA, "cutoff_estimate_basis": None})
+
+        same_institution = scored[
+            (scored["institution"] == row["institution"]) & (scored["program_code"] != row["program_code"])
+        ]["orientation_score"]
+        same_specialization = scored[
+            (scored["program_name"] == row["program_name"]) & (scored["program_code"] != row["program_code"])
+        ]["orientation_score"]
+
+        components = []
+        basis_parts = []
+        if not same_institution.empty:
+            components.append(same_institution.mean())
+            basis_parts.append("institution")
+        if not same_specialization.empty:
+            components.append(same_specialization.mean())
+            basis_parts.append("specialization")
+
+        if components:
+            return pd.Series({
+                "estimated_cutoff": sum(components) / len(components),
+                "cutoff_estimate_basis": "+".join(basis_parts),
+            })
+        if track_median is not None:
+            return pd.Series({"estimated_cutoff": track_median, "cutoff_estimate_basis": "track_median_fallback"})
+        return pd.Series({"estimated_cutoff": pd.NA, "cutoff_estimate_basis": None})
+
+    estimates = filtered_db.apply(_estimate, axis=1)
+    return pd.concat([filtered_db, estimates], axis=1)
+
+
+def add_rank_prediction_columns(results_df, score_col="effective_score", known_rank=None):
+    """Adds estimated_rank, rank_needed, rank_cushion, prediction_score
+    (0-100), and prediction_label to results_df.
+
+    The core check, per program: sort every INFO-eligible program by
+    cutoff (most competitive first), walk down accumulating seats -- that
+    walk is rank_needed(). If the student's rank is numerically smaller
+    (better) than a program's rank_needed, they'd have had a seat, since
+    orientation admits by rank when raw scores for every candidate aren't
+    available (which they never are here -- see the module note above).
+
+    known_rank: an official rank the student actually has (e.g. published
+    Ministry results). When given, it's used directly as estimated_rank
+    for every program -- no per-program adjustment for how a specific
+    program's bonus formula might shift that rank slightly, since
+    guessing that shift would just be a second layer of approximation on
+    top of an already-approximate curve. When not given, falls back to
+    the curve-based estimate from the student's own score for that
+    program (score_col).
+
+    prediction_score (see compute_prediction_score()) blends a rank-based
+    signal (cushion between rank_needed and the student's rank, normalized
+    by the program's own capacity) with a score-based signal (plain
+    score-vs-cutoff margin), each through its own sigmoid rather than a
+    hard linear clip -- 50 is the coin-flip case on both axes. The
+    score-margin signal matters most when known_rank is fixed across
+    every program: the rank signal alone is then blind to a specific
+    program's own bonus formula, which could otherwise show a positive
+    score margin next to a "Reach" verdict.
+
+    Rows with neither a real cutoff nor a theorized one (has_own_score
+    False and no estimated_cutoff -- extremely rare, see
+    estimate_new_program_cutoffs()) get NA / "No data".
+
+    New programs (is_new True) use estimate_new_program_cutoffs()'s
+    theorized cutoff instead of a real one, run through the exact same
+    rank/capacity math -- prediction_is_speculative flags these so
+    callers can mark them differently (e.g. a distinct icon) rather than
+    presenting a guess as equally solid as a real historical prediction.
+    """
+    results_df = estimate_new_program_cutoffs(results_df)
+    rank_curve = build_rank_curve(results_df)
+
+    def _predict(row):
+        if row["has_own_score"]:
+            cutoff, speculative = row["orientation_score"], False
+        elif pd.notna(row.get("estimated_cutoff")):
+            cutoff, speculative = row["estimated_cutoff"], True
+        else:
+            cutoff, speculative = None, False
+
+        if cutoff is None or rank_curve.empty:
+            return pd.Series({
+                "estimated_rank": pd.NA, "rank_needed": pd.NA, "rank_cushion": pd.NA,
+                "prediction_score": pd.NA, "prediction_label": "No data",
+                "prediction_is_speculative": False,
+            })
+
+        needed = rank_needed(cutoff, rank_curve)
+        est_rank = known_rank if known_rank is not None else estimate_rank(row[score_col], rank_curve)
+        cushion = needed - est_rank
+        capacity = row["capacity_2026"] if pd.notna(row["capacity_2026"]) and row["capacity_2026"] > 0 else 1
+        score_margin = row[score_col] - cutoff
+        score_0_100 = compute_prediction_score(cushion, capacity, score_margin)
+        return pd.Series({
+            "estimated_rank": est_rank, "rank_needed": needed, "rank_cushion": cushion,
+            "prediction_score": score_0_100, "prediction_label": prediction_label(score_0_100),
+            "prediction_is_speculative": speculative,
+        })
+
+    predictions = results_df.apply(_predict, axis=1)
+    return pd.concat([results_df, predictions], axis=1)

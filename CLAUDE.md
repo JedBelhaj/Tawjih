@@ -38,6 +38,40 @@ check it before starting work; it's ordered by priority.
   [data/subject_legend.csv](data/subject_legend.csv), sourced from
   `formulas.csv` (see Data section below). Parsed/evaluated dynamically in
   `parse_and_eval_formula()`.
+- **Eligibility (`is_eligible` / `status_code` — don't trust these)**: the
+  master DB's own per-row `is_eligible`/`status_code` columns are
+  unreliable and are **not** what `prep_data()` uses to decide whether a
+  (program, bac_code) row is eligible — decided 2026-07-27, after finding
+  program `34588` (كلية العلوم بالمنستير, 3-digit `588`) marked
+  `is_eligible=False`/`NOT_ELIGIBLE` for INFO despite `formulas.csv`
+  having a real `("588", "FG", "INFO")` entry. Checking further: every
+  3-digit code the master DB marks eligible for INFO is already covered
+  by `formulas.csv`, which also covers 6 more it wrongly excludes (`159`,
+  `161`, `391`, `394`, `396`, `576`). Since a specialization's bac-type
+  eligibility is structurally a property of its 3-digit code (shared
+  across every institution offering it) rather than something
+  institution-specific, and `formulas.csv` was already trusted as the
+  sole source of truth for formula *content*, `prep_data()` now sources
+  eligibility from it too: a row is eligible iff `formulas.csv` has an
+  entry for its `(program_code_3digit, bac_code)` pair
+  (`_formulas_eligibility_mask()`). Falls back to the old
+  `is_eligible`-based logic (`_master_is_eligible_mask()`) only if
+  `formulas_df` is unusable (None/empty) — there's nothing else to derive
+  eligibility from in that case.
+  - **Follow-on bug found immediately after, same day**: `_row_has_score()`
+    (used to compute `has_own_score`/`is_new`) checked
+    `status_code != "ELIGIBLE_NO_CUTOFF"` — a negative check that quietly
+    relied on only two status values ever reaching it
+    (`ELIGIBLE_WITH_CUTOFF`/`ELIGIBLE_NO_CUTOFF`), true only while
+    eligibility came from the master DB's own flag (`NOT_ELIGIBLE` rows
+    were filtered out before this ran). Once eligibility started coming
+    from `formulas.csv`, a `NOT_ELIGIBLE`-status row can pass through
+    (program 34588 again: `status_code=NOT_ELIGIBLE`,
+    `orientation_score=0` for every bac_code) and the negative check
+    wrongly read `NOT_ELIGIBLE` as "has a score", so it showed
+    `has_own_score=True`/`is_new=False` despite having no real cutoff at
+    all. Fixed to a positive check (`== "ELIGIBLE_WITH_CUTOFF"`), the only
+    status value that actually means a real cutoff exists.
 - **Optional 3rd-language subjects (`ALL`/`ESP`/`IT`)**: German/Spanish/
   Italian. Unlike the other bonus-formula subjects (Arabic, Philosophy,
   etc.), which get a neutral filler mark via `OTHER_SUBJECT_DEFAULTS` since
@@ -61,6 +95,26 @@ check it before starting work; it's ordered by priority.
   row gets `has_own_score=False` but `is_new=False`, and the UI shows "—"
   for score/margin rather than the 🆕 badge, since the program itself isn't
   new.
+- **New-program cutoff theorizing (`estimated_cutoff`,
+  `cutoff_estimate_basis`)**: `status_code` only has three values
+  (`ELIGIBLE_WITH_CUTOFF` / `ELIGIBLE_NO_CUTOFF` / `NOT_ELIGIBLE` —
+  confirmed by checking the actual data), so there's no way to tell a
+  genuinely brand-new program apart from one that's simply never filled
+  its seats; both just show up as `is_new`. Implemented 2026-07-26,
+  `estimate_new_program_cutoffs()` in `tawjih_core.py`: for each `is_new`
+  row, blend the mean cutoff of (a) other programs at the same
+  institution and (b) the same `program_name` at other institutions,
+  averaging whichever of those two comparator groups are non-empty, with
+  a track-wide median cutoff as a last-resort fallback if neither
+  comparator exists. This is always a theorized number, never real
+  history — flagged via `cutoff_estimate_basis`
+  (`"institution"`/`"specialization"`/`"institution+specialization"`/
+  `"track_median_fallback"`) and surfaced in `app.py` as "🆕 ~X (est.)"
+  and a 🔮-prefixed Prediction, distinct from real predictions.
+  `add_rank_prediction_columns()` calls this internally and runs the
+  theorized cutoff through the exact same rank/capacity math as a real
+  cutoff (`prediction_is_speculative` marks which rows used it) rather
+  than inventing a separate model for new programs.
 - **Geographic bonus (+7%, التنفيل الجغرافي)**: real MES rule (confirmed via
   tawjih.tn / orientationtunisie.tn, not in any project data file) — a
   student gets +7% on their score for a program if that program's
@@ -107,10 +161,86 @@ check it before starting work; it's ordered by priority.
 - **Rank**: the national system doesn't admit purely by "score >= cutoff" —
   it ranks all students within a bac track by score and fills programs by
   rank order until seats run out, respecting each student's preference list.
-  A per-student rank among all Bac Info candidates does **not currently
-  exist as a column in the data** — this needs to be derived/estimated
-  (e.g. from the distribution of scores in the dataset) as part of todo
-  item 5. Don't assume a `rank` column exists; check the data first.
+  A per-student rank among all Bac Info candidates does **not exist as a
+  column in any source file**, and neither does the true size of the
+  applicant pool — the national algorithm doesn't publish either. Implemented
+  2026-07-26 in `tawjih_core.py` as an estimate, not ground truth:
+  - **Model**: treat the whole INFO-eligible program menu as one waterfall
+    — sort programs by `orientation_score` descending and accumulate
+    `capacity_2026` (proxy for last year's capacity; there's no
+    `capacity_2025` column). The cumulative capacity at a given cutoff
+    level estimates how many students nationally scored at or above it.
+    `build_rank_curve()` builds this mesh; `estimate_rank()` /
+    `rank_needed()` (the same function, two names for readability at call
+    sites) linearly interpolate over it rather than using a step function
+    — a step function keyed on the sparse ~190 actual cutoff values would
+    let a score sitting strictly *below* some program's cutoff still land
+    in that cutoff's own band and read as a coin-flip, contradicting a
+    plain score-vs-cutoff comparison for that exact program. Interpolation
+    is monotonic by construction, so it can't disagree in sign with the
+    plain comparison (see `test_prediction_sign_matches_plain_score_comparison`).
+  - **Known approximation**: pools cutoffs computed under different
+    per-program bonus formulas as if on one consistent scale — same
+    caveat as the geographic bonus's `program_name` grouping. There's no
+    single "your national rank" number; rank is estimated per program,
+    using that program's own formula score against the curve built from
+    its own INFO-eligible peers.
+  - **`add_rank_prediction_columns()`** (called from `app.py` after
+    `effective_score` is computed, since it needs the geo-bonus-inclusive
+    score) adds `estimated_rank`, `rank_needed`, `rank_cushion`, and a
+    `prediction_score` (0-100, 50 = coin-flip at exactly the cutoff,
+    ±50 per one full program-capacity's worth of rank cushion —
+    normalizing by the program's own capacity keeps small, ultra-
+    competitive programs appropriately more binary than large ones) plus
+    a `prediction_label` (`PREDICTION_BANDS`: Safety/Match/Reach,
+    thresholds are a judgment call). Rows without their own cutoff
+    (`has_own_score` False) get "No data" — there's nothing to compare
+    against.
+  - **Tuned for grace (2026-07-27)**: `compute_prediction_score()` blends
+    the rank-cushion signal above with a second, independent score-margin
+    signal (plain score-vs-cutoff), each through a sigmoid
+    (`RANK_CUSHION_STEEPNESS`/`SCORE_MARGIN_STEEPNESS`) instead of a hard
+    linear clip. Two problems this fixed: (1) with `known_rank` fixed
+    across every program, the rank signal alone is blind to a specific
+    program's own bonus formula, so a program with a favorable formula
+    and a genuinely positive score margin could still read "Reach" from
+    rank alone — the score-margin signal corrects that; (2) the old hard
+    clip meant any program with a slightly-negative cushion (especially
+    low-capacity ones, where a tiny cushion divided by a small capacity
+    swings huge) collapsed straight to a 0, and hard-clipped the other
+    direction too, crowding results at the extremes with almost nothing
+    in "Match" — sigmoids approach but never hit 0/100, spreading results
+    more forgivingly. `PREDICTION_BANDS` thresholds loosened slightly
+    alongside this (70/30 instead of 75/35).
+  - **Validated against real ground truth (2026-07-26)**: this student's
+    actual official Ministry rank is 7407 out of 9906 Bac Info candidates
+    nationally, by FG (رتبة المجموعة — confirmed to be the same ranking as
+    "rank by FG", not a separate metric). Two checks against this:
+    summed `capacity_2026` across all 433 INFO-eligible program rows is
+    9320 (9153 restricted to rows with a real cutoff) — within ~6-8% of
+    the real 9906, validating the capacity-sum-as-population-proxy
+    approach. Plugging this student's real FG (92.79, from
+    `DEFAULT_MAIN_MARKS`/`DEFAULT_CONTROL_MARKS`) into the raw
+    (unanchored) curve gives an estimated rank of ~7571 — within ~2% of
+    the real 7407, and pinned as a regression test
+    (`test_rank_curve_estimate_stays_close_to_real_official_rank`).
+  - **Known rank, used directly**: since the curve has that ~2%
+    absolute-position error, `add_rank_prediction_columns()` accepts
+    `known_rank` — when a student has a real official rank (this one
+    does: `STUDENT_KNOWN_RANK = 7407`, a real confirmed value, not a
+    placeholder like `STUDENT_GOVERNORATE`), it's used directly as
+    `estimated_rank` for *every* program, with no per-program adjustment.
+    An earlier version tried to guess how much each program's own bonus
+    formula would shift the student's rank (via the curve's local
+    movement) and apply that on top of the known rank — dropped
+    2026-07-26 as an unnecessary second layer of approximation on top of
+    an already-approximate curve, and confusing to reason about. The
+    model is now exactly the algorithm it's meant to implement: sort
+    every INFO-eligible program by cutoff, walk down accumulating seats
+    (`rank_needed`), and check whether the student's rank is small enough
+    to still have a seat by the time the walk reaches a given program.
+    Wired into `app.py` as an optional "Official Rank" toggle, on by
+    default for this student.
 - **Reach / Match / Safety**: framing used both in the current search UI
   (`above_input`/`below_input` margins) and in the planned recommender
   (todo item 7) — students get 10 official preference slots, and the plan is
@@ -127,13 +257,16 @@ check it before starting work; it's ordered by priority.
   `has_special_conditions`, `academic_prospects`, `career_prospects`,
   `fiche_id`.
 - `formulas.csv`: `program_code_3digit, formula, bac_code` — the **sole**
-  source of truth for bonus formulas. The master DB's own `formula_clean`
-  column is discarded entirely by `prep_data()` (decided 2026-07-26, after
-  finding ~122 INFO programs where the two sources genuinely disagreed —
-  not just case/alias differences, e.g. program 57318 was `FG+M` in
-  formulas.csv vs `FG+(M+SP+Algo)/3` in formula_clean). A program with no
-  formulas.csv entry for its 3-digit code + bac_code falls back to plain
-  `FG` (no bonus), never to the master DB's formula_clean value.
+  source of truth for bonus formulas *and*, as of 2026-07-27, eligibility
+  too (see the Domain concepts Eligibility bullet above). The master DB's
+  own `formula_clean` column is discarded entirely by `prep_data()`
+  (decided 2026-07-26, after finding ~122 INFO programs where the two
+  sources genuinely disagreed — not just case/alias differences, e.g.
+  program 57318 was `FG+M` in formulas.csv vs `FG+(M+SP+Algo)/3` in
+  formula_clean). A program with a formulas.csv entry for its 3-digit
+  code + bac_code but no bonus term (`formula` is literally `"FG"`) is
+  still eligible, plain FG, no bonus — the fallback-to-`"FG"` case is
+  cosmetic, unrelated to eligibility.
 - `subject_legend.csv`: `subject_code, subject_name` — maps formula tokens
   (F, M, PH, SP, Ang, A, SVT, Info, HG, Algo, EP, SB, TE, ALL, ESP, IT, Ge,
   STI, Ec) to human-readable French subject names.
@@ -261,7 +394,12 @@ Pytest suite over `tawjih_core.py`, run with `pytest` from the project root
   (duplicates, bac_code↔bac_type consistency, non-negative scores/capacity,
   fiche_id linkage).
 - `test_info_track.py`: INFO-specific checks, including pinning that
-  `formula_clean` is sourced only from formulas.csv (see Data section above).
+  `formula_clean` is sourced only from formulas.csv (see Data section
+  above); `_formulas_eligibility_mask()`'s override-vs-fallback behavior
+  on synthetic data; and a regression pin that program 34588 (see the
+  Eligibility domain-concept bullet) is included in `info_df` despite the
+  master DB's own `is_eligible` flag, with `has_own_score=False` and
+  `is_new=True` (the `_row_has_score()` follow-on bug, same bullet).
 - `test_formula_parsing.py`: parametrized over every distinct `formula_clean`
   used by an INFO-eligible program — asserts each one evaluates cleanly via
   `parse_and_eval_formula_strict()` rather than silently falling back to
@@ -273,6 +411,20 @@ Pytest suite over `tawjih_core.py`, run with `pytest` from the project root
   synthetic institutions (home match, nearest-governorate fallback, exempt
   programs never getting the bonus, fails-open behavior with no
   institution_governorate.csv).
+- `test_rank_prediction.py`: `build_rank_curve()`/`estimate_rank()` shape,
+  monotonicity, and interpolation checks on synthetic tiers; the key
+  correctness property that `prediction_score` never disagrees in sign
+  with a plain score-vs-cutoff comparison for the same program; the
+  known-rank direct-use math; `compute_prediction_score()`'s blending
+  (boundary at 50, never hits hard 0/100, a good score margin can offset
+  a bad rank cushion, monotonic in both inputs); and a regression pin
+  checking the raw curve estimate stays within 20% of this student's real
+  official rank.
+- `test_new_program_estimation.py`: `estimate_new_program_cutoffs()`'s
+  comparator blending (institution-only, specialization-only, both, and
+  the track-median fallback with zero comparators), and that
+  `add_rank_prediction_columns()` runs theorized cutoffs through the same
+  math while flagging them `prediction_is_speculative`.
 
 This is the primary tool for todo item 3 (validate the data) going forward
 — treat `analyze_data.py` as a secondary/exploratory pass.

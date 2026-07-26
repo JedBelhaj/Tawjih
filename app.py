@@ -170,6 +170,22 @@ if institution_gov_raw is None:
         "pipeline/derive_institution_governorate.py."
     )
 
+st.markdown("---")
+st.subheader("🏅 Official Rank (optional)")
+st.caption(
+    "If you already have your official Ministry rank (رتبة المجموعة — the FG/group rank, not "
+    "the average rank), entering it anchors the rank-based prediction to a real value instead "
+    "of a purely estimated one. Cross-checking the estimate against a real official rank found "
+    "it ~2% off in absolute terms — close, but this removes that error for you specifically."
+)
+use_known_rank = st.toggle("I have my official FG/group rank", value=True, key="use_known_rank")
+known_rank = None
+if use_known_rank:
+    known_rank = st.number_input(
+        "Official FG/group rank",
+        min_value=1, value=core.STUDENT_KNOWN_RANK, step=1, key="known_rank_input",
+    )
+
 calculated_marks = {sub: core.calculate_final_mark(*marks) for sub, marks in user_marks.items()}
 FG = core.compute_fg(calculated_marks, core.BAC_CONFIG["terms"])
 eval_variables = core.build_eval_variables(calculated_marks, FG)
@@ -184,8 +200,12 @@ if results_df is not None and not results_df.empty:
     # The score actually used for admission includes the geographic bonus
     # where it applies — see GEOGRAPHIC BONUS in tawjih_core.py.
     results_df["effective_score"] = results_df["T_score"] * results_df["geo_bonus_applies"].map({True: 1.07, False: 1.0})
-    results_df["safety_margin"] = results_df["effective_score"] - results_df["orientation_score"]
-    results_df.loc[~results_df["has_own_score"], "safety_margin"] = pd.NA
+    results_df = core.add_rank_prediction_columns(results_df, known_rank=known_rank)
+    # New programs have no real cutoff, only a theorized one
+    # (estimated_cutoff) — use it for the margin too, same as prediction.
+    reference_cutoff = results_df["orientation_score"].where(results_df["has_own_score"], results_df["estimated_cutoff"])
+    results_df["safety_margin"] = results_df["effective_score"] - reference_cutoff
+    results_df.loc[reference_cutoff.isna(), "safety_margin"] = pd.NA
 
 st.markdown('<div class="fg-card">', unsafe_allow_html=True)
 fg_col1, fg_col2 = st.columns([1, 2])
@@ -207,13 +227,23 @@ if results_df is None or results_df.empty:
     st.stop()
 
 st.subheader(f"📋 All Eligible Programs — {core.BAC_CONFIG['label_en']} ({len(results_df)})")
+rank_basis_note = (
+    "Prediction uses your real official rank directly against every program's estimated "
+    "rank_needed (no per-program guessing)."
+    if known_rank is not None else
+    "Prediction is purely model-estimated from a cumulative-capacity curve — enter your "
+    "official rank above for a more reliable prediction."
+)
 st.caption(
-    "Every program the database marks eligible for Bac Info, sorted by safety margin "
-    "(your score minus last year's cutoff). 'Your Score' already includes the +7% geographic "
-    "bonus wherever it applies to you (see the Geo Bonus column). Positive margin = you'd have "
-    "cleared it in 2025; negative = you'd have missed it. 🆕 = the whole program has no cutoff "
-    "history yet for any bac type. '—' = the program itself isn't new, but this specific bac "
-    "type doesn't have a cutoff to compare against."
+    "Every program the database marks eligible for Bac Info, sorted by predicted admission "
+    "chance. 'Your Score' already includes the +7% geographic bonus wherever it applies to you "
+    f"(see the Geo Bonus column). {rank_basis_note} There's no real per-program applicant-rank "
+    "data published, so treat 'Prediction' as an approximation, not a guarantee (see RANK-BASED "
+    "ADMISSION PREDICTION in tawjih_core.py for the model and its caveats). 🆕 = no bac type has "
+    "a real cutoff history for this program — its cutoff/margin/prediction (marked 🔮/'est.') is "
+    "theorized from comparable programs at the same institution and/or specialization, not real "
+    "history. '—' = the program itself isn't new, but this specific bac type doesn't have a "
+    "cutoff to compare against."
 )
 
 table_cols = {
@@ -231,21 +261,28 @@ table_cols = {
 }
 
 table_df = results_df.dropna(subset=["T_score"]).copy()
-view = table_df[list(table_cols.keys()) + ["is_new", "has_own_score", "geo_bonus_applies", "geo_bonus_is_approximate"]].rename(columns=table_cols)
-view = view.sort_values(by="Safety Margin", ascending=False, na_position="last").reset_index(drop=True)
+extra_cols = ["is_new", "has_own_score", "geo_bonus_applies", "geo_bonus_is_approximate",
+              "prediction_score", "prediction_label", "prediction_is_speculative", "estimated_cutoff"]
+view = table_df[list(table_cols.keys()) + extra_cols].rename(columns=table_cols)
+view = view.sort_values(by="prediction_score", ascending=False, na_position="last").reset_index(drop=True)
 
 # "NEW" means the whole program has no historical cutoff for any bac type.
 # A program that's established but just doesn't have a cutoff for THIS bac
 # type yet (has_own_score False, is_new False) shows "—" instead — it's not
 # a new program, there's just nothing to compare this track's score against.
+# New programs with a theorized cutoff (estimated_cutoff, see
+# estimate_new_program_cutoffs()) show that instead of a blank "NEW", since
+# there's usually enough comparable programs to guess from.
 view[f"{core.LAST_SCORE_YEAR} Cutoff Score"] = view.apply(
-    lambda r: "🆕 NEW" if r["is_new"] else (
-        f"{r[f'{core.LAST_SCORE_YEAR} Cutoff Score']:.2f}" if r["has_own_score"] else "—"
+    lambda r: (
+        f"🆕 ~{r['estimated_cutoff']:.2f} (est.)" if r["is_new"] and pd.notna(r["estimated_cutoff"])
+        else "🆕 NEW" if r["is_new"]
+        else f"{r[f'{core.LAST_SCORE_YEAR} Cutoff Score']:.2f}" if r["has_own_score"] else "—"
     ),
     axis=1,
 )
 view["Safety Margin"] = view.apply(
-    lambda r: "—" if not r["has_own_score"] else f"{r['Safety Margin']:+.2f}", axis=1
+    lambda r: "—" if pd.isna(r["Safety Margin"]) else f"{r['Safety Margin']:+.2f}", axis=1
 )
 view["Program Name"] = view.apply(
     lambda r: ("🆕 " if r["is_new"] else "") + str(r["Program Name"]), axis=1
@@ -271,12 +308,27 @@ def geo_bonus_label(row):
 
 
 view["Geo Bonus 7%"] = view.apply(geo_bonus_label, axis=1)
-view = view.drop(columns=["is_new", "has_own_score", "geo_bonus_applies", "geo_bonus_is_approximate"])
+
+
+def prediction_display(row):
+    label = row["prediction_label"]
+    if label == "No data":
+        return "—"
+    icon = "🔮" if row["prediction_is_speculative"] else {"Safety": "🟢", "Match": "🟡", "Reach": "🔴"}.get(label, "")
+    suffix = " (est.)" if row["prediction_is_speculative"] else ""
+    return f"{icon} {label} ({row['prediction_score']:.0f}){suffix}"
+
+
+view["Prediction"] = view.apply(prediction_display, axis=1)
+view = view.drop(columns=[
+    "is_new", "has_own_score", "geo_bonus_applies", "geo_bonus_is_approximate",
+    "prediction_score", "prediction_label", "prediction_is_speculative", "estimated_cutoff",
+])
 
 final_col_order = [
     "Code", "Program Name", "Institution", "University", "Capacity", "Formula",
-    f"{core.LAST_SCORE_YEAR} Cutoff Score", "Your Score", "Safety Margin", "Geo Bonus 7%",
-    "Prereq Test", "Special Conditions",
+    f"{core.LAST_SCORE_YEAR} Cutoff Score", "Your Score", "Safety Margin",
+    "Prediction", "Geo Bonus 7%", "Prereq Test", "Special Conditions",
 ]
 view = view[final_col_order]
 

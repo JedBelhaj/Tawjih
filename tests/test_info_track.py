@@ -1,6 +1,7 @@
 """Checks specific to the Bac Info track — the only one the app currently
 serves (see todo.md item 2)."""
 
+import pandas as pd
 import pytest
 
 import tawjih_core as core
@@ -8,6 +9,64 @@ import tawjih_core as core
 
 def test_info_has_eligible_programs(info_df):
     assert len(info_df) > 0
+
+
+def test_formulas_eligibility_mask_overrides_master_flag():
+    # formulas.csv coverage wins even when the master DB's own is_eligible
+    # flag disagrees -- see _formulas_eligibility_mask()'s docstring.
+    app_db = pd.DataFrame([
+        {"program_code": "10001", "bac_code": "INFO", "is_eligible": "False"},
+        {"program_code": "10002", "bac_code": "INFO", "is_eligible": "True"},
+    ])
+    formulas_df = pd.DataFrame([
+        {"program_code_3digit": "001", "formula": "FG", "bac_code": "INFO"},
+    ])
+    mask = core._formulas_eligibility_mask(app_db, formulas_df)
+    assert list(mask) == [True, False]
+
+
+def test_formulas_eligibility_mask_falls_back_without_formulas_df():
+    app_db = pd.DataFrame([
+        {"program_code": "10001", "bac_code": "INFO", "is_eligible": "False"},
+        {"program_code": "10002", "bac_code": "INFO", "is_eligible": "True"},
+    ])
+    mask = core._formulas_eligibility_mask(app_db, None)
+    assert list(mask) == [False, True]
+
+
+def test_eligibility_sourced_from_formulas_csv_not_master_flag(master_df, formulas_df, info_df):
+    # Regression pin (2026-07-27): program 34588 (كلية العلوم بالمنستير, 3-
+    # digit "588") is marked is_eligible=False/NOT_ELIGIBLE for INFO in the
+    # master DB, but formulas.csv has a real ("588", "FG", "INFO") entry.
+    # prep_data() must trust formulas.csv, not the master DB's own flag --
+    # see _formulas_eligibility_mask()'s docstring for the full
+    # cross-check (formulas.csv covers every 3-digit code master marks
+    # eligible for INFO, plus 6 more it wrongly excludes).
+    row = master_df[master_df["program_code"].astype(str) == "34588"]
+    if row.empty:
+        pytest.skip("program 34588 not present in this data snapshot")
+    assert (row["is_eligible"].astype(str).str.lower() == "false").all(), (
+        "test assumption stale: program 34588 is no longer marked ineligible in the master DB"
+    )
+    assert "34588" in info_df["program_code"].astype(str).values, (
+        "program 34588 has a real formulas.csv INFO entry and should be included in info_df "
+        "despite the master DB's own is_eligible flag saying otherwise"
+    )
+
+    # Regression pin for the _row_has_score() status_code bug found right
+    # after the above: 34588's status_code is NOT_ELIGIBLE (not
+    # ELIGIBLE_NO_CUTOFF) with orientation_score 0 across every bac_code,
+    # so it must read as having NO real score and therefore be is_new --
+    # a `!= "ELIGIBLE_NO_CUTOFF"` check would wrongly say NOT_ELIGIBLE
+    # "has a score".
+    info_row = info_df[info_df["program_code"].astype(str) == "34588"].iloc[0]
+    assert not info_row["has_own_score"], (
+        "program 34588 has orientation_score 0 (status_code NOT_ELIGIBLE) -- has_own_score "
+        "must be False, not True from a stale status_code check"
+    )
+    assert info_row["is_new"], (
+        "program 34588 has no real cutoff for any bac_code -- it should be flagged is_new"
+    )
 
 
 def test_no_duplicate_program_codes(info_df):
