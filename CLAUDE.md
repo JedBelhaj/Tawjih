@@ -98,6 +98,80 @@ check it before starting work; it's ordered by priority.
   data or after any data file changes — this is the main validation tool
   referenced in todo item 3.
 
+## `raw/` and `pipeline/` — PDF-based validation of the master DB
+`raw/guide_2026_tp.pdf` (official capacity/orientation guide, 127 pages) is
+the ground truth used to validate `tawjih_2026_master_database.csv`
+specifically (fiche_details.csv, formulas.csv, and subject_legend.csv were
+already considered trustworthy going in — see todo item 3). It turned out to
+be a clean, consistently-structured 8-column table repeated per page, not
+the messy document it first appeared to be — see `pipeline/extract_pdf_tables.py`'s
+docstring for the full column mapping.
+
+**Pipeline scripts** (run in this order; each writes its output, nothing
+mutates `data/*.csv` in place):
+1. `pipeline/inspect_pdf.py` — one-off probe, dumps raw text/tables from a
+   few sample pages. Only useful for exploring a *new* PDF from scratch.
+2. `pipeline/extract_pdf_tables.py` -> `pipeline/pdf_extracted.csv`. Handles
+   several non-obvious extraction quirks found by trial and error — see its
+   docstring: `reverse_arabic()` (this PDF's Arabic extracts in visual
+   left-to-right order, not logical reading order — reversed **per line**,
+   not as one blob, since whole-blob reversal flips line order and can
+   split a parenthesis pair that wraps across two lines), gender-split
+   program codes (`split_program_code`), and a `(+)` footnote marker that
+   bleeds from the degree-track cell into the bac_type cell
+   (`clean_bac_type`).
+3. `pipeline/diff_pdf_vs_master.py` -> `pipeline/diff_output/*.csv` +
+   console summary. Joins on `(program_code, bac_code)`; `compute_diff()` is
+   the reusable entry point (imported by step 4). Maps the PDF's Arabic
+   `bac_type` to `bac_code` using labels read from master DB at runtime
+   (not hardcoded). Also resolves the `formula_clean` vs `formulas.csv`
+   conflict using the PDF as tiebreaker.
+4. `pipeline/apply_pdf_corrections.py` -> writes `.corrected.csv` copies plus
+   `pipeline/corrections_log.csv` (every change made, old -> new, with a
+   `needs_review` flag) without touching the originals — adopting them is a
+   manual step. **Done 2026-07-26**: the corrected files were reviewed and
+   renamed over `data/tawjih_2026_master_database.csv` and `data/formulas.csv`
+   (git tracks both as clean commits beforehand, so the pre-correction
+   versions remain recoverable via git history if ever needed). `formula_clean`
+   in the master DB itself was left as-is (untouched) since `prep_data()`
+   discards it entirely regardless — only `formulas.csv`'s `formula` column
+   is what the app actually reads.
+
+**Validation results (as of 2026-07-26, full run across all bac tracks)**:
+- Capacity (`capacity_2026`): 0 mismatches — extraction/join methodology
+  fully validated by this alone.
+- Score: 75 rows where both sides have a score but disagree by >0.05; 117
+  rows where master wrongly marks a program "new" (`orientation_score`
+  stuck at the `0` sentinel) despite `score_2025` and the PDF agreeing on a
+  real cutoff — i.e. the real defect is specifically `orientation_score`
+  desyncing from `score_2025`, not missing score data in general (`score_2025`
+  needed 0 corrections across all 192 rows once `orientation_score` was
+  fixed to match it/the PDF). 1 negligible row the other way.
+- **139 rows (~20 program codes) have the literal placeholder string
+  `"برنامج جديد 2026"` / `"مؤسسة جديدة 2026"` / `"جامعة جديدة 2026"`** as
+  `program_name`/`institution`/`university` — but these are real,
+  identifiable programs in the PDF (e.g. program `10360`, `10453`). Their
+  `capacity_2026`/`score_2025` were already correct; only the text fields
+  were placeholders. `apply_pdf_corrections.py` reconstructs them from the
+  PDF's `institution_university_pdf` (university = last parenthetical) and
+  `degree_track_pdf` (program name = the `الإجازة/الباكالوريوس/...` phrase)
+  — flagged `needs_review=True` since this text reconstruction is
+  best-effort, not exact.
+- 20 programs exist in the PDF with real data but have **no row at all** in
+  master DB — appended by `apply_pdf_corrections.py`, also flagged for
+  review.
+- Formula: of 970 `formula_clean`-vs-`formulas.csv` conflicts (all tracks),
+  `formulas.csv` was correct 933 times (96%, validates trusting it as sole
+  source — see Data section above), `formula_clean` was actually right 20
+  times, and 17 disagreed with both. All 37 fixed via 14 shared
+  `formulas.csv` keys (it's keyed by 3-digit suffix, shared across many full
+  program codes — patching one key fixes every program using it, which is
+  why the correction log shows 14 entries, not 37).
+- 5 rows in master with no PDF match (program `10377`, a different
+  credential type — "Baccalauréus" vs the "Licence" degrees the PDF covers;
+  plausibly legitimately out of scope, left untouched) and 20 in the PDF
+  with no master match (see above).
+
 ## App (`app.py`) and `tawjih_core.py`
 The data/formula logic (file loading, `prep_data()`, FG/formula-eval) lives
 in [tawjih_core.py](tawjih_core.py) — plain Python, no Streamlit import, so

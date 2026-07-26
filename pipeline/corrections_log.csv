@@ -1,0 +1,827 @@
+﻿program_code,bac_code,field,old_value,new_value,reason,needs_review
+10104,INFO,orientation_score,120.3,96.36,score_corrected_from_pdf,False
+10106,ECO,orientation_score,89.21,85.13,score_corrected_from_pdf,False
+10106,INFO,orientation_score,0.0,124.08,score_corrected_from_pdf,False
+10106,LET,orientation_score,90.38,88.69,score_corrected_from_pdf,False
+10107,INFO,orientation_score,0.0,113.62,score_corrected_from_pdf,False
+10107,TECH,orientation_score,0.0,99.33,score_corrected_from_pdf,False
+10118,INFO,orientation_score,0.0,104.08,score_corrected_from_pdf,False
+10118,TECH,orientation_score,0.0,83.87,score_corrected_from_pdf,False
+10122,INFO,orientation_score,0.0,127.57,score_corrected_from_pdf,False
+10123,INFO,orientation_score,0.0,112.49,score_corrected_from_pdf,False
+10162,ECO,orientation_score,102.22,77.13,score_corrected_from_pdf,False
+10162,INFO,orientation_score,0.0,88.57,score_corrected_from_pdf,False
+10162,SPORT,orientation_score,0.0,104.74,score_corrected_from_pdf,False
+10167,ECO,orientation_score,93.64,90.84,score_corrected_from_pdf,False
+10167,INFO,orientation_score,104.43,104.04,score_corrected_from_pdf,False
+10192,INFO,orientation_score,126.5,118.0,score_corrected_from_pdf,False
+10193,INFO,orientation_score,0.0,91.97,score_corrected_from_pdf,False
+10193,SPORT,orientation_score,0.0,128.09,score_corrected_from_pdf,False
+10195,ECO,orientation_score,0.0,96.72,score_corrected_from_pdf,False
+10195,EXP,orientation_score,0.0,114.64,score_corrected_from_pdf,False
+10201,TECH,orientation_score,97.92,80.21,score_corrected_from_pdf,False
+10265,TECH,orientation_score,84.77,84.15,score_corrected_from_pdf,False
+10360,ECO,orientation_score,0.0,149.2,score_corrected_from_pdf,False
+10360,EXP,orientation_score,0.0,142.7,score_corrected_from_pdf,False
+10360,INFO,orientation_score,0.0,149.49,score_corrected_from_pdf,False
+10360,MATH,orientation_score,0.0,127.2,score_corrected_from_pdf,False
+10363,INFO,orientation_score,0.0,97.91,score_corrected_from_pdf,False
+10443,INFO,orientation_score,94.61,91.71,score_corrected_from_pdf,False
+10453,ECO,orientation_score,0.0,93.78,score_corrected_from_pdf,False
+10453,EXP,orientation_score,0.0,150.3,score_corrected_from_pdf,False
+10453,INFO,orientation_score,0.0,102.8,score_corrected_from_pdf,False
+10453,LET,orientation_score,0.0,112.34,score_corrected_from_pdf,False
+10453,MATH,orientation_score,0.0,100.76,score_corrected_from_pdf,False
+10453,SPORT,orientation_score,0.0,133.91,score_corrected_from_pdf,False
+10453,TECH,orientation_score,0.0,118.82,score_corrected_from_pdf,False
+10502,TECH,orientation_score,0.0,100.11,score_corrected_from_pdf,False
+10509,EXP,orientation_score,0.0,102.76,score_corrected_from_pdf,False
+10573,MATH,orientation_score,110.22,101.35,score_corrected_from_pdf,False
+11122,EXP,orientation_score,0.0,130.38,score_corrected_from_pdf,False
+11122,INFO,orientation_score,0.0,110.19,score_corrected_from_pdf,False
+11122,TECH,orientation_score,0.0,91.56,score_corrected_from_pdf,False
+11123,EXP,orientation_score,0.0,110.68,score_corrected_from_pdf,False
+11123,TECH,orientation_score,0.0,71.83,score_corrected_from_pdf,False
+11124,INFO,orientation_score,0.0,109.7,score_corrected_from_pdf,False
+11191,INFO,orientation_score,0.0,89.63,score_corrected_from_pdf,False
+11191,LET,orientation_score,77.63,76.92,score_corrected_from_pdf,False
+11192,INFO,orientation_score,110.99,107.72,score_corrected_from_pdf,False
+11192,TECH,orientation_score,90.43,78.88,score_corrected_from_pdf,False
+11208,TECH,orientation_score,82.03,74.22,score_corrected_from_pdf,False
+11573,MATH,orientation_score,113.51,107.2,score_corrected_from_pdf,False
+12106,TECH,orientation_score,101.85,94.03,score_corrected_from_pdf,False
+21844,EXP,orientation_score,82.24,76.35,score_corrected_from_pdf,False
+22105,INFO,orientation_score,0.0,114.7,score_corrected_from_pdf,False
+22105,TECH,orientation_score,0.0,119.06,score_corrected_from_pdf,False
+22202,INFO,orientation_score,91.18,90.93,score_corrected_from_pdf,False
+22208,TECH,orientation_score,73.87,68.54,score_corrected_from_pdf,False
+30101,INFO,orientation_score,106.65,116.63,score_corrected_from_pdf,False
+30124,INFO,orientation_score,0.0,104.43,score_corrected_from_pdf,False
+30124,TECH,orientation_score,0.0,90.46,score_corrected_from_pdf,False
+30201,ECO,orientation_score,84.17,79.41,score_corrected_from_pdf,False
+30201,INFO,orientation_score,0.0,115.25,score_corrected_from_pdf,False
+30671,EXP,orientation_score,0.0,109.84,score_corrected_from_pdf,False
+30671,INFO,orientation_score,0.0,122.83,score_corrected_from_pdf,False
+30671,MATH,orientation_score,0.0,110.45,score_corrected_from_pdf,False
+30671,TECH,orientation_score,0.0,144.3,score_corrected_from_pdf,False
+34104,INFO,orientation_score,0.0,118.53,score_corrected_from_pdf,False
+34147,SPORT,orientation_score,0.0,87.01,score_corrected_from_pdf,False
+34597,EXP,orientation_score,80.36,76.47,score_corrected_from_pdf,False
+36209,TECH,orientation_score,79.29,69.46,score_corrected_from_pdf,False
+40105,INFO,orientation_score,0.0,109.49,score_corrected_from_pdf,False
+40105,TECH,orientation_score,0.0,84.86,score_corrected_from_pdf,False
+40120,INFO,orientation_score,0.0,104.11,score_corrected_from_pdf,False
+40120,TECH,orientation_score,0.0,101.6,score_corrected_from_pdf,False
+40122,ECO,orientation_score,0.0,76.08,score_corrected_from_pdf,False
+40123,EXP,orientation_score,0.0,133.92,score_corrected_from_pdf,False
+40123,TECH,orientation_score,0.0,118.02,score_corrected_from_pdf,False
+40147,INFO,orientation_score,0.0,86.2,score_corrected_from_pdf,False
+40201,ECO,orientation_score,89.65,74.59,score_corrected_from_pdf,False
+40202,INFO,orientation_score,0.0,78.01,score_corrected_from_pdf,False
+40202,SPORT,orientation_score,0.0,89.69,score_corrected_from_pdf,False
+40208,SPORT,orientation_score,0.0,92.83,score_corrected_from_pdf,False
+40209,INFO,orientation_score,0.0,87.39,score_corrected_from_pdf,False
+40247,EXP,orientation_score,89.53,86.34,score_corrected_from_pdf,False
+40247,INFO,orientation_score,95.43,92.35,score_corrected_from_pdf,False
+40247,TECH,orientation_score,78.28,76.56,score_corrected_from_pdf,False
+40265,INFO,orientation_score,99.9,76.27,score_corrected_from_pdf,False
+40265,TECH,orientation_score,84.08,79.29,score_corrected_from_pdf,False
+40501,EXP,orientation_score,73.35,73.11,score_corrected_from_pdf,False
+40503,EXP,orientation_score,84.94,81.85,score_corrected_from_pdf,False
+50104,ECO,orientation_score,134.19,88.71,score_corrected_from_pdf,False
+50105,INFO,orientation_score,0.0,101.49,score_corrected_from_pdf,False
+51629,INFO,orientation_score,0.0,138.77,score_corrected_from_pdf,False
+52570,INFO,orientation_score,0.0,119.07,score_corrected_from_pdf,False
+52629,EXP,orientation_score,93.02,89.15,score_corrected_from_pdf,False
+54103,ECO,orientation_score,90.26,79.24,score_corrected_from_pdf,False
+54106,ECO,orientation_score,104.43,84.26,score_corrected_from_pdf,False
+54106,LET,orientation_score,85.42,79.08,score_corrected_from_pdf,False
+54573,MATH,orientation_score,0.0,112.73,score_corrected_from_pdf,False
+56118,ECO,orientation_score,0.0,85.12,score_corrected_from_pdf,False
+56202,ECO,orientation_score,0.0,72.46,score_corrected_from_pdf,False
+56202,INFO,orientation_score,0.0,77.48,score_corrected_from_pdf,False
+56207,INFO,orientation_score,121.34,78.64,score_corrected_from_pdf,False
+56207,TECH,orientation_score,75.95,70.23,score_corrected_from_pdf,False
+56209,ECO,orientation_score,0.0,85.34,score_corrected_from_pdf,False
+56209,EXP,orientation_score,112.34,100.36,score_corrected_from_pdf,False
+56209,TECH,orientation_score,0.0,74.2,score_corrected_from_pdf,False
+56570,EXP,orientation_score,100.03,85.51,score_corrected_from_pdf,False
+56570,INFO,orientation_score,0.0,110.09,score_corrected_from_pdf,False
+56571,INFO,orientation_score,0.0,129.59,score_corrected_from_pdf,False
+57570,INFO,orientation_score,0.0,116.21,score_corrected_from_pdf,False
+60103,ECO,orientation_score,0.0,98.13,score_corrected_from_pdf,False
+60120,ECO,orientation_score,81.11,76.67,score_corrected_from_pdf,False
+60120,INFO,orientation_score,0.0,90.54,score_corrected_from_pdf,False
+60120,TECH,orientation_score,0.0,78.43,score_corrected_from_pdf,False
+60201,ECO,orientation_score,78.17,78.04,score_corrected_from_pdf,False
+60207,INFO,orientation_score,85.24,78.11,score_corrected_from_pdf,False
+60207,TECH,orientation_score,76.1,68.89,score_corrected_from_pdf,False
+60208,ECO,orientation_score,78.91,78.2,score_corrected_from_pdf,False
+60208,EXP,orientation_score,0.0,125.93,score_corrected_from_pdf,False
+60209,ECO,orientation_score,79.09,74.46,score_corrected_from_pdf,False
+60501,EXP,orientation_score,105.17,98.98,score_corrected_from_pdf,False
+60503,EXP,orientation_score,0.0,94.67,score_corrected_from_pdf,False
+60503,TECH,orientation_score,0.0,83.49,score_corrected_from_pdf,False
+60504,EXP,orientation_score,107.04,94.21,score_corrected_from_pdf,False
+60505,INFO,orientation_score,0.0,107.46,score_corrected_from_pdf,False
+60510,EXP,orientation_score,101.78,86.5,score_corrected_from_pdf,False
+60510,TECH,orientation_score,0.0,82.54,score_corrected_from_pdf,False
+60629,EXP,orientation_score,0.0,92.4,score_corrected_from_pdf,False
+60629,INFO,orientation_score,0.0,87.21,score_corrected_from_pdf,False
+60629,TECH,orientation_score,0.0,81.23,score_corrected_from_pdf,False
+61629,EXP,orientation_score,0.0,83.74,score_corrected_from_pdf,False
+61629,INFO,orientation_score,0.0,141.08,score_corrected_from_pdf,False
+61629,MATH,orientation_score,0.0,100.34,score_corrected_from_pdf,False
+61629,TECH,orientation_score,0.0,85.1,score_corrected_from_pdf,False
+63103,ECO,orientation_score,0.0,90.82,score_corrected_from_pdf,False
+63103,LET,orientation_score,78.2,71.58,score_corrected_from_pdf,False
+63103,SPORT,orientation_score,0.0,123.27,score_corrected_from_pdf,False
+63568,INFO,orientation_score,0.0,115.44,score_corrected_from_pdf,False
+70103,ECO,orientation_score,87.8,68.5,score_corrected_from_pdf,False
+70103,INFO,orientation_score,0.0,131.31,score_corrected_from_pdf,False
+70103,LET,orientation_score,74.27,69.73,score_corrected_from_pdf,False
+70122,ECO,orientation_score,0.0,79.82,score_corrected_from_pdf,False
+70147,ECO,orientation_score,91.28,75.39,score_corrected_from_pdf,False
+70147,INFO,orientation_score,0.0,101.69,score_corrected_from_pdf,False
+70147,LET,orientation_score,77.26,70.1,score_corrected_from_pdf,False
+70147,SPORT,orientation_score,0.0,110.95,score_corrected_from_pdf,False
+70167,ECO,orientation_score,0.0,67.22,score_corrected_from_pdf,False
+70167,INFO,orientation_score,97.01,87.83,score_corrected_from_pdf,False
+70167,SPORT,orientation_score,0.0,156.13,score_corrected_from_pdf,False
+70202,ECO,orientation_score,75.91,72.51,score_corrected_from_pdf,False
+70202,INFO,orientation_score,0.0,73.76,score_corrected_from_pdf,False
+70208,ECO,orientation_score,81.71,71.97,score_corrected_from_pdf,False
+70208,INFO,orientation_score,0.0,88.34,score_corrected_from_pdf,False
+70208,TECH,orientation_score,76.84,76.09,score_corrected_from_pdf,False
+70209,INFO,orientation_score,87.34,79.35,score_corrected_from_pdf,False
+70209,TECH,orientation_score,79.0,75.29,score_corrected_from_pdf,False
+70311,TECH,orientation_score,0.0,127.9,score_corrected_from_pdf,False
+70629,EXP,orientation_score,0.0,75.14,score_corrected_from_pdf,False
+70629,INFO,orientation_score,0.0,101.48,score_corrected_from_pdf,False
+70629,MATH,orientation_score,0.0,112.97,score_corrected_from_pdf,False
+70629,TECH,orientation_score,0.0,91.53,score_corrected_from_pdf,False
+71523,TECH,orientation_score,135.51,109.11,score_corrected_from_pdf,False
+73202,ECO,orientation_score,91.23,77.13,score_corrected_from_pdf,False
+73202,EXP,orientation_score,117.71,110.18,score_corrected_from_pdf,False
+73207,ECO,orientation_score,83.55,70.74,score_corrected_from_pdf,False
+73207,EXP,orientation_score,107.97,91.74,score_corrected_from_pdf,False
+73207,INFO,orientation_score,92.45,80.09,score_corrected_from_pdf,False
+73207,TECH,orientation_score,87.02,77.55,score_corrected_from_pdf,False
+73208,EXP,orientation_score,0.0,100.92,score_corrected_from_pdf,False
+73440,INFO,orientation_score,0.0,88.63,score_corrected_from_pdf,False
+73440,TECH,orientation_score,0.0,83.16,score_corrected_from_pdf,False
+73570,INFO,orientation_score,0.0,114.94,score_corrected_from_pdf,False
+73573,EXP,orientation_score,95.05,90.26,score_corrected_from_pdf,False
+73629,EXP,orientation_score,0.0,97.44,score_corrected_from_pdf,False
+73629,INFO,orientation_score,0.0,89.79,score_corrected_from_pdf,False
+73629,TECH,orientation_score,0.0,80.14,score_corrected_from_pdf,False
+74570,INFO,orientation_score,0.0,113.9,score_corrected_from_pdf,False
+75207,ECO,orientation_score,81.16,70.06,score_corrected_from_pdf,False
+75207,INFO,orientation_score,0.0,72.82,score_corrected_from_pdf,False
+75207,TECH,orientation_score,75.57,69.64,score_corrected_from_pdf,False
+75208,ECO,orientation_score,93.9,85.41,score_corrected_from_pdf,False
+75208,EXP,orientation_score,0.0,96.99,score_corrected_from_pdf,False
+75571,INFO,orientation_score,110.29,110.22,score_corrected_from_pdf,False
+80103,INFO,orientation_score,0.0,75.15,score_corrected_from_pdf,False
+80123,ECO,orientation_score,90.09,88.72,score_corrected_from_pdf,False
+80123,TECH,orientation_score,0.0,84.37,score_corrected_from_pdf,False
+82103,INFO,orientation_score,0.0,79.66,score_corrected_from_pdf,False
+82200,ECO,orientation_score,0.0,76.37,score_corrected_from_pdf,False
+86202,EXP,orientation_score,0.0,99.29,score_corrected_from_pdf,False
+86202,TECH,orientation_score,0.0,80.86,score_corrected_from_pdf,False
+86209,ECO,orientation_score,81.89,76.47,score_corrected_from_pdf,False
+86209,TECH,orientation_score,0.0,87.93,score_corrected_from_pdf,False
+10163,ECO,program_name,برنامج جديد 2026,الإجازة في علم المتاحف و الوسائطية,placeholder_name_replaced,True
+10163,ECO,institution,مؤسسة جديدة 2026,المعهد العالى لمهن التراث بتونس,placeholder_name_replaced,True
+10163,ECO,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10163,ECO,duration_years,,3.0,placeholder_name_replaced,True
+10163,EXP,program_name,برنامج جديد 2026,الإجازة في علم المتاحف و الوسائطية,placeholder_name_replaced,True
+10163,EXP,institution,مؤسسة جديدة 2026,المعهد العالى لمهن التراث بتونس,placeholder_name_replaced,True
+10163,EXP,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10163,EXP,duration_years,,3.0,placeholder_name_replaced,True
+10163,INFO,program_name,برنامج جديد 2026,الإجازة في علم المتاحف و الوسائطية,placeholder_name_replaced,True
+10163,INFO,institution,مؤسسة جديدة 2026,المعهد العالى لمهن التراث بتونس,placeholder_name_replaced,True
+10163,INFO,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10163,INFO,duration_years,,3.0,placeholder_name_replaced,True
+10163,LET,program_name,برنامج جديد 2026,الإجازة في علم المتاحف و الوسائطية,placeholder_name_replaced,True
+10163,LET,institution,مؤسسة جديدة 2026,المعهد العالى لمهن التراث بتونس,placeholder_name_replaced,True
+10163,LET,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10163,LET,duration_years,,3.0,placeholder_name_replaced,True
+10163,MATH,program_name,برنامج جديد 2026,الإجازة في علم المتاحف و الوسائطية,placeholder_name_replaced,True
+10163,MATH,institution,مؤسسة جديدة 2026,المعهد العالى لمهن التراث بتونس,placeholder_name_replaced,True
+10163,MATH,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10163,MATH,duration_years,,3.0,placeholder_name_replaced,True
+10163,SPORT,program_name,برنامج جديد 2026,الإجازة في علم المتاحف و الوسائطية,placeholder_name_replaced,True
+10163,SPORT,institution,مؤسسة جديدة 2026,المعهد العالى لمهن التراث بتونس,placeholder_name_replaced,True
+10163,SPORT,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10163,SPORT,duration_years,,3.0,placeholder_name_replaced,True
+10163,TECH,program_name,برنامج جديد 2026,الإجازة في علم المتاحف و الوسائطية,placeholder_name_replaced,True
+10163,TECH,institution,مؤسسة جديدة 2026,المعهد العالى لمهن التراث بتونس,placeholder_name_replaced,True
+10163,TECH,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10163,TECH,duration_years,,3.0,placeholder_name_replaced,True
+10360,ECO,program_name,برنامج جديد 2026,الإجازة في التصرف في تكنولوجيات,placeholder_name_replaced,True
+10360,ECO,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية في المواصلات بتونس,placeholder_name_replaced,True
+10360,ECO,university,جامعة جديدة 2026,"الإدارة العامة
+للدراسات التكنولوجية",placeholder_name_replaced,True
+10360,ECO,duration_years,,3.0,placeholder_name_replaced,True
+10360,EXP,program_name,برنامج جديد 2026,الإجازة في التصرف في تكنولوجيات,placeholder_name_replaced,True
+10360,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية في المواصلات بتونس,placeholder_name_replaced,True
+10360,EXP,university,جامعة جديدة 2026,"الإدارة العامة
+للدراسات التكنولوجية",placeholder_name_replaced,True
+10360,EXP,duration_years,,3.0,placeholder_name_replaced,True
+10360,INFO,program_name,برنامج جديد 2026,الإجازة في التصرف في تكنولوجيات,placeholder_name_replaced,True
+10360,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية في المواصلات بتونس,placeholder_name_replaced,True
+10360,INFO,university,جامعة جديدة 2026,"الإدارة العامة
+للدراسات التكنولوجية",placeholder_name_replaced,True
+10360,INFO,duration_years,,3.0,placeholder_name_replaced,True
+10360,MATH,program_name,برنامج جديد 2026,الإجازة في التصرف في تكنولوجيات,placeholder_name_replaced,True
+10360,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية في المواصلات بتونس,placeholder_name_replaced,True
+10360,MATH,university,جامعة جديدة 2026,"الإدارة العامة
+للدراسات التكنولوجية",placeholder_name_replaced,True
+10360,MATH,duration_years,,3.0,placeholder_name_replaced,True
+10442,ECO,program_name,برنامج جديد 2026,الإجازة في التنشيط الشبابي,placeholder_name_replaced,True
+10442,ECO,institution,مؤسسة جديدة 2026,المعهد العالي للتنشيط الشبابي والثقافي ببئر الباي,placeholder_name_replaced,True
+10442,ECO,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10442,ECO,duration_years,,3.0,placeholder_name_replaced,True
+10442,EXP,program_name,برنامج جديد 2026,الإجازة في التنشيط الشبابي,placeholder_name_replaced,True
+10442,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للتنشيط الشبابي والثقافي ببئر الباي,placeholder_name_replaced,True
+10442,EXP,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10442,EXP,duration_years,,3.0,placeholder_name_replaced,True
+10442,INFO,program_name,برنامج جديد 2026,الإجازة في التنشيط الشبابي,placeholder_name_replaced,True
+10442,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للتنشيط الشبابي والثقافي ببئر الباي,placeholder_name_replaced,True
+10442,INFO,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10442,INFO,duration_years,,3.0,placeholder_name_replaced,True
+10442,LET,program_name,برنامج جديد 2026,الإجازة في التنشيط الشبابي,placeholder_name_replaced,True
+10442,LET,institution,مؤسسة جديدة 2026,المعهد العالي للتنشيط الشبابي والثقافي ببئر الباي,placeholder_name_replaced,True
+10442,LET,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10442,LET,duration_years,,3.0,placeholder_name_replaced,True
+10442,MATH,program_name,برنامج جديد 2026,الإجازة في التنشيط الشبابي,placeholder_name_replaced,True
+10442,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للتنشيط الشبابي والثقافي ببئر الباي,placeholder_name_replaced,True
+10442,MATH,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10442,MATH,duration_years,,3.0,placeholder_name_replaced,True
+10442,SPORT,program_name,برنامج جديد 2026,الإجازة في التنشيط الشبابي,placeholder_name_replaced,True
+10442,SPORT,institution,مؤسسة جديدة 2026,المعهد العالي للتنشيط الشبابي والثقافي ببئر الباي,placeholder_name_replaced,True
+10442,SPORT,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10442,SPORT,duration_years,,3.0,placeholder_name_replaced,True
+10442,TECH,program_name,برنامج جديد 2026,الإجازة في التنشيط الشبابي,placeholder_name_replaced,True
+10442,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للتنشيط الشبابي والثقافي ببئر الباي,placeholder_name_replaced,True
+10442,TECH,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+10442,TECH,duration_years,,3.0,placeholder_name_replaced,True
+10453,ECO,program_name,برنامج جديد 2026,الإجازة في الفندقة,placeholder_name_replaced,True
+10453,ECO,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات السياحية والفندقية بسيدي الظريف,placeholder_name_replaced,True
+10453,ECO,university,جامعة جديدة 2026,"جامعة
+قرطاج",placeholder_name_replaced,True
+10453,ECO,duration_years,,3.0,placeholder_name_replaced,True
+10453,EXP,program_name,برنامج جديد 2026,الإجازة في الفندقة,placeholder_name_replaced,True
+10453,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات السياحية والفندقية بسيدي الظريف,placeholder_name_replaced,True
+10453,EXP,university,جامعة جديدة 2026,"جامعة
+قرطاج",placeholder_name_replaced,True
+10453,EXP,duration_years,,3.0,placeholder_name_replaced,True
+10453,INFO,program_name,برنامج جديد 2026,الإجازة في الفندقة,placeholder_name_replaced,True
+10453,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات السياحية والفندقية بسيدي الظريف,placeholder_name_replaced,True
+10453,INFO,university,جامعة جديدة 2026,"جامعة
+قرطاج",placeholder_name_replaced,True
+10453,INFO,duration_years,,3.0,placeholder_name_replaced,True
+10453,LET,program_name,برنامج جديد 2026,الإجازة في الفندقة,placeholder_name_replaced,True
+10453,LET,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات السياحية والفندقية بسيدي الظريف,placeholder_name_replaced,True
+10453,LET,university,جامعة جديدة 2026,"جامعة
+قرطاج",placeholder_name_replaced,True
+10453,LET,duration_years,,3.0,placeholder_name_replaced,True
+10453,MATH,program_name,برنامج جديد 2026,الإجازة في الفندقة,placeholder_name_replaced,True
+10453,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات السياحية والفندقية بسيدي الظريف,placeholder_name_replaced,True
+10453,MATH,university,جامعة جديدة 2026,"جامعة
+قرطاج",placeholder_name_replaced,True
+10453,MATH,duration_years,,3.0,placeholder_name_replaced,True
+10453,SPORT,program_name,برنامج جديد 2026,الإجازة في الفندقة,placeholder_name_replaced,True
+10453,SPORT,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات السياحية والفندقية بسيدي الظريف,placeholder_name_replaced,True
+10453,SPORT,university,جامعة جديدة 2026,"جامعة
+قرطاج",placeholder_name_replaced,True
+10453,SPORT,duration_years,,3.0,placeholder_name_replaced,True
+10453,TECH,program_name,برنامج جديد 2026,الإجازة في الفندقة,placeholder_name_replaced,True
+10453,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات السياحية والفندقية بسيدي الظريف,placeholder_name_replaced,True
+10453,TECH,university,جامعة جديدة 2026,"جامعة
+قرطاج",placeholder_name_replaced,True
+10453,TECH,duration_years,,3.0,placeholder_name_replaced,True
+10509,EXP,program_name,برنامج جديد 2026,الإجازة في علوم الأحياء,placeholder_name_replaced,True
+10509,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للبيوتكنولوجيا بسيدي ثابت,placeholder_name_replaced,True
+10509,EXP,university,جامعة جديدة 2026,جامعة منوبة,placeholder_name_replaced,True
+10509,EXP,duration_years,,3.0,placeholder_name_replaced,True
+10509,MATH,program_name,برنامج جديد 2026,الإجازة في علوم الأحياء,placeholder_name_replaced,True
+10509,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للبيوتكنولوجيا بسيدي ثابت,placeholder_name_replaced,True
+10509,MATH,university,جامعة جديدة 2026,جامعة منوبة,placeholder_name_replaced,True
+10509,MATH,duration_years,,3.0,placeholder_name_replaced,True
+10616,EXP,program_name,برنامج جديد 2026,الإجازة في الهندسة المائية والبيئة,placeholder_name_replaced,True
+10616,EXP,institution,مؤسسة جديدة 2026,المعهد العالي لتكنولوجيات البيئة والعمران والبنيان,placeholder_name_replaced,True
+10616,EXP,university,جامعة جديدة 2026,جامعة قرطاج,placeholder_name_replaced,True
+10616,EXP,duration_years,,3.0,placeholder_name_replaced,True
+10616,MATH,program_name,برنامج جديد 2026,الإجازة في الهندسة المائية والبيئة,placeholder_name_replaced,True
+10616,MATH,institution,مؤسسة جديدة 2026,المعهد العالي لتكنولوجيات البيئة والعمران والبنيان,placeholder_name_replaced,True
+10616,MATH,university,جامعة جديدة 2026,جامعة قرطاج,placeholder_name_replaced,True
+10616,MATH,duration_years,,3.0,placeholder_name_replaced,True
+10616,TECH,program_name,برنامج جديد 2026,الإجازة في الهندسة المائية والبيئة,placeholder_name_replaced,True
+10616,TECH,institution,مؤسسة جديدة 2026,المعهد العالي لتكنولوجيات البيئة والعمران والبنيان,placeholder_name_replaced,True
+10616,TECH,university,جامعة جديدة 2026,جامعة قرطاج,placeholder_name_replaced,True
+10616,TECH,duration_years,,3.0,placeholder_name_replaced,True
+24479,ECO,program_name,برنامج جديد 2026,الإجازة في الهندسة البيداغوجية,placeholder_name_replaced,True
+24479,ECO,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التطبيقية في الإنسانيات بزغوان,placeholder_name_replaced,True
+24479,ECO,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+24479,ECO,duration_years,,3.0,placeholder_name_replaced,True
+24479,EXP,program_name,برنامج جديد 2026,الإجازة في الهندسة البيداغوجية,placeholder_name_replaced,True
+24479,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التطبيقية في الإنسانيات بزغوان,placeholder_name_replaced,True
+24479,EXP,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+24479,EXP,duration_years,,3.0,placeholder_name_replaced,True
+24479,INFO,program_name,برنامج جديد 2026,الإجازة في الهندسة البيداغوجية,placeholder_name_replaced,True
+24479,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التطبيقية في الإنسانيات بزغوان,placeholder_name_replaced,True
+24479,INFO,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+24479,INFO,duration_years,,3.0,placeholder_name_replaced,True
+24479,LET,program_name,برنامج جديد 2026,الإجازة في الهندسة البيداغوجية,placeholder_name_replaced,True
+24479,LET,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التطبيقية في الإنسانيات بزغوان,placeholder_name_replaced,True
+24479,LET,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+24479,LET,duration_years,,3.0,placeholder_name_replaced,True
+24479,MATH,program_name,برنامج جديد 2026,الإجازة في الهندسة البيداغوجية,placeholder_name_replaced,True
+24479,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التطبيقية في الإنسانيات بزغوان,placeholder_name_replaced,True
+24479,MATH,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+24479,MATH,duration_years,,3.0,placeholder_name_replaced,True
+24479,TECH,program_name,برنامج جديد 2026,الإجازة في الهندسة البيداغوجية,placeholder_name_replaced,True
+24479,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التطبيقية في الإنسانيات بزغوان,placeholder_name_replaced,True
+24479,TECH,university,جامعة جديدة 2026,جامعة تونس,placeholder_name_replaced,True
+24479,TECH,duration_years,,3.0,placeholder_name_replaced,True
+30162,ECO,program_name,برنامج جديد 2026,الإجازة في المحافظة على الممتلكات,placeholder_name_replaced,True
+30162,ECO,institution,مؤسسة جديدة 2026,المعهد العالى للفنون الجميلة بسوسة,placeholder_name_replaced,True
+30162,ECO,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30162,ECO,duration_years,,3.0,placeholder_name_replaced,True
+30162,EXP,program_name,برنامج جديد 2026,الإجازة في المحافظة على الممتلكات,placeholder_name_replaced,True
+30162,EXP,institution,مؤسسة جديدة 2026,المعهد العالى للفنون الجميلة بسوسة,placeholder_name_replaced,True
+30162,EXP,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30162,EXP,duration_years,,3.0,placeholder_name_replaced,True
+30162,INFO,program_name,برنامج جديد 2026,الإجازة في المحافظة على الممتلكات,placeholder_name_replaced,True
+30162,INFO,institution,مؤسسة جديدة 2026,المعهد العالى للفنون الجميلة بسوسة,placeholder_name_replaced,True
+30162,INFO,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30162,INFO,duration_years,,3.0,placeholder_name_replaced,True
+30162,LET,program_name,برنامج جديد 2026,الإجازة في المحافظة على الممتلكات,placeholder_name_replaced,True
+30162,LET,institution,مؤسسة جديدة 2026,المعهد العالى للفنون الجميلة بسوسة,placeholder_name_replaced,True
+30162,LET,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30162,LET,duration_years,,3.0,placeholder_name_replaced,True
+30162,MATH,program_name,برنامج جديد 2026,الإجازة في المحافظة على الممتلكات,placeholder_name_replaced,True
+30162,MATH,institution,مؤسسة جديدة 2026,المعهد العالى للفنون الجميلة بسوسة,placeholder_name_replaced,True
+30162,MATH,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30162,MATH,duration_years,,3.0,placeholder_name_replaced,True
+30162,SPORT,program_name,برنامج جديد 2026,الإجازة في المحافظة على الممتلكات,placeholder_name_replaced,True
+30162,SPORT,institution,مؤسسة جديدة 2026,المعهد العالى للفنون الجميلة بسوسة,placeholder_name_replaced,True
+30162,SPORT,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30162,SPORT,duration_years,,3.0,placeholder_name_replaced,True
+30162,TECH,program_name,برنامج جديد 2026,الإجازة في المحافظة على الممتلكات,placeholder_name_replaced,True
+30162,TECH,institution,مؤسسة جديدة 2026,المعهد العالى للفنون الجميلة بسوسة,placeholder_name_replaced,True
+30162,TECH,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30162,TECH,duration_years,,3.0,placeholder_name_replaced,True
+30315,ECO,program_name,برنامج جديد 2026,الإجازة في تحليل الأعمال,placeholder_name_replaced,True
+30315,ECO,institution,مؤسسة جديدة 2026,معهد الدراسات التجارية العليا بسوسة,placeholder_name_replaced,True
+30315,ECO,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30315,ECO,duration_years,,3.0,placeholder_name_replaced,True
+30315,EXP,program_name,برنامج جديد 2026,الإجازة في تحليل الأعمال,placeholder_name_replaced,True
+30315,EXP,institution,مؤسسة جديدة 2026,معهد الدراسات التجارية العليا بسوسة,placeholder_name_replaced,True
+30315,EXP,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30315,EXP,duration_years,,3.0,placeholder_name_replaced,True
+30315,INFO,program_name,برنامج جديد 2026,الإجازة في تحليل الأعمال,placeholder_name_replaced,True
+30315,INFO,institution,مؤسسة جديدة 2026,معهد الدراسات التجارية العليا بسوسة,placeholder_name_replaced,True
+30315,INFO,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30315,INFO,duration_years,,3.0,placeholder_name_replaced,True
+30315,MATH,program_name,برنامج جديد 2026,الإجازة في تحليل الأعمال,placeholder_name_replaced,True
+30315,MATH,institution,مؤسسة جديدة 2026,معهد الدراسات التجارية العليا بسوسة,placeholder_name_replaced,True
+30315,MATH,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30315,MATH,duration_years,,3.0,placeholder_name_replaced,True
+30533,EXP,program_name,برنامج جديد 2026,الإجازة في التصوير والضوئيات,placeholder_name_replaced,True
+30533,EXP,institution,مؤسسة جديدة 2026,المدرسة العليا للعلوم والتكنولوجيا بحمام سوسة,placeholder_name_replaced,True
+30533,EXP,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30533,EXP,duration_years,,3.0,placeholder_name_replaced,True
+30533,MATH,program_name,برنامج جديد 2026,الإجازة في التصوير والضوئيات,placeholder_name_replaced,True
+30533,MATH,institution,مؤسسة جديدة 2026,المدرسة العليا للعلوم والتكنولوجيا بحمام سوسة,placeholder_name_replaced,True
+30533,MATH,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30533,MATH,duration_years,,3.0,placeholder_name_replaced,True
+30533,TECH,program_name,برنامج جديد 2026,الإجازة في التصوير والضوئيات,placeholder_name_replaced,True
+30533,TECH,institution,مؤسسة جديدة 2026,المدرسة العليا للعلوم والتكنولوجيا بحمام سوسة,placeholder_name_replaced,True
+30533,TECH,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30533,TECH,duration_years,,3.0,placeholder_name_replaced,True
+30671,EXP,program_name,برنامج جديد 2026,الإجازة في الإلكتروميكانيك,placeholder_name_replaced,True
+30671,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بسوسة,placeholder_name_replaced,True
+30671,EXP,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30671,EXP,duration_years,,3.0,placeholder_name_replaced,True
+30671,INFO,program_name,برنامج جديد 2026,الإجازة في الإلكتروميكانيك,placeholder_name_replaced,True
+30671,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بسوسة,placeholder_name_replaced,True
+30671,INFO,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30671,INFO,duration_years,,3.0,placeholder_name_replaced,True
+30671,MATH,program_name,برنامج جديد 2026,الإجازة في الإلكتروميكانيك,placeholder_name_replaced,True
+30671,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بسوسة,placeholder_name_replaced,True
+30671,MATH,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30671,MATH,duration_years,,3.0,placeholder_name_replaced,True
+30671,TECH,program_name,برنامج جديد 2026,الإجازة في الإلكتروميكانيك,placeholder_name_replaced,True
+30671,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بسوسة,placeholder_name_replaced,True
+30671,TECH,university,جامعة جديدة 2026,جامعة سوسة,placeholder_name_replaced,True
+30671,TECH,duration_years,,3.0,placeholder_name_replaced,True
+34504,EXP,program_name,برنامج جديد 2026,الإجازة في الفيزياء و الطاقة,placeholder_name_replaced,True
+34504,EXP,institution,مؤسسة جديدة 2026,كلية العلوم بالمنستير,placeholder_name_replaced,True
+34504,EXP,university,جامعة جديدة 2026,"جامعة
+المنستير",placeholder_name_replaced,True
+34504,EXP,duration_years,,3.0,placeholder_name_replaced,True
+34504,MATH,program_name,برنامج جديد 2026,الإجازة في الفيزياء و الطاقة,placeholder_name_replaced,True
+34504,MATH,institution,مؤسسة جديدة 2026,كلية العلوم بالمنستير,placeholder_name_replaced,True
+34504,MATH,university,جامعة جديدة 2026,"جامعة
+المنستير",placeholder_name_replaced,True
+34504,MATH,duration_years,,3.0,placeholder_name_replaced,True
+34504,TECH,program_name,برنامج جديد 2026,الإجازة في الفيزياء و الطاقة,placeholder_name_replaced,True
+34504,TECH,institution,مؤسسة جديدة 2026,كلية العلوم بالمنستير,placeholder_name_replaced,True
+34504,TECH,university,جامعة جديدة 2026,"جامعة
+المنستير",placeholder_name_replaced,True
+34504,TECH,duration_years,,3.0,placeholder_name_replaced,True
+34600,EXP,program_name,برنامج جديد 2026,الإجازة في الطاقة والسلامة والبيئة,placeholder_name_replaced,True
+34600,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية قصر هلال,placeholder_name_replaced,True
+34600,EXP,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+34600,EXP,duration_years,,3.0,placeholder_name_replaced,True
+34600,MATH,program_name,برنامج جديد 2026,الإجازة في الطاقة والسلامة والبيئة,placeholder_name_replaced,True
+34600,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية قصر هلال,placeholder_name_replaced,True
+34600,MATH,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+34600,MATH,duration_years,,3.0,placeholder_name_replaced,True
+34600,TECH,program_name,برنامج جديد 2026,الإجازة في الطاقة والسلامة والبيئة,placeholder_name_replaced,True
+34600,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية قصر هلال,placeholder_name_replaced,True
+34600,TECH,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+34600,TECH,duration_years,,3.0,placeholder_name_replaced,True
+34841,EXP,program_name,برنامج جديد 2026,الإجازة في علوم وتقنيات الأغذية,placeholder_name_replaced,True
+34841,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للبيوتكنولوجيا بالمنستير,placeholder_name_replaced,True
+34841,EXP,university,جامعة جديدة 2026,جامعة المنستير,placeholder_name_replaced,True
+34841,EXP,duration_years,,3.0,placeholder_name_replaced,True
+34841,MATH,program_name,برنامج جديد 2026,الإجازة في علوم وتقنيات الأغذية,placeholder_name_replaced,True
+34841,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للبيوتكنولوجيا بالمنستير,placeholder_name_replaced,True
+34841,MATH,university,جامعة جديدة 2026,جامعة المنستير,placeholder_name_replaced,True
+34841,MATH,duration_years,,3.0,placeholder_name_replaced,True
+40125,ECO,program_name,برنامج جديد 2026,الإجازة في الخرائطية ونظم المعلومات,placeholder_name_replaced,True
+40125,ECO,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40125,ECO,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40125,ECO,duration_years,,3.0,placeholder_name_replaced,True
+40125,EXP,program_name,برنامج جديد 2026,الإجازة في الخرائطية ونظم المعلومات,placeholder_name_replaced,True
+40125,EXP,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40125,EXP,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40125,EXP,duration_years,,3.0,placeholder_name_replaced,True
+40125,INFO,program_name,برنامج جديد 2026,الإجازة في الخرائطية ونظم المعلومات,placeholder_name_replaced,True
+40125,INFO,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40125,INFO,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40125,INFO,duration_years,,3.0,placeholder_name_replaced,True
+40125,LET,program_name,برنامج جديد 2026,الإجازة في الخرائطية ونظم المعلومات,placeholder_name_replaced,True
+40125,LET,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40125,LET,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40125,LET,duration_years,,3.0,placeholder_name_replaced,True
+40125,MATH,program_name,برنامج جديد 2026,الإجازة في الخرائطية ونظم المعلومات,placeholder_name_replaced,True
+40125,MATH,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40125,MATH,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40125,MATH,duration_years,,3.0,placeholder_name_replaced,True
+40125,TECH,program_name,برنامج جديد 2026,الإجازة في الخرائطية ونظم المعلومات,placeholder_name_replaced,True
+40125,TECH,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40125,TECH,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40125,TECH,duration_years,,3.0,placeholder_name_replaced,True
+40126,ECO,program_name,برنامج جديد 2026,الإجازة في صيانة التراث المادي,placeholder_name_replaced,True
+40126,ECO,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40126,ECO,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40126,ECO,duration_years,,3.0,placeholder_name_replaced,True
+40126,EXP,program_name,برنامج جديد 2026,الإجازة في صيانة التراث المادي,placeholder_name_replaced,True
+40126,EXP,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40126,EXP,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40126,EXP,duration_years,,3.0,placeholder_name_replaced,True
+40126,INFO,program_name,برنامج جديد 2026,الإجازة في صيانة التراث المادي,placeholder_name_replaced,True
+40126,INFO,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40126,INFO,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40126,INFO,duration_years,,3.0,placeholder_name_replaced,True
+40126,LET,program_name,برنامج جديد 2026,الإجازة في صيانة التراث المادي,placeholder_name_replaced,True
+40126,LET,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40126,LET,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40126,LET,duration_years,,3.0,placeholder_name_replaced,True
+40126,MATH,program_name,برنامج جديد 2026,الإجازة في صيانة التراث المادي,placeholder_name_replaced,True
+40126,MATH,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40126,MATH,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40126,MATH,duration_years,,3.0,placeholder_name_replaced,True
+40126,SPORT,program_name,برنامج جديد 2026,الإجازة في صيانة التراث المادي,placeholder_name_replaced,True
+40126,SPORT,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40126,SPORT,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40126,SPORT,duration_years,,3.0,placeholder_name_replaced,True
+40126,TECH,program_name,برنامج جديد 2026,الإجازة في صيانة التراث المادي,placeholder_name_replaced,True
+40126,TECH,institution,مؤسسة جديدة 2026,كلية الآداب والعلوم الإنسانية بصفاقس,placeholder_name_replaced,True
+40126,TECH,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40126,TECH,duration_years,,3.0,placeholder_name_replaced,True
+40513,EXP,program_name,برنامج جديد 2026,الإجازة في علوم الحياة و الأرض,placeholder_name_replaced,True
+40513,EXP,institution,مؤسسة جديدة 2026,كلية العلوم بصفاقس,placeholder_name_replaced,True
+40513,EXP,university,جامعة جديدة 2026,"جامعة
+صفاقس",placeholder_name_replaced,True
+40513,EXP,duration_years,,3.0,placeholder_name_replaced,True
+40513,MATH,program_name,برنامج جديد 2026,الإجازة في علوم الحياة و الأرض,placeholder_name_replaced,True
+40513,MATH,institution,مؤسسة جديدة 2026,كلية العلوم بصفاقس,placeholder_name_replaced,True
+40513,MATH,university,جامعة جديدة 2026,"جامعة
+صفاقس",placeholder_name_replaced,True
+40513,MATH,duration_years,,3.0,placeholder_name_replaced,True
+40671,EXP,program_name,برنامج جديد 2026,الإجازة في الإلكتروميكانيك,placeholder_name_replaced,True
+40671,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للتصرف الصناعي بصفاقس,placeholder_name_replaced,True
+40671,EXP,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40671,EXP,duration_years,,3.0,placeholder_name_replaced,True
+40671,INFO,program_name,برنامج جديد 2026,الإجازة في الإلكتروميكانيك,placeholder_name_replaced,True
+40671,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للتصرف الصناعي بصفاقس,placeholder_name_replaced,True
+40671,INFO,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40671,INFO,duration_years,,3.0,placeholder_name_replaced,True
+40671,MATH,program_name,برنامج جديد 2026,الإجازة في الإلكتروميكانيك,placeholder_name_replaced,True
+40671,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للتصرف الصناعي بصفاقس,placeholder_name_replaced,True
+40671,MATH,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40671,MATH,duration_years,,3.0,placeholder_name_replaced,True
+40671,TECH,program_name,برنامج جديد 2026,الإجازة في الإلكتروميكانيك,placeholder_name_replaced,True
+40671,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للتصرف الصناعي بصفاقس,placeholder_name_replaced,True
+40671,TECH,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+40671,TECH,duration_years,,3.0,placeholder_name_replaced,True
+40674,EXP,program_name,برنامج جديد 2026,الإجازة في الميكاترونيك,placeholder_name_replaced,True
+40674,EXP,institution,مؤسسة جديدة 2026,كلية العلوم بصفاقس,placeholder_name_replaced,True
+40674,EXP,university,جامعة جديدة 2026,"جامعة
+صفاقس",placeholder_name_replaced,True
+40674,EXP,duration_years,,3.0,placeholder_name_replaced,True
+40674,INFO,program_name,برنامج جديد 2026,الإجازة في الميكاترونيك,placeholder_name_replaced,True
+40674,INFO,institution,مؤسسة جديدة 2026,كلية العلوم بصفاقس,placeholder_name_replaced,True
+40674,INFO,university,جامعة جديدة 2026,"جامعة
+صفاقس",placeholder_name_replaced,True
+40674,INFO,duration_years,,3.0,placeholder_name_replaced,True
+40674,MATH,program_name,برنامج جديد 2026,الإجازة في الميكاترونيك,placeholder_name_replaced,True
+40674,MATH,institution,مؤسسة جديدة 2026,كلية العلوم بصفاقس,placeholder_name_replaced,True
+40674,MATH,university,جامعة جديدة 2026,"جامعة
+صفاقس",placeholder_name_replaced,True
+40674,MATH,duration_years,,3.0,placeholder_name_replaced,True
+40674,TECH,program_name,برنامج جديد 2026,الإجازة في الميكاترونيك,placeholder_name_replaced,True
+40674,TECH,institution,مؤسسة جديدة 2026,كلية العلوم بصفاقس,placeholder_name_replaced,True
+40674,TECH,university,جامعة جديدة 2026,"جامعة
+صفاقس",placeholder_name_replaced,True
+40674,TECH,duration_years,,3.0,placeholder_name_replaced,True
+42523,EXP,program_name,برنامج جديد 2026,الإجازة في علوم الإعلامية,placeholder_name_replaced,True
+42523,EXP,institution,مؤسسة جديدة 2026,كلية العلوم الإقتصادية والتصرف بصفاقس,placeholder_name_replaced,True
+42523,EXP,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+42523,EXP,duration_years,,3.0,placeholder_name_replaced,True
+42523,INFO,program_name,برنامج جديد 2026,الإجازة في علوم الإعلامية,placeholder_name_replaced,True
+42523,INFO,institution,مؤسسة جديدة 2026,كلية العلوم الإقتصادية والتصرف بصفاقس,placeholder_name_replaced,True
+42523,INFO,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+42523,INFO,duration_years,,3.0,placeholder_name_replaced,True
+42523,MATH,program_name,برنامج جديد 2026,الإجازة في علوم الإعلامية,placeholder_name_replaced,True
+42523,MATH,institution,مؤسسة جديدة 2026,كلية العلوم الإقتصادية والتصرف بصفاقس,placeholder_name_replaced,True
+42523,MATH,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+42523,MATH,duration_years,,3.0,placeholder_name_replaced,True
+42523,TECH,program_name,برنامج جديد 2026,الإجازة في علوم الإعلامية,placeholder_name_replaced,True
+42523,TECH,institution,مؤسسة جديدة 2026,كلية العلوم الإقتصادية والتصرف بصفاقس,placeholder_name_replaced,True
+42523,TECH,university,جامعة جديدة 2026,جامعة صفاقس,placeholder_name_replaced,True
+42523,TECH,duration_years,,3.0,placeholder_name_replaced,True
+50566,ECO,program_name,برنامج جديد 2026,الإجازة في تكنولوجيات الإعلامية,placeholder_name_replaced,True
+50566,ECO,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية بقابس,placeholder_name_replaced,True
+50566,ECO,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+50566,ECO,duration_years,,3.0,placeholder_name_replaced,True
+50566,EXP,program_name,برنامج جديد 2026,الإجازة في تكنولوجيات الإعلامية,placeholder_name_replaced,True
+50566,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية بقابس,placeholder_name_replaced,True
+50566,EXP,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+50566,EXP,duration_years,,3.0,placeholder_name_replaced,True
+50566,INFO,program_name,برنامج جديد 2026,الإجازة في تكنولوجيات الإعلامية,placeholder_name_replaced,True
+50566,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية بقابس,placeholder_name_replaced,True
+50566,INFO,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+50566,INFO,duration_years,,3.0,placeholder_name_replaced,True
+50566,MATH,program_name,برنامج جديد 2026,الإجازة في تكنولوجيات الإعلامية,placeholder_name_replaced,True
+50566,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية بقابس,placeholder_name_replaced,True
+50566,MATH,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+50566,MATH,duration_years,,3.0,placeholder_name_replaced,True
+50566,TECH,program_name,برنامج جديد 2026,الإجازة في تكنولوجيات الإعلامية,placeholder_name_replaced,True
+50566,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية بقابس,placeholder_name_replaced,True
+50566,TECH,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+50566,TECH,duration_years,,3.0,placeholder_name_replaced,True
+50600,EXP,program_name,برنامج جديد 2026,الإجازة في الطاقة والسلامة والبيئة,placeholder_name_replaced,True
+50600,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية بقابس,placeholder_name_replaced,True
+50600,EXP,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+50600,EXP,duration_years,,3.0,placeholder_name_replaced,True
+50600,MATH,program_name,برنامج جديد 2026,الإجازة في الطاقة والسلامة والبيئة,placeholder_name_replaced,True
+50600,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية بقابس,placeholder_name_replaced,True
+50600,MATH,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+50600,MATH,duration_years,,3.0,placeholder_name_replaced,True
+50600,TECH,program_name,برنامج جديد 2026,الإجازة في الطاقة والسلامة والبيئة,placeholder_name_replaced,True
+50600,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للدراسات التكنولوجية بقابس,placeholder_name_replaced,True
+50600,TECH,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+50600,TECH,duration_years,,3.0,placeholder_name_replaced,True
+60629,EXP,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+60629,EXP,institution,مؤسسة جديدة 2026,كلية العلوم بقفصة,placeholder_name_replaced,True
+60629,EXP,university,جامعة جديدة 2026,جامعة قفصة,placeholder_name_replaced,True
+60629,EXP,duration_years,,3.0,placeholder_name_replaced,True
+60629,INFO,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+60629,INFO,institution,مؤسسة جديدة 2026,كلية العلوم بقفصة,placeholder_name_replaced,True
+60629,INFO,university,جامعة جديدة 2026,جامعة قفصة,placeholder_name_replaced,True
+60629,INFO,duration_years,,3.0,placeholder_name_replaced,True
+60629,MATH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+60629,MATH,institution,مؤسسة جديدة 2026,كلية العلوم بقفصة,placeholder_name_replaced,True
+60629,MATH,university,جامعة جديدة 2026,جامعة قفصة,placeholder_name_replaced,True
+60629,MATH,duration_years,,3.0,placeholder_name_replaced,True
+60629,TECH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+60629,TECH,institution,مؤسسة جديدة 2026,كلية العلوم بقفصة,placeholder_name_replaced,True
+60629,TECH,university,جامعة جديدة 2026,جامعة قفصة,placeholder_name_replaced,True
+60629,TECH,duration_years,,3.0,placeholder_name_replaced,True
+61629,EXP,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+61629,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بقفصة,placeholder_name_replaced,True
+61629,EXP,university,جامعة جديدة 2026,جامعة قفصة,placeholder_name_replaced,True
+61629,EXP,duration_years,,3.0,placeholder_name_replaced,True
+61629,INFO,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+61629,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بقفصة,placeholder_name_replaced,True
+61629,INFO,university,جامعة جديدة 2026,جامعة قفصة,placeholder_name_replaced,True
+61629,INFO,duration_years,,3.0,placeholder_name_replaced,True
+61629,MATH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+61629,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بقفصة,placeholder_name_replaced,True
+61629,MATH,university,جامعة جديدة 2026,جامعة قفصة,placeholder_name_replaced,True
+61629,MATH,duration_years,,3.0,placeholder_name_replaced,True
+61629,TECH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+61629,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بقفصة,placeholder_name_replaced,True
+61629,TECH,university,جامعة جديدة 2026,جامعة قفصة,placeholder_name_replaced,True
+61629,TECH,duration_years,,3.0,placeholder_name_replaced,True
+70629,EXP,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+70629,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بالقيروان,placeholder_name_replaced,True
+70629,EXP,university,جامعة جديدة 2026,"جامعة
+القيروان",placeholder_name_replaced,True
+70629,EXP,duration_years,,3.0,placeholder_name_replaced,True
+70629,INFO,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+70629,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بالقيروان,placeholder_name_replaced,True
+70629,INFO,university,جامعة جديدة 2026,"جامعة
+القيروان",placeholder_name_replaced,True
+70629,INFO,duration_years,,3.0,placeholder_name_replaced,True
+70629,MATH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+70629,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بالقيروان,placeholder_name_replaced,True
+70629,MATH,university,جامعة جديدة 2026,"جامعة
+القيروان",placeholder_name_replaced,True
+70629,MATH,duration_years,,3.0,placeholder_name_replaced,True
+70629,TECH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+70629,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بالقيروان,placeholder_name_replaced,True
+70629,TECH,university,جامعة جديدة 2026,"جامعة
+القيروان",placeholder_name_replaced,True
+70629,TECH,duration_years,,3.0,placeholder_name_replaced,True
+73629,EXP,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+73629,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بالقصرين,placeholder_name_replaced,True
+73629,EXP,university,جامعة جديدة 2026,"جامعة
+القيروان",placeholder_name_replaced,True
+73629,EXP,duration_years,,3.0,placeholder_name_replaced,True
+73629,INFO,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+73629,INFO,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بالقصرين,placeholder_name_replaced,True
+73629,INFO,university,جامعة جديدة 2026,"جامعة
+القيروان",placeholder_name_replaced,True
+73629,INFO,duration_years,,3.0,placeholder_name_replaced,True
+73629,MATH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+73629,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بالقصرين,placeholder_name_replaced,True
+73629,MATH,university,جامعة جديدة 2026,"جامعة
+القيروان",placeholder_name_replaced,True
+73629,MATH,duration_years,,3.0,placeholder_name_replaced,True
+73629,TECH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+73629,TECH,institution,مؤسسة جديدة 2026,المعهد العالي للعلوم التطبيقية و التكنولوجيا بالقصرين,placeholder_name_replaced,True
+73629,TECH,university,جامعة جديدة 2026,"جامعة
+القيروان",placeholder_name_replaced,True
+73629,TECH,duration_years,,3.0,placeholder_name_replaced,True
+75534,EXP,program_name,برنامج جديد 2026,الإجازة في البيولوجيا التحليلية,placeholder_name_replaced,True
+75534,EXP,institution,مؤسسة جديدة 2026,كلية العلوم و التقنيات بسيدي بوزيد,placeholder_name_replaced,True
+75534,EXP,university,جامعة جديدة 2026,جامعة القيروان,placeholder_name_replaced,True
+75534,EXP,duration_years,,3.0,placeholder_name_replaced,True
+75534,MATH,program_name,برنامج جديد 2026,الإجازة في البيولوجيا التحليلية,placeholder_name_replaced,True
+75534,MATH,institution,مؤسسة جديدة 2026,كلية العلوم و التقنيات بسيدي بوزيد,placeholder_name_replaced,True
+75534,MATH,university,جامعة جديدة 2026,جامعة القيروان,placeholder_name_replaced,True
+75534,MATH,duration_years,,3.0,placeholder_name_replaced,True
+75535,EXP,program_name,برنامج جديد 2026,الإجازة في التكنولوجيا الحيوية,placeholder_name_replaced,True
+75535,EXP,institution,مؤسسة جديدة 2026,كلية العلوم و التقنيات بسيدي بوزيد,placeholder_name_replaced,True
+75535,EXP,university,جامعة جديدة 2026,جامعة القيروان,placeholder_name_replaced,True
+75535,EXP,duration_years,,3.0,placeholder_name_replaced,True
+75535,MATH,program_name,برنامج جديد 2026,الإجازة في التكنولوجيا الحيوية,placeholder_name_replaced,True
+75535,MATH,institution,مؤسسة جديدة 2026,كلية العلوم و التقنيات بسيدي بوزيد,placeholder_name_replaced,True
+75535,MATH,university,جامعة جديدة 2026,جامعة القيروان,placeholder_name_replaced,True
+75535,MATH,duration_years,,3.0,placeholder_name_replaced,True
+80850,EXP,program_name,برنامج جديد 2026,الاجازة في الطبوغرافيا والتهيئة الترابية 3 سنوات(أمد),placeholder_name_replaced,True
+80850,EXP,institution,مؤسسة جديدة 2026,معهد الغابات والمراعي بطبرقة,placeholder_name_replaced,True
+80850,EXP,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+80850,EXP,duration_years,,3.0,placeholder_name_replaced,True
+80850,MATH,program_name,برنامج جديد 2026,الاجازة في الطبوغرافيا والتهيئة الترابية 3 سنوات(أمد),placeholder_name_replaced,True
+80850,MATH,institution,مؤسسة جديدة 2026,معهد الغابات والمراعي بطبرقة,placeholder_name_replaced,True
+80850,MATH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+80850,MATH,duration_years,,3.0,placeholder_name_replaced,True
+80850,TECH,program_name,برنامج جديد 2026,الاجازة في الطبوغرافيا والتهيئة الترابية 3 سنوات(أمد),placeholder_name_replaced,True
+80850,TECH,institution,مؤسسة جديدة 2026,معهد الغابات والمراعي بطبرقة,placeholder_name_replaced,True
+80850,TECH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+80850,TECH,duration_years,,3.0,placeholder_name_replaced,True
+82629,EXP,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+82629,EXP,institution,مؤسسة جديدة 2026,المعهد الوطني للتكنولوجيا والعلوم بالكاف,placeholder_name_replaced,True
+82629,EXP,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+82629,EXP,duration_years,,3.0,placeholder_name_replaced,True
+82629,INFO,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+82629,INFO,institution,مؤسسة جديدة 2026,المعهد الوطني للتكنولوجيا والعلوم بالكاف,placeholder_name_replaced,True
+82629,INFO,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+82629,INFO,duration_years,,3.0,placeholder_name_replaced,True
+82629,MATH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+82629,MATH,institution,مؤسسة جديدة 2026,المعهد الوطني للتكنولوجيا والعلوم بالكاف,placeholder_name_replaced,True
+82629,MATH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+82629,MATH,duration_years,,3.0,placeholder_name_replaced,True
+82629,TECH,program_name,برنامج جديد 2026,الإجازة في الإلكترونيك والكهروتقنية,placeholder_name_replaced,True
+82629,TECH,institution,مؤسسة جديدة 2026,المعهد الوطني للتكنولوجيا والعلوم بالكاف,placeholder_name_replaced,True
+82629,TECH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+82629,TECH,duration_years,,3.0,placeholder_name_replaced,True
+84616,EXP,program_name,برنامج جديد 2026,الإجازة في الهندسة المائية والبيئة,placeholder_name_replaced,True
+84616,EXP,institution,مؤسسة جديدة 2026,المدرسة العليا للمهندسين بمجاز الباب,placeholder_name_replaced,True
+84616,EXP,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+84616,EXP,duration_years,,3.0,placeholder_name_replaced,True
+84616,MATH,program_name,برنامج جديد 2026,الإجازة في الهندسة المائية والبيئة,placeholder_name_replaced,True
+84616,MATH,institution,مؤسسة جديدة 2026,المدرسة العليا للمهندسين بمجاز الباب,placeholder_name_replaced,True
+84616,MATH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+84616,MATH,duration_years,,3.0,placeholder_name_replaced,True
+84616,TECH,program_name,برنامج جديد 2026,الإجازة في الهندسة المائية والبيئة,placeholder_name_replaced,True
+84616,TECH,institution,مؤسسة جديدة 2026,المدرسة العليا للمهندسين بمجاز الباب,placeholder_name_replaced,True
+84616,TECH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+84616,TECH,duration_years,,3.0,placeholder_name_replaced,True
+84761,EXP,program_name,برنامج جديد 2026,الإجازة في علوم التغذية التطبيقية في,placeholder_name_replaced,True
+84761,EXP,institution,مؤسسة جديدة 2026,المعهد العالي للبيوتكنولوجيا بباجة,placeholder_name_replaced,True
+84761,EXP,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+84761,EXP,duration_years,,3.0,placeholder_name_replaced,True
+84761,MATH,program_name,برنامج جديد 2026,الإجازة في علوم التغذية التطبيقية في,placeholder_name_replaced,True
+84761,MATH,institution,مؤسسة جديدة 2026,المعهد العالي للبيوتكنولوجيا بباجة,placeholder_name_replaced,True
+84761,MATH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+84761,MATH,duration_years,,3.0,placeholder_name_replaced,True
+84761,SPORT,program_name,برنامج جديد 2026,الإجازة في علوم التغذية التطبيقية في,placeholder_name_replaced,True
+84761,SPORT,institution,مؤسسة جديدة 2026,المعهد العالي للبيوتكنولوجيا بباجة,placeholder_name_replaced,True
+84761,SPORT,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+84761,SPORT,duration_years,,3.0,placeholder_name_replaced,True
+85570,EXP,program_name,برنامج جديد 2026,الإجازة في الهندسـة الميكانـيـكـيـة,placeholder_name_replaced,True
+85570,EXP,institution,مؤسسة جديدة 2026,المدرسة العليا للمهندسين بمجاز الباب,placeholder_name_replaced,True
+85570,EXP,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+85570,EXP,duration_years,,3.0,placeholder_name_replaced,True
+85570,INFO,program_name,برنامج جديد 2026,الإجازة في الهندسـة الميكانـيـكـيـة,placeholder_name_replaced,True
+85570,INFO,institution,مؤسسة جديدة 2026,المدرسة العليا للمهندسين بمجاز الباب,placeholder_name_replaced,True
+85570,INFO,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+85570,INFO,duration_years,,3.0,placeholder_name_replaced,True
+85570,MATH,program_name,برنامج جديد 2026,الإجازة في الهندسـة الميكانـيـكـيـة,placeholder_name_replaced,True
+85570,MATH,institution,مؤسسة جديدة 2026,المدرسة العليا للمهندسين بمجاز الباب,placeholder_name_replaced,True
+85570,MATH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+85570,MATH,duration_years,,3.0,placeholder_name_replaced,True
+85570,TECH,program_name,برنامج جديد 2026,الإجازة في الهندسـة الميكانـيـكـيـة,placeholder_name_replaced,True
+85570,TECH,institution,مؤسسة جديدة 2026,المدرسة العليا للمهندسين بمجاز الباب,placeholder_name_replaced,True
+85570,TECH,university,جامعة جديدة 2026,جامعة جندوبة,placeholder_name_replaced,True
+85570,TECH,duration_years,,3.0,placeholder_name_replaced,True
+86318,ECO,program_name,برنامج جديد 2026,الإجازة في علوم التصرف,placeholder_name_replaced,True
+86318,ECO,institution,مؤسسة جديدة 2026,المعهد العالى للدراسات التكنولوجية بسليانة,placeholder_name_replaced,True
+86318,ECO,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+86318,ECO,duration_years,,3.0,placeholder_name_replaced,True
+86318,EXP,program_name,برنامج جديد 2026,الإجازة في علوم التصرف,placeholder_name_replaced,True
+86318,EXP,institution,مؤسسة جديدة 2026,المعهد العالى للدراسات التكنولوجية بسليانة,placeholder_name_replaced,True
+86318,EXP,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+86318,EXP,duration_years,,3.0,placeholder_name_replaced,True
+86318,INFO,program_name,برنامج جديد 2026,الإجازة في علوم التصرف,placeholder_name_replaced,True
+86318,INFO,institution,مؤسسة جديدة 2026,المعهد العالى للدراسات التكنولوجية بسليانة,placeholder_name_replaced,True
+86318,INFO,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+86318,INFO,duration_years,,3.0,placeholder_name_replaced,True
+86318,MATH,program_name,برنامج جديد 2026,الإجازة في علوم التصرف,placeholder_name_replaced,True
+86318,MATH,institution,مؤسسة جديدة 2026,المعهد العالى للدراسات التكنولوجية بسليانة,placeholder_name_replaced,True
+86318,MATH,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+86318,MATH,duration_years,,3.0,placeholder_name_replaced,True
+86318,TECH,program_name,برنامج جديد 2026,الإجازة في علوم التصرف,placeholder_name_replaced,True
+86318,TECH,institution,مؤسسة جديدة 2026,المعهد العالى للدراسات التكنولوجية بسليانة,placeholder_name_replaced,True
+86318,TECH,university,جامعة جديدة 2026,"الإدارة العامة للدراسات
+التكنولوجية",placeholder_name_replaced,True
+86318,TECH,duration_years,,3.0,placeholder_name_replaced,True
+11832,MATH,*row*,,(new row),row_added_from_pdf,True
+13522,MATH,*row*,,(new row),row_added_from_pdf,True
+20512,MATH,*row*,,(new row),row_added_from_pdf,True
+30573,MATH,*row*,,(new row),row_added_from_pdf,True
+30750,MATH,*row*,,(new row),row_added_from_pdf,True
+34629,MATH,*row*,,(new row),row_added_from_pdf,True
+34741,MATH,*row*,,(new row),row_added_from_pdf,True
+40103,LET,*row*,,(new row),row_added_from_pdf,True
+40841,MATH,*row*,,(new row),row_added_from_pdf,True
+41523,MATH,*row*,,(new row),row_added_from_pdf,True
+50207,LET,*row*,,(new row),row_added_from_pdf,True
+50301,LET,*row*,,(new row),row_added_from_pdf,True
+50311,MATH,*row*,,(new row),row_added_from_pdf,True
+51797,EXP,*row*,,(new row),row_added_from_pdf,True
+51797,LET,*row*,,(new row),row_added_from_pdf,True
+51797,MATH,*row*,,(new row),row_added_from_pdf,True
+51797,SPORT,*row*,,(new row),row_added_from_pdf,True
+60522,MATH,*row*,,(new row),row_added_from_pdf,True
+60573,MATH,*row*,,(new row),row_added_from_pdf,True
+70209,LET,*row*,,(new row),row_added_from_pdf,True
+10440,ECO,formulas.csv:formula,FG+(F+Ang+EP)/3,FG+(F+Ang+Spt)/3,formula_neither_matches_pdf,False
+10440,EXP,formulas.csv:formula,FG+(F+Ang+EP)/3,FG+(F+Ang+Spt)/3,formula_neither_matches_pdf,False
+10440,INFO,formulas.csv:formula,FG+(F+Ang+EP)/3,FG+(F+Ang+Spt)/3,formula_neither_matches_pdf,False
+10440,LET,formulas.csv:formula,FG+(F+Ang+EP)/3,FG+(F+Ang+Spt)/3,formula_neither_matches_pdf,False
+10440,MATH,formulas.csv:formula,FG+(F+Ang+EP)/3,FG+(F+Ang+Spt)/3,formula_neither_matches_pdf,False
+10440,SPORT,formulas.csv:formula,FG+(F+Ang+EP)/3,FG+(F+Ang+Spt)/3,formula_neither_matches_pdf,False
+10440,TECH,formulas.csv:formula,FG+(F+Ang+EP)/3,FG+(F+Ang+Spt)/3,formula_neither_matches_pdf,False
+10450,ECO,formulas.csv:formula,FG+EP,FG+Spt,formula_neither_matches_pdf,False
+10450,EXP,formulas.csv:formula,FG+EP,FG+Spt,formula_neither_matches_pdf,False
+10450,INFO,formulas.csv:formula,FG+EP,FG+Spt,formula_neither_matches_pdf,False
+10450,LET,formulas.csv:formula,FG+EP,FG+Spt,formula_neither_matches_pdf,False
+10450,MATH,formulas.csv:formula,FG+EP,FG+Spt,formula_neither_matches_pdf,False
+10450,TECH,formulas.csv:formula,FG+EP,FG+Spt,formula_neither_matches_pdf,False
+10747,SPORT,formulas.csv:formula,FG+SVT,FG+SB,formula_neither_matches_pdf,False

@@ -2,3 +2,4 @@
 todo.md
 __pycache__
 .pytest_cache
+diff_output
