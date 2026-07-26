@@ -118,6 +118,18 @@ def test_add_rank_prediction_columns_no_data_for_unscored_rows(synthetic_filtere
     assert unscored["prediction_label"] == "No data"
 
 
+def test_add_rank_prediction_columns_signal_mode_score_ignores_rank_curve(synthetic_filtered_db):
+    # With signal_mode="score", a program whose own score comfortably
+    # clears its cutoff should read well above 50 even under a known_rank
+    # that would otherwise produce a terrible rank cushion for it.
+    results_df = synthetic_filtered_db.copy()
+    results_df["program_name"] = ["P1", "P2", "P3", "P4"]
+    results_df["effective_score"] = [150.0, 120.0, 95.0, 100.0]  # program 3 clears its 90 cutoff by +5
+    predicted = core.add_rank_prediction_columns(results_df, known_rank=9999, signal_mode="score")
+    row3 = predicted[predicted["program_code"] == 3].iloc[0]
+    assert row3["prediction_score"] > 50
+
+
 def test_compute_prediction_score_is_50_at_both_boundaries():
     assert core.compute_prediction_score(0, 10, 0) == pytest.approx(50.0)
 
@@ -153,6 +165,31 @@ def test_compute_prediction_score_monotonic_in_both_inputs():
     higher_margin = core.compute_prediction_score(-5, 10, 5)
     assert higher_cushion > lower
     assert higher_margin > lower
+
+
+def test_compute_prediction_score_signal_mode_score_ignores_rank_cushion():
+    # "score" mode should reproduce the raw score-margin sigmoid
+    # regardless of how bad the rank cushion is -- this is the escape
+    # hatch for the cross-formula scale-mixing failure mode confirmed
+    # 2026-07-27 (program 55566: capacity 47, +2.60 score margin, -1272
+    # rank cushion -- "both" mode read this as Reach despite a positive
+    # score margin).
+    score_only = core.compute_prediction_score(-1272, 47, 2.60, signal_mode="score")
+    also_score_only_ignoring_cushion = core.compute_prediction_score(0, 47, 2.60, signal_mode="score")
+    assert score_only == pytest.approx(also_score_only_ignoring_cushion)
+    assert score_only > 50  # a positive margin should read better than a coin-flip
+
+
+def test_compute_prediction_score_signal_mode_rank_ignores_score_margin():
+    rank_only = core.compute_prediction_score(-20, 10, 500, signal_mode="rank")
+    also_rank_only_ignoring_margin = core.compute_prediction_score(-20, 10, 0, signal_mode="rank")
+    assert rank_only == pytest.approx(also_rank_only_ignoring_margin)
+
+
+def test_compute_prediction_score_signal_mode_both_is_default_and_matches_blend():
+    blended = core.compute_prediction_score(-20, 10, 40)
+    explicit_both = core.compute_prediction_score(-20, 10, 40, signal_mode="both")
+    assert blended == pytest.approx(explicit_both)
 
 
 def test_prediction_label_bands():

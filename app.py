@@ -344,3 +344,140 @@ def style_margin_cells(val):
 styled_view = view.style.format({"Your Score": "{:.2f}"}).map(style_margin_cells, subset=["Safety Margin"])
 
 st.dataframe(styled_view, use_container_width=True, hide_index=True, height=700)
+
+
+# =====================================================================
+# 4. RULE-BASED RECOMMENDER
+# =====================================================================
+st.markdown("---")
+st.subheader("🎯 Recommended Picks")
+st.caption(
+    "A rule-based shortlist across your predicted admission-chance bands (see the Prediction "
+    "column above): 3 Reach + 4 Match + 3 Safety, matching the 10 official preference slots a "
+    "Bac student gets. Two of the filters below are hard: 'considering' (left) and location "
+    "narrow down which programs are shown at all, before anything else. The rest ('top picks' and "
+    "preferred universities) only reorder candidates within a band — they never turn a Reach "
+    "program into a Safety one, and never hide anything."
+)
+
+st.markdown("##### ⚙️ Prediction model settings (this section only)")
+st.caption(
+    "The rank-cushion signal can misfire for small-capacity programs — it maps this program's own "
+    "(possibly bonus-boosted) cutoff onto a curve pooled from every program's cutoff regardless of "
+    "formula, and dividing by a small capacity can amplify that mismatch enough to override a clearly "
+    "positive score margin. If a Reach/Match verdict here looks wrong compared to your raw score vs. "
+    "cutoff, try 'Score only'."
+)
+model_col1, model_col2 = st.columns(2)
+with model_col1:
+    signal_mode_label = st.radio(
+        "Prediction based on", options=["Rank + Score (blended)", "Score only", "Rank only"],
+        horizontal=True, key="recommender_signal_mode",
+    )
+    signal_mode = {"Rank + Score (blended)": "both", "Score only": "score", "Rank only": "rank"}[signal_mode_label]
+with model_col2:
+    include_new_programs = st.checkbox(
+        "Include new programs (🆕 theorized cutoffs)", value=True, key="recommender_include_new",
+        help="New programs have no real historical cutoff — their prediction is a theorized estimate "
+             "from comparable programs, not this program's own track record. Uncheck to only recommend "
+             "from programs with a real cutoff history.",
+    )
+
+recommender_source = table_df.drop(
+    columns=["estimated_rank", "rank_needed", "rank_cushion", "prediction_score", "prediction_label",
+             "prediction_is_speculative", "estimated_cutoff", "cutoff_estimate_basis"],
+    errors="ignore",
+)
+recommender_source = core.add_rank_prediction_columns(
+    recommender_source, known_rank=known_rank, signal_mode=signal_mode
+)
+
+program_col1, program_col2 = st.columns(2)
+
+with program_col1:
+    program_options = sorted(recommender_source["program_name"].dropna().unique().tolist())
+    considered_programs = st.multiselect(
+        "Programs you're considering (hard filter — leave empty to see everything)",
+        options=program_options, default=[], key="considered_programs",
+        help="If you pick any, ONLY these programs are shown at all. Leave empty for no restriction.",
+    )
+
+with program_col2:
+    # Keep the preferred-programs widget's stored selection valid if the
+    # considered list shrinks -- Streamlit errors if a stored multiselect
+    # value isn't a subset of its current options, so trim it *before*
+    # instantiating the widget below.
+    if "preferred_programs" in st.session_state:
+        st.session_state["preferred_programs"] = [
+            p for p in st.session_state["preferred_programs"] if p in considered_programs
+        ]
+    preferred_programs = st.multiselect(
+        "Your top picks among those (up to 10, ranking boost only)",
+        options=considered_programs, default=[], max_selections=10, key="preferred_programs",
+        help="Only programs picked in 'considering' on the left are selectable here. Unlike that "
+             "filter, this only nudges ranking — it doesn't hide anything.",
+    )
+
+pref_col1, pref_col2 = st.columns(2)
+
+with pref_col1:
+    university_options = sorted(table_df["university"].dropna().unique().tolist())
+    preferred_universities = st.multiselect(
+        "Preferred universities (optional)",
+        options=university_options, default=[], key="preferred_universities",
+    )
+
+with pref_col2:
+    governorate_options = list(core.GOVERNORATES.keys())
+    preferred_governorates = st.multiselect(
+        "Locations / governorates (optional, hard filter)",
+        options=governorate_options, default=[],
+        format_func=lambda g: f"{g} — {core.GOVERNORATES[g]}", key="preferred_governorates",
+    )
+    governorate_mode_label = st.radio(
+        "Location filter", options=["Only these", "Exclude these"], horizontal=True, key="governorate_mode",
+        help="Only these: show ONLY programs in the selected governorates (everywhere else is dropped). "
+             "Exclude these: show programs everywhere EXCEPT the selected governorates.",
+    )
+    governorate_mode = "include" if governorate_mode_label == "Only these" else "exclude"
+
+recommended_df = core.recommend_programs(
+    recommender_source,
+    considered_programs=considered_programs,
+    preferred_programs=preferred_programs,
+    preferred_universities=preferred_universities,
+    preferred_governorates=preferred_governorates,
+    governorate_mode=governorate_mode,
+    include_speculative=include_new_programs,
+)
+
+if recommended_df.empty:
+    st.info("No programs with a real prediction to recommend from yet.")
+else:
+    st.caption(
+        "Ranked within each band by a composite score blending admission chance and your "
+        "preferences (not shown as columns — see the Prediction/Preference Score columns in the "
+        "table above if you want the raw numbers). Capacity and Margin below are shown for context."
+    )
+    band_icons = {"Reach": "🔴", "Match": "🟡", "Safety": "🟢"}
+    rec_cols = {
+        "program_code": "Code", "program_name": "Program Name", "institution": "Institution",
+        "university": "University", "capacity_2026": "Capacity",
+        "orientation_score": f"{core.LAST_SCORE_YEAR} Cutoff", "effective_score": "Your Score",
+        "safety_margin": "Margin",
+    }
+    for band, n in core.RECOMMENDATION_BAND_COUNTS.items():
+        band_rows = recommended_df[recommended_df["recommendation_band"] == band]
+        st.markdown(f"**{band_icons[band]} {band} — {len(band_rows)}/{n} picks**")
+        if band_rows.empty:
+            st.caption("No eligible program found for this band.")
+            continue
+        band_view = band_rows[list(rec_cols.keys())].rename(columns=rec_cols)
+        band_view["Your Score"] = band_view["Your Score"].map(lambda v: f"{v:.2f}" if pd.notna(v) else "—")
+        band_view[f"{core.LAST_SCORE_YEAR} Cutoff"] = band_view[f"{core.LAST_SCORE_YEAR} Cutoff"].map(
+            lambda v: f"{v:.2f}" if pd.notna(v) else "🆕"
+        )
+        band_view["Capacity"] = band_view["Capacity"].fillna(0).astype(int).astype(str).replace("0", "?")
+        band_view["Margin"] = band_view["Margin"].map(lambda v: "—" if pd.isna(v) else f"{v:+.2f}")
+        styled_band_view = band_view.style.map(style_margin_cells, subset=["Margin"])
+        st.dataframe(styled_band_view, use_container_width=True, hide_index=True)

@@ -694,7 +694,7 @@ def _sigmoid(x):
     return z / (1.0 + z)
 
 
-def compute_prediction_score(rank_cushion, capacity, score_margin):
+def compute_prediction_score(rank_cushion, capacity, score_margin, signal_mode="both"):
     """Blends two independent 0-100 signals:
       - rank-based: rank_cushion normalized by the program's own capacity
         (as before), through a sigmoid instead of a hard linear clip.
@@ -708,10 +708,34 @@ def compute_prediction_score(rank_cushion, capacity, score_margin):
     The score-margin signal fixes that. Sigmoids (rather than a hard
     clip) mean extreme inputs approach but never slam into 0/100, so the
     overall spread leans more forgiving and lands more results in the
-    Match range instead of piling up at the extremes."""
+    Match range instead of piling up at the extremes.
+
+    signal_mode (2026-07-27, user-facing "Prediction based on" setting in
+    the Recommended Picks section -- see add_rank_prediction_columns):
+    the rank-cushion signal has a known failure mode where it can
+    completely dominate a genuinely positive score margin -- rank_needed
+    comes from an aggregate curve that pools every program's cutoff onto
+    one scale even though each program can use a different bonus formula,
+    and dividing a resulting mismatch by a small program capacity
+    amplifies it enough to saturate the sigmoid to ~0 regardless of a
+    clearly-clearing score margin (confirmed 2026-07-27 on program 55566:
+    capacity 47, +2.60 score margin, but a -1272 rank cushion still drove
+    prediction_score down to ~28, "Reach"). Rather than trying to
+    algorithmically fix that cross-formula scale-mixing (there's no clean
+    fix without per-program formula-normalized rank data this project
+    doesn't have), this lets the student pick which signal(s) they trust:
+      - "both" (default): the blend above, unchanged.
+      - "score": ignore the rank curve entirely, use only the direct
+        score-vs-cutoff margin for this exact program's own formula.
+      - "rank": ignore the score margin, use only the rank-cushion signal.
+    """
     capacity = capacity if capacity and capacity > 0 else 1
     rank_component = 100 * _sigmoid(RANK_CUSHION_STEEPNESS * rank_cushion / capacity)
     score_component = 100 * _sigmoid(SCORE_MARGIN_STEEPNESS * score_margin)
+    if signal_mode == "score":
+        return score_component
+    if signal_mode == "rank":
+        return rank_component
     return (rank_component + score_component) / 2
 
 
@@ -774,9 +798,14 @@ def estimate_new_program_cutoffs(filtered_db):
     return pd.concat([filtered_db, estimates], axis=1)
 
 
-def add_rank_prediction_columns(results_df, score_col="effective_score", known_rank=None):
+def add_rank_prediction_columns(results_df, score_col="effective_score", known_rank=None, signal_mode="both"):
     """Adds estimated_rank, rank_needed, rank_cushion, prediction_score
     (0-100), and prediction_label to results_df.
+
+    signal_mode: passed straight through to compute_prediction_score() --
+    "both" (default, blends rank cushion and score margin), "score"
+    (ignores the rank curve), or "rank" (ignores the score margin). See
+    compute_prediction_score()'s docstring for why this exists.
 
     The core check, per program: sort every INFO-eligible program by
     cutoff (most competitive first), walk down accumulating seats -- that
@@ -837,7 +866,7 @@ def add_rank_prediction_columns(results_df, score_col="effective_score", known_r
         cushion = needed - est_rank
         capacity = row["capacity_2026"] if pd.notna(row["capacity_2026"]) and row["capacity_2026"] > 0 else 1
         score_margin = row[score_col] - cutoff
-        score_0_100 = compute_prediction_score(cushion, capacity, score_margin)
+        score_0_100 = compute_prediction_score(cushion, capacity, score_margin, signal_mode=signal_mode)
         return pd.Series({
             "estimated_rank": est_rank, "rank_needed": needed, "rank_cushion": cushion,
             "prediction_score": score_0_100, "prediction_label": prediction_label(score_0_100),
@@ -846,3 +875,239 @@ def add_rank_prediction_columns(results_df, score_col="effective_score", known_r
 
     predictions = results_df.apply(_predict, axis=1)
     return pd.concat([results_df, predictions], axis=1)
+
+
+# =====================================================================
+# RULE-BASED RECOMMENDER (todo item 6)
+# =====================================================================
+# Builds a shortlist per admission-chance band (Reach/Match/Safety, straight
+# from prediction_label -- see RANK-BASED ADMISSION PREDICTION above) using
+# score, marks-derived formula score, rank, and the student's own stated
+# preferences. Not ML. Preferences never move a program between bands -- a
+# student's declared interest doesn't change whether a program is
+# realistically a reach for them.
+#
+# Two kinds of preference, applied in two different ways:
+#   - HARD PRE-FILTERS, applied before banding and before any scoring, that
+#     shrink the whole candidate pool: `considered_programs` (only these
+#     program_name values are shown at all -- if empty/None, no
+#     restriction) and `preferred_governorates` + governorate_mode (only
+#     these governorates, or everywhere except them -- see
+#     governorate_mode). Both fail *closed*: if the column needed to
+#     verify the constraint isn't even available, every row is excluded
+#     rather than the filter being silently skipped -- a constraint that
+#     can't be verified must not be reported as satisfied. This design
+#     (2026-07-27) replaced an earlier version where considered_programs
+#     was only a same-band composite-score boost: real usage showed
+#     students expect "these are the programs I'm considering" to mean
+#     "don't show me anything else", not "nudge these up a little" --
+#     the same lesson learned from governorate_mode's own inclusive/
+#     exclusive boost-vs-filter redesign just before this one.
+#   - COMPOSITE-SCORE INPUTS, that only reorder WITHIN a band (never
+#     filter): `preferred_programs` (the student's top picks among
+#     whatever considered_programs already narrowed things down to) and
+#     `preferred_universities`. Raw preference_score (see below) is
+#     normalized onto the same 0-100 scale as prediction_score and
+#     blended into a single composite_score used to order picks
+#     (2026-07-27, replacing an earlier lexicographic sort-by-preference-
+#     then-prediction that let preference fully dominate prediction_score
+#     regardless of magnitude). See PREDICTION_WEIGHT_IN_COMPOSITE for the
+#     blend ratio.
+
+# Default picks per band -- the 3 reach / 4 match / 3 safety split from
+# todo item 7's 10-official-choice plan. Order matters: it's also the
+# display order recommend_programs() returns.
+RECOMMENDATION_BAND_COUNTS = {"Reach": 3, "Match": 4, "Safety": 3}
+
+# Raw preference weights -- summed into preference_score (shown as-is in
+# the UI for transparency), then normalized onto 0-100 for the composite
+# blend (see MAX_PREFERENCE_SCORE / PREDICTION_WEIGHT_IN_COMPOSITE below).
+# Preferred programs (the student's explicit top picks) get the stronger
+# weight; university sits below it. Arbitrary, tune freely -- only their
+# relative sizes matter, since they get normalized away regardless of
+# scale. considered_programs/preferred_governorates are NOT here -- both
+# are hard pre-filters, not preference-score contributors (see above).
+PREFERRED_PROGRAM_WEIGHT = 10
+UNIVERSITY_MATCH_WEIGHT = 5
+
+# Highest possible raw preference_score, used to normalize it onto 0-100.
+MAX_PREFERENCE_SCORE = PREFERRED_PROGRAM_WEIGHT + UNIVERSITY_MATCH_WEIGHT
+
+# How much of the composite ranking score comes from prediction_score
+# (admission chance) vs. the normalized preference_score, both on a 0-100
+# scale. Kept above 0.5 so raw admission chance stays the dominant signal
+# -- preference meaningfully moves the ranking within a band, but
+# shouldn't be able to single-handedly outrank a much safer pick within
+# that same band. Tune freely (2026-07-27, "blend both into one composite
+# score" per explicit user request, replacing the lexicographic sort).
+PREDICTION_WEIGHT_IN_COMPOSITE = 0.7
+
+
+def _composite_score(preference_score, prediction_score):
+    normalized_preference = 100 * preference_score / MAX_PREFERENCE_SCORE
+    return (
+        PREDICTION_WEIGHT_IN_COMPOSITE * prediction_score
+        + (1 - PREDICTION_WEIGHT_IN_COMPOSITE) * normalized_preference
+    )
+
+
+def recommend_programs(
+    results_df,
+    considered_programs=None,
+    preferred_programs=None,
+    preferred_universities=None,
+    preferred_governorates=None,
+    governorate_mode="include",
+    include_speculative=True,
+    band_counts=None,
+):
+    """Rule-based recommender: shortlists programs per admission-chance
+    band using prediction_label (already blends rank cushion and score
+    margin, see add_rank_prediction_columns()) plus the student's own
+    dropdown-selected preferences, blended into a single composite_score
+    used to order picks within each band.
+
+    Deliberately keeps recommendation_band == prediction_label's verdict:
+    the composite-score preferences (preferred_programs,
+    preferred_universities) can reorder candidates WITHIN a band (a
+    preferred Match can surface before a less-preferred Match) but never
+    move a program between bands -- a student's stated interest in a
+    specific program doesn't make a Reach program a Safety one, it just
+    makes it a more attractive Reach pick to actually spend one of their
+    limited reach slots on. The hard pre-filters (considered_programs,
+    preferred_governorates) are different: they shrink the candidate pool
+    up front, before banding and before any scoring, so a band can
+    legitimately end up with fewer picks than requested (or none) if the
+    filtered pool doesn't have enough -- see band_counts below.
+
+    Within a band, ranking uses composite_score = a weighted blend of
+    prediction_score and a normalized preference_score (both 0-100, see
+    PREDICTION_WEIGHT_IN_COMPOSITE) -- not a lexicographic sort. This
+    matters: preference can shift a pick up or down the order by a
+    meaningful amount, but prediction_score (admission chance) stays the
+    dominant term, so a strongly preferred pick still can't automatically
+    outrank a much safer one in the same band the way a pure
+    preference-first sort would.
+
+    considered_programs: a hard pre-filter (NOT a preference_score input),
+    matched by exact equality against the `program_name` column -- which
+    is also how the geographic bonus groups "same specialization across
+    institutions" (see add_geographic_bonus_columns()), so this naturally
+    keeps every institution offering a considered program, not just the
+    one row the student happened to see. If given a non-empty list, only
+    rows whose program_name is in it are considered at all -- "these are
+    the only programs I want recommended". If empty/None (the default),
+    no restriction -- the full eligible-program menu is considered, same
+    as if this preference weren't set. Fails *closed* like
+    preferred_governorates below: if `program_name` isn't even available
+    to check, every row is excluded rather than the filter being silently
+    skipped.
+
+    preferred_programs: a composite-score input (not a filter) -- the
+    student's top picks, meant to be a subset of whatever
+    considered_programs already narrowed things down to (not enforced by
+    this function itself; the caller, app.py, constrains the
+    preferred-programs widget's own options to considered_programs).
+    Contributes PREFERRED_PROGRAM_WEIGHT to preference_score, same
+    matching rule as considered_programs (exact program_name equality).
+
+    preferred_universities: plain (unranked) list matched against the
+    `university` column -- contributes UNIVERSITY_MATCH_WEIGHT.
+
+    preferred_governorates + governorate_mode: a hard location pre-filter
+    (NOT a preference_score input), matched against
+    `institution_governorate` (added by
+    add_geographic_bonus_columns()/prep_data()), applied before banding.
+      - governorate_mode="include" (default): only rows whose
+        institution_governorate is in preferred_governorates are
+        considered at all -- "show me only these governorates".
+      - governorate_mode="exclude": the opposite -- rows whose
+        institution_governorate is in preferred_governorates are dropped,
+        every other governorate stays -- "show me anywhere except these".
+      Fails *closed*: if institution_governorate isn't even available
+      (e.g. data/institution_governorate.csv missing), every row is
+      excluded -- a location constraint that can't be verified must not
+      be reported as satisfied, whichever direction was asked for.
+
+    include_speculative: whether rows whose prediction came from a
+    theorized cutoff rather than real history are eligible at all (see
+    estimate_new_program_cutoffs() / add_rank_prediction_columns()'s
+    prediction_is_speculative flag). Default True keeps current behavior
+    (a theorized cutoff is still run through the same rank/capacity math
+    and can be recommended). Set False to only recommend from programs
+    with a real historical cutoff -- useful since a theorized cutoff is,
+    by definition, a guess from comparable programs, not this program's
+    own track record.
+
+    band_counts: how many picks per band (default RECOMMENDATION_BAND_COUNTS,
+    the 3/4/3 split from todo item 7's 10-choice plan). If a band has
+    fewer real candidates than requested (whether from the hard filters
+    above narrowing the pool, or just genuinely few programs in that
+    band), returns what's available rather than backfilling from another
+    band -- backfilling would quietly change the reach/match/safety risk
+    composition the student asked for.
+
+    Rows with no admission-chance verdict at all (prediction_label
+    "No data") are excluded -- there's nothing to rank them against."""
+    if band_counts is None:
+        band_counts = RECOMMENDATION_BAND_COUNTS
+
+    candidates = results_df[results_df["prediction_label"] != "No data"].copy()
+
+    if not include_speculative and "prediction_is_speculative" in candidates.columns:
+        candidates = candidates[~candidates["prediction_is_speculative"]]
+
+    if considered_programs:
+        has_program_name_col = "program_name" in candidates.columns
+        candidates = (
+            candidates[candidates["program_name"].isin(considered_programs)]
+            if has_program_name_col else candidates.iloc[0:0]
+        )
+
+    if preferred_governorates:
+        has_governorate_col = "institution_governorate" in candidates.columns
+        if not has_governorate_col:
+            # Fail closed either direction: if we can't verify a row's
+            # governorate at all, we can't certify it satisfies "only
+            # these" OR "anywhere except these" -- so no row qualifies,
+            # rather than silently skipping the filter and returning the
+            # whole unfiltered pool under a location constraint that
+            # wouldn't actually be true.
+            candidates = candidates.iloc[0:0]
+        elif governorate_mode == "exclude":
+            candidates = candidates[~candidates["institution_governorate"].isin(preferred_governorates)]
+        else:
+            candidates = candidates[candidates["institution_governorate"].isin(preferred_governorates)]
+
+    has_program_col = "program_name" in candidates.columns
+    if preferred_programs and has_program_col:
+        candidates["preferred_match"] = candidates["program_name"].isin(preferred_programs)
+    else:
+        candidates["preferred_match"] = False
+
+    if preferred_universities and "university" in candidates.columns:
+        candidates["university_match"] = candidates["university"].isin(preferred_universities)
+    else:
+        candidates["university_match"] = False
+
+    candidates["preference_score"] = (
+        candidates["preferred_match"].astype(int) * PREFERRED_PROGRAM_WEIGHT
+        + candidates["university_match"].astype(int) * UNIVERSITY_MATCH_WEIGHT
+    )
+    candidates["composite_score"] = _composite_score(candidates["preference_score"], candidates["prediction_score"])
+
+    picks = []
+    for band, n in band_counts.items():
+        band_rows = candidates[candidates["prediction_label"] == band].sort_values(
+            by="composite_score", ascending=False
+        )
+        picks.append(band_rows.head(n))
+
+    if not picks or all(p.empty for p in picks):
+        empty = candidates.iloc[0:0].copy()
+        empty["recommendation_band"] = empty.get("prediction_label")
+        return empty
+
+    recommended = pd.concat(picks)
+    recommended["recommendation_band"] = recommended["prediction_label"]
+    return recommended.reset_index(drop=True)
