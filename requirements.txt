@@ -2,3 +2,7 @@ streamlit==1.59.2
 pandas==2.3.3
 pytest==8.4.2
 pdfplumber>=0.11
+streamlit-sortables==0.3.1
+fpdf2==2.7.9
+uharfbuzz>=0.39
+streamlit-local-storage>=0.0.25

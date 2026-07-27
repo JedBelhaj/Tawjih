@@ -20,9 +20,28 @@ check it before starting work; it's ordered by priority.
 
 ## Domain concepts
 - **Bac track (`bac_code`)**: INFO, MATH, EXP, ECO, LET, TECH, SPORT. Each
-  track has its own FG formula (different subject coefficients). Only INFO
-  is currently implemented — see `BAC_CONFIG` in
-  [tawjih_core.py](tawjih_core.py) (generalizing to the rest is todo item 7).
+  track has its own FG formula (different subject coefficients), registered
+  in `BAC_CONFIGS` in [tawjih_core.py](tawjih_core.py) (`BAC_CONFIG` is kept
+  as an alias for `BAC_CONFIGS["INFO"]` — existing code/tests reference it
+  directly). INFO's formula was cross-validated against
+  `raw/guide_2026_tp.pdf` (see the pipeline section below); the other 6
+  tracks' formulas were supplied 2026-07-27 by the user as a photo of the
+  official MES orientation-guide table, not run through this repo's own
+  PDF-validation pipeline. Trusted after cross-checking: every track's
+  coefficients sum to 10 (same invariant as INFO), the image's own INFO row
+  matches the already-validated `BAC_CONFIG` exactly, and the image's
+  control-session averaging box matches `calculate_final_mark()` exactly.
+  `DEFAULT_MARKS_BY_TRACK` holds default marks per track for the marks-entry
+  UI — INFO uses the real student's marks (`DEFAULT_MAIN_MARKS`/
+  `DEFAULT_CONTROL_MARKS`); the other 6 tracks have no real student behind
+  them, so every subject defaults to a neutral 10.0/20 placeholder, editable
+  on the Marks screen. `build_eval_variables()`'s subject-code backfill
+  (`FULL_SUBJECT_DEFAULTS`, a superset of `OTHER_SUBJECT_DEFAULTS` that also
+  covers M/SP/STI/Algo) exists because those four used to be implicitly
+  guaranteed present when INFO was the only supported track; generalizing to
+  all 7 broke that assumption (a LET/MATH/EXP/ECO/TECH/SPORT student's
+  `calculated_marks` has no STI/Algo, and some tracks lack M or SP too) —
+  caught by `tests/test_bac_configs.py`.
 - **FG (Formule Générale)**: the student's weighted score computed from bac
   subject marks using `BAC_CONFIG["terms"]`, whose coefficients sum to 10 —
   `FG = sum(coef * mark)`, **not** divided by that 10. This is intentional,
@@ -109,8 +128,8 @@ check it before starting work; it's ordered by priority.
   comparator exists. This is always a theorized number, never real
   history — flagged via `cutoff_estimate_basis`
   (`"institution"`/`"specialization"`/`"institution+specialization"`/
-  `"track_median_fallback"`) and surfaced in `app.py` as "🆕 ~X (est.)"
-  and a 🔮-prefixed Prediction, distinct from real predictions.
+  `"track_median_fallback"`) and surfaced in `ui_cards.py` as "🆕 ~X (est.)"
+  and a "theorized" Prediction badge, distinct from real predictions.
   `add_rank_prediction_columns()` calls this internally and runs the
   theorized cutoff through the exact same rank/capacity math as a real
   cutoff (`prediction_is_speculative` marks which rows used it) rather
@@ -185,9 +204,10 @@ check it before starting work; it's ordered by priority.
     single "your national rank" number; rank is estimated per program,
     using that program's own formula score against the curve built from
     its own INFO-eligible peers.
-  - **`add_rank_prediction_columns()`** (called from `app.py` after
-    `effective_score` is computed, since it needs the geo-bonus-inclusive
-    score) adds `estimated_rank`, `rank_needed`, `rank_cushion`, and a
+  - **`add_rank_prediction_columns()`** (called from `streamlit_app.py`
+    after `effective_score` is computed, since it needs the
+    geo-bonus-inclusive score) adds `estimated_rank`, `rank_needed`,
+    `rank_cushion`, and a
     `prediction_score` (0-100, 50 = coin-flip at exactly the cutoff,
     ±50 per one full program-capacity's worth of rank cushion —
     normalizing by the program's own capacity keeps small, ultra-
@@ -239,12 +259,12 @@ check it before starting work; it's ordered by priority.
     every INFO-eligible program by cutoff, walk down accumulating seats
     (`rank_needed`), and check whether the student's rank is small enough
     to still have a seat by the time the walk reaches a given program.
-    Wired into `app.py` as an optional "Official Rank" toggle, on by
-    default for this student.
-- **Reach / Match / Safety**: framing used both in the current search UI
-  (`above_input`/`below_input` margins) and in the planned recommender
-  (todo item 7) — students get 10 official preference slots, and the plan is
-  3 reach / 4 match / 3 safety picks.
+    Wired into `app_pages/marks.py` as an optional "Official Rank" toggle,
+    on by default for this student.
+- **Reach / Match / Safety**: framing used both in the Browse screen's
+  admission-chance filter and in the rule-based recommender
+  (`app_pages/recommend.py`, todo item 7) — students get 10 official
+  preference slots, and the recommender picks 3 reach / 4 match / 3 safety.
 
 ## Data (all in `data/`)
 - `tawjih_2026_master_database.csv` (+ matching `.json`): the core dataset —
@@ -374,16 +394,42 @@ then copy to `data/institution_governorate.csv` yourself; nothing is
 adopted automatically. **Status: written, not yet run** — the geographic
 bonus is code-complete but inert until this file exists in `data/`.
 
-## App (`app.py`) and `tawjih_core.py`
-The data/formula logic (file loading, `prep_data()`, FG/formula-eval) lives
-in [tawjih_core.py](tawjih_core.py) — plain Python, no Streamlit import, so
-it can be unit-tested directly (see `tests/`). `app.py` is Streamlit-only:
-it imports `tawjih_core` and just renders the marks form + results table.
-Per current priorities this is a minimal table-only testing UI for Bac Info
-only (not yet generalized to other tracks — that's todo item 7).
+## App (`streamlit_app.py` + `app_pages/`) and `tawjih_core.py`
+The data/formula logic (file loading, `prep_data()`, FG/formula-eval,
+rank prediction, recommender) lives in [tawjih_core.py](tawjih_core.py) —
+plain Python, no Streamlit import, so it can be unit-tested directly (see
+`tests/`). Everything Streamlit-only lives elsewhere, structured as a
+proper multi-page app (todo item 7, done 2026-07-27 — replaced the earlier
+single-page `app.py` table-only testing UI):
+- `streamlit_app.py`: entry point. Loads data (cached), seeds
+  `st.session_state` defaults (marks, bac track, governorate, known rank —
+  track-scoped marks keys so switching tracks doesn't clobber another
+  track's entered marks), runs the shared FG → `prep_data()` →
+  `add_rank_prediction_columns()` → `safety_margin` pipeline once per
+  rerun (reused by every page via `st.session_state["table_df"]`), then
+  `st.navigation(...)` across the 3 screens below. This file runs before
+  every page load, so it's the single source of truth for "given the
+  current session state, what does the results table look like right now".
+- `app_pages/marks.py` — Screen 1: bac-track selector + per-track marks
+  input, optional 3rd-language subject, home governorate, official rank.
+- `app_pages/browse.py` — Screen 2: search + filters (admission-chance
+  band, university, field of study, new-programs toggle) + sort, over a
+  paginated grid of program cards.
+- `app_pages/recommend.py` — Screen 3: the rule-based recommender
+  (`core.recommend_programs()`, unchanged) as a step-by-step
+  questionnaire — program/university/location preferences, then
+  prediction-model settings (`signal_mode`, include-speculative), gated
+  behind a submit button (results persist in `st.session_state` across
+  unrelated reruns, same pattern as the shared pipeline above).
+- `ui_cards.py` — shared `render_program_card()` used by both `browse.py`
+  and `recommend.py`, so the two screens look consistent.
 
-Styling/theme: dark theme via [.streamlit/config.toml](.streamlit/config.toml)
-plus inline CSS in `app.py`.
+Styling/theme: dark theme via [.streamlit/config.toml](.streamlit/config.toml).
+No injected CSS — native Streamlit components only (bordered containers,
+`st.metric`, `st.badge`, `st.segmented_control`, `st.pagination`), per the
+Streamlit-maintained UX skill bundled in this project's own venv
+(`.venv/Lib/site-packages/streamlit/.agents/skills/developing-with-streamlit/`),
+used as the design reference for this rewrite.
 
 ## Tests (`tests/`)
 Pytest suite over `tawjih_core.py`, run with `pytest` from the project root

@@ -111,6 +111,60 @@ BAC_CONFIG = {
     "terms": [("MG", 4.0), ("M", 1.5), ("Algo", 1.5), ("SP", 0.5), ("STI", 0.5), ("F", 1.0), ("Ang", 1.0)],
 }
 
+# FG formulas for the other 6 bac tracks (todo item 7's generalization) — supplied
+# 2026-07-27 by the user as a photo of the official MES orientation-guide table, not
+# derived via this project's own PDF-validation pipeline the way INFO's formula was.
+# Cross-checked before trusting it: every track's coefficients sum to 10 (the same
+# invariant CLAUDE.md documents for INFO), the image's own INFO row
+# (4MG+1.5M+1.5Algo+0.5SP+0.5STI+1F+1Ang) matches this already-validated BAC_CONFIG
+# exactly, and the image's control-session averaging box ([(main*2)+control]/3)
+# matches calculate_final_mark() exactly -- three independent corroborations the
+# source is reliable. "Sp-sport" in the image is written as "SpSport" here, the
+# internal code this project already uses everywhere else (OTHER_SUBJECT_DEFAULTS,
+# parse_and_eval_formula_strict's own "Sp-sport" -> "SpSport" normalization).
+BAC_CONFIGS = {
+    "INFO": BAC_CONFIG,
+    "LET": {
+        "code": "LET",
+        "label_ar": "الآداب",
+        "label_en": "Arts & Literature (LET)",
+        "terms": [("MG", 4.0), ("A", 1.5), ("PH", 1.5), ("HG", 1.0), ("F", 1.0), ("Ang", 1.0)],
+    },
+    "MATH": {
+        "code": "MATH",
+        "label_ar": "الرياضيات",
+        "label_en": "Mathematics (MATH)",
+        "terms": [("MG", 4.0), ("M", 2.0), ("SP", 1.5), ("SVT", 0.5), ("F", 1.0), ("Ang", 1.0)],
+    },
+    "EXP": {
+        "code": "EXP",
+        "label_ar": "العلوم التجريبية",
+        "label_en": "Experimental Sciences (EXP)",
+        "terms": [("MG", 4.0), ("M", 1.0), ("SP", 1.5), ("SVT", 1.5), ("F", 1.0), ("Ang", 1.0)],
+    },
+    "ECO": {
+        "code": "ECO",
+        "label_ar": "الاقتصاد والتصرف",
+        "label_en": "Economics & Management (ECO)",
+        "terms": [("MG", 4.0), ("Ec", 1.5), ("Ge", 1.5), ("M", 0.5), ("HG", 0.5), ("F", 1.0), ("Ang", 1.0)],
+    },
+    "TECH": {
+        "code": "TECH",
+        "label_ar": "العلوم التقنية",
+        "label_en": "Technical Sciences (TECH)",
+        "terms": [("MG", 4.0), ("TE", 1.5), ("M", 1.5), ("SP", 1.0), ("F", 1.0), ("Ang", 1.0)],
+    },
+    "SPORT": {
+        "code": "SPORT",
+        "label_ar": "الرياضة",
+        "label_en": "Sport (SPORT)",
+        "terms": [
+            ("MG", 4.0), ("SB", 1.5), ("SpSport", 1.0), ("EP", 0.5),
+            ("SP", 0.5), ("PH", 0.5), ("F", 1.0), ("Ang", 1.0),
+        ],
+    },
+}
+
 # The user's own real bac marks — the app always boots up pre-filled with
 # these so it doesn't need to be re-entered every session. ESP (Spanish) is
 # included because this student actually sat it as their optional 3rd
@@ -126,6 +180,22 @@ DEFAULT_CONTROL_MARKS = {
     "MG": 10.0, "M": 8.0, "Algo": 9.16, "SP": 3.75, "STI": 12.65, "F": 6.25, "Ang": 17.5,
     "ESP": 13.0,
 }
+
+# Default marks per track, for the marks-entry UI. INFO uses the real student marks
+# above; the other 6 tracks have no real student behind them (this app was built
+# around one specific INFO student -- see the module docstring), so every subject
+# their own formula references defaults to a neutral 10.0/20 (main and control) --
+# a clearly-editable placeholder, not a guessed real mark.
+DEFAULT_MARKS_BY_TRACK = {
+    "INFO": {"main": DEFAULT_MAIN_MARKS, "control": DEFAULT_CONTROL_MARKS},
+}
+DEFAULT_MARKS_BY_TRACK.update({
+    track: {
+        "main": {code: 10.0 for code, _ in config["terms"]},
+        "control": {code: 10.0 for code, _ in config["terms"]},
+    }
+    for track, config in BAC_CONFIGS.items() if track != "INFO"
+})
 
 # Full mark set (all subject codes referenced by any program formula), used
 # to backfill formula variables the INFO track itself doesn't collect —
@@ -143,6 +213,18 @@ OTHER_SUBJECT_DEFAULTS = {
     "A": 10.0, "PH": 10.0, "EP": 10.0, "HG": 10.0, "SVT": 10.0,
     "SB": 10.0, "TE": 10.0, "Ec": 10.0, "Ge": 10.0, "SpSport": 10.0,
 }
+
+# Superset of OTHER_SUBJECT_DEFAULTS also covering M/SP/STI/Algo -- used by
+# build_eval_variables() to backfill ANY subject code missing from the
+# student's own calculated_marks, not just the ones OTHER_SUBJECT_DEFAULTS
+# historically listed. Those four used to be implicitly guaranteed present
+# because INFO was the only supported bac track and its own BAC_CONFIG terms
+# always included them; that guarantee broke once BAC_CONFIGS covered all 7
+# tracks (found 2026-07-27 via test_bac_configs.py: a LET/MATH/EXP/ECO/TECH/
+# SPORT student's calculated_marks has no STI/Algo, so build_eval_variables()'s
+# "Info" alias -- which reads eval_variables["STI"] -- raised KeyError; M/SP
+# are also missing for some tracks, e.g. LET has neither).
+FULL_SUBJECT_DEFAULTS = {**OTHER_SUBJECT_DEFAULTS, "M": 10.0, "SP": 10.0, "STI": 10.0, "Algo": 10.0}
 
 # Optional 3rd-foreign-language subject codes. A program's bonus formula
 # referencing one of these only makes sense for a student who actually sat
@@ -179,6 +261,102 @@ GOVERNORATES = {
     "مدنين": "Medenine", "تطاوين": "Tataouine", "قفصة": "Gafsa", "توزر": "Tozeur",
     "قبلي": "Kebili",
 }
+
+# Known delegation/city -> governorate, for institution names built around a
+# city that isn't itself a governorate capital (e.g. "قصر هلال" -> المنستير).
+# Shared with pipeline/derive_institution_governorate.py (imports this same
+# dict rather than keeping its own copy) and with highlight_city_names()
+# below, which uses it (plus GOVERNORATES) to find city-name substrings to
+# call out in the UI/PDF export. Best-effort from general knowledge of
+# Tunisia's administrative map -- NOT verified against an official
+# delegation list (see that pipeline script's docstring for the caveat).
+SECONDARY_CITY_TO_GOVERNORATE = {
+    # Greater Tunis campuses
+    "المنار": "تونس", "قرطاج": "تونس", "الكرم": "تونس", "باردو": "تونس",
+    "المرسى": "تونس", "سيدي بوسعيد": "تونس", "منزه": "تونس",
+    "رادس": "بن عروس", "حمام الأنف": "بن عروس", "المروج": "بن عروس",
+    "مقرين": "بن عروس", "الزهراء": "بن عروس",
+    "سكرة": "أريانة", "رواد": "أريانة",
+    "دوار هيشر": "منوبة", "وادي الليل": "منوبة", "برج العامري": "منوبة", "طبربة": "منوبة",
+    # Nabeul
+    "قربة": "نابل", "قليبية": "نابل", "الحمامات": "نابل", "منزل تميم": "نابل",
+    "قرمبالية": "نابل", "منزل بوزلفة": "نابل", "دار شعبان": "نابل", "الهوارية": "نابل",
+    # Bizerte
+    "منزل بورقيبة": "بنزرت", "ماطر": "بنزرت", "رأس الجبل": "بنزرت", "سجنان": "بنزرت",
+    # Béja
+    "مجاز الباب": "باجة", "تستور": "باجة", "نفزة": "باجة", "تبرسق": "باجة",
+    # Jendouba
+    "بوسالم": "جندوبة", "طبرقة": "جندوبة", "عين دراهم": "جندوبة", "فرنانة": "جندوبة",
+    # Kef
+    "الدهماني": "الكاف", "تاجروين": "الكاف",
+    # Siliana
+    "بوعرادة": "سليانة", "مكثر": "سليانة", "الروحية": "سليانة",
+    # Kairouan
+    "حفوز": "القيروان", "بوحجلة": "القيروان", "نصر الله": "القيروان", "الوسلاتية": "القيروان",
+    # Kasserine
+    "سبيطلة": "القصرين", "فريانة": "القصرين", "تالة": "القصرين", "فوسانة": "القصرين",
+    # Sidi Bouzid
+    "المكناسي": "سيدي بوزيد", "جلمة": "سيدي بوزيد", "بئر الحفي": "سيدي بوزيد",
+    # Sousse
+    "مساكن": "سوسة", "القلعة الكبرى": "سوسة", "القلعة الصغرى": "سوسة",
+    "الحمام سوسة": "سوسة", "حمام سوسة": "سوسة", "أكودة": "سوسة", "النفيضة": "سوسة",
+    "سيدي بوعلي": "سوسة",
+    # Monastir
+    "جمال": "المنستير", "قصر هلال": "المنستير", "موكنين": "المنستير", "البقالطة": "المنستير",
+    "الساحلين": "المنستير", "طبلبة": "المنستير", "زرمدين": "المنستير",
+    # Mahdia
+    "الجم": "المهدية", "قصور الساف": "المهدية", "ملولش": "المهدية", "بومرداس": "المهدية",
+    "الشابة": "المهدية", "سيدي علوان": "المهدية",
+    # Sfax
+    "ساقية الزيت": "صفاقس", "ساقية الدائر": "صفاقس", "جبنيانة": "صفاقس", "عقارب": "صفاقس",
+    "بئر علي بن خليفة": "صفاقس", "الحنشة": "صفاقس", "المحرس": "صفاقس", "منزل شاكر": "صفاقس",
+    "العامرة": "صفاقس", "كركنة": "صفاقس",
+    # Gabès
+    "مارث": "قابس", "المطوية": "قابس", "غنوش": "قابس", "منزل الحبيب": "قابس", "شنني": "قابس",
+    # Medenine
+    "بن قردان": "مدنين", "جربة": "مدنين", "حومة السوق": "مدنين", "ميدون": "مدنين",
+    "أجيم": "مدنين", "جرجيس": "مدنين",
+    # Tataouine
+    "غمراسن": "تطاوين", "بئر الأحمر": "تطاوين", "ذهيبة": "تطاوين", "رمادة": "تطاوين",
+    # Gafsa
+    "المتلوي": "قفصة", "أم العرائس": "قفصة", "الرديف": "قفصة",
+    # Tozeur
+    "دقاش": "توزر", "نفطة": "توزر", "تمغزة": "توزر",
+    # Kebili
+    "دوز": "قبلي", "سوق الأحد": "قبلي",
+}
+
+_CITY_NAME_KEYWORDS = tuple(sorted(set(GOVERNORATES) | set(SECONDARY_CITY_TO_GOVERNORATE), key=len, reverse=True))
+
+
+def split_city_name_segments(text):
+    """Split `text` into (word_or_space, is_city_name) pairs, so a caller
+    can highlight the words that reference a Tunisian governorate or
+    delegation/city name (see GOVERNORATES / SECONDARY_CITY_TO_GOVERNORATE
+    above) -- used by ui_cards.py to color city names in institution/
+    university strings, and by export_saved_programs_pdf() below for the
+    same purpose in the exported PDF.
+
+    Splits on whitespace (keeping the whitespace as its own segments, so
+    the original text can be reconstructed by joining) rather than on the
+    exact matched substring -- a whole word is flagged as a city name if
+    it *contains* a known keyword (e.g. "بمدنين" contains "مدنين"). This
+    keeps every segment a single whitespace-delimited word, which matters
+    for the PDF export: Arabic letters change glyph shape depending on
+    their neighbors, so splitting a highlight color change in the middle
+    of a word (rather than at a word boundary) would break that joining in
+    a way a browser's own text layout wouldn't. This is a display concern
+    only, not governorate classification -- see
+    pipeline/derive_institution_governorate.py for the one-governorate-
+    per-institution matching job, which has different requirements (must
+    pick exactly one governorate, longest-keyword-first) and is unrelated
+    to this despite touching the same two keyword lists."""
+    text = "" if pd.isna(text) else str(text)
+    if not text:
+        return [(text, False)]
+    tokens = re.findall(r"\S+|\s+", text)
+    return [(tok, bool(tok.strip()) and any(kw in tok for kw in _CITY_NAME_KEYWORDS)) for tok in tokens]
+
 
 # Governorate border graph (unordered edges), used only as a proxy for
 # "nearest governorate" when a specialization isn't offered in the
@@ -534,7 +712,7 @@ def build_eval_variables(calculated_marks, fg):
         eval_variables[k.upper()] = v
         eval_variables[k.lower()] = v
 
-    for code, default_val in OTHER_SUBJECT_DEFAULTS.items():
+    for code, default_val in FULL_SUBJECT_DEFAULTS.items():
         eval_variables.setdefault(code, default_val)
         eval_variables.setdefault(code.upper(), default_val)
         eval_variables.setdefault(code.lower(), default_val)
@@ -1111,3 +1289,105 @@ def recommend_programs(
     recommended = pd.concat(picks)
     recommended["recommendation_band"] = recommended["prediction_label"]
     return recommended.reset_index(drop=True)
+
+
+# ---------------------------------------------------------------------------
+# SAVED-PROGRAMS PDF EXPORT (app_pages/saved.py) -- turns the student's saved/
+# reordered program list into a PDF they can keep or print. Needs fpdf2
+# (requirements.txt) plus its optional uharfbuzz dependency for text shaping:
+# Arabic letters change glyph form depending on their neighbors and this text
+# is right-to-left, neither of which a plain PDF library handles for free.
+# fpdf2's set_text_shaping(True) (harfbuzz-backed) does both automatically,
+# as long as the *logical* (un-reordered) Unicode string is passed straight
+# through -- no manual reshaping/bidi step needed on top of it.
+#
+# No Arabic-capable font ships in this repo (fpdf2's built-in core fonts are
+# Latin-1 only), so this reaches for a system font instead -- Tahoma/Arial
+# from Windows Fonts, both confirmed present on this project's machine. If
+# neither exists, it fails with a clear error rather than emitting garbled
+# text.
+# ---------------------------------------------------------------------------
+
+_PDF_FONT_CANDIDATES = ("C:/Windows/Fonts/tahoma.ttf", "C:/Windows/Fonts/arial.ttf")
+_PDF_CITY_HIGHLIGHT_RGB = (255, 224, 102)
+
+
+def _pdf_line(pdf, text, size=10, bold=False):
+    pdf.set_font("Body", style="B" if bold else "", size=size)
+    pdf.multi_cell(0, 6, text=text, align="L", new_x="LMARGIN", new_y="NEXT")
+
+
+def export_saved_programs_pdf(programs_df, last_score_year=None):
+    """Render `programs_df` -- expected to already be in the caller's chosen
+    display order (see saved.py's drag-and-drop reordering) -- as a PDF, one
+    block per program: title, institution/university (with any city name
+    called out via a highlighted chip line, same city detection as
+    ui_cards.py's on-screen highlighting -- see split_city_name_segments()),
+    cutoff/score/margin/capacity, and formula. Returns PDF bytes, ready for
+    e.g. st.download_button.
+
+    The institution/university line itself is rendered as one plain
+    multi_cell() (full RTL handled by fpdf2's text shaping) rather than
+    trying to color the city name inline within that line -- doing that
+    would mean shaping each colored/uncolored fragment as a separate run,
+    which (unlike a browser) fpdf2 has no layout engine to reconcile back
+    into one properly-joined, correctly-ordered line. The separate
+    highlighted chip line sidesteps that entirely: it's just the matched
+    city word(s) on their own, which need no join to anything else."""
+    from fpdf import FPDF
+
+    if last_score_year is None:
+        last_score_year = LAST_SCORE_YEAR
+
+    font_path = next((p for p in _PDF_FONT_CANDIDATES if Path(p).exists()), None)
+    if font_path is None:
+        raise RuntimeError(
+            "No Arabic-capable TTF font found (looked for Tahoma/Arial under C:/Windows/Fonts) -- "
+            "PDF export needs a Unicode font file to render Arabic program/institution names."
+        )
+
+    pdf = FPDF()
+    pdf.set_text_shaping(True)
+    pdf.add_font(family="Body", fname=font_path)
+    pdf.add_font(family="Body", style="B", fname=font_path)
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.add_page()
+
+    _pdf_line(pdf, "Tawjih -- My Chosen Programs", size=16, bold=True)
+    _pdf_line(pdf, f"{len(programs_df)} program(s), in your chosen order.", size=10)
+    pdf.ln(4)
+
+    for rank, (_, row) in enumerate(programs_df.iterrows(), start=1):
+        _pdf_line(pdf, f"{rank}. {row.get('program_name', '')}", size=13, bold=True)
+        _pdf_line(pdf, f"{row.get('institution', '')} -- {row.get('university', '')}", size=10)
+
+        cities = []
+        for field in (row.get("institution"), row.get("university")):
+            for seg, is_city in split_city_name_segments(field):
+                if is_city and seg not in cities:
+                    cities.append(seg)
+        if cities:
+            chip_text = " / ".join(cities)
+            pdf.set_font("Body", size=9)
+            pdf.set_fill_color(*_PDF_CITY_HIGHLIGHT_RGB)
+            pdf.cell(pdf.get_string_width(chip_text) + 4, 6, text=chip_text, fill=True, new_x="LMARGIN", new_y="NEXT")
+
+        cutoff = row.get("orientation_score")
+        score_2025 = row.get("score_2025")
+        your_score = row.get("effective_score")
+        capacity = row.get("capacity_2026")
+        cutoff_display = f"{cutoff:.1f}" if pd.notna(cutoff) else "-"
+        score_2025_display = f"{score_2025:.1f}" if pd.notna(score_2025) else "-"
+        your_score_display = f"{your_score:.1f}" if pd.notna(your_score) else "-"
+        capacity_display = "-" if pd.isna(capacity) else str(int(capacity))
+        _pdf_line(
+            pdf,
+            f"Code: {row.get('program_code', '')}  |  {last_score_year} cutoff: {cutoff_display}  |  "
+            f"{last_score_year} score: {score_2025_display}  |  Your score: {your_score_display}  |  "
+            f"Capacity: {capacity_display}",
+            size=10,
+        )
+        _pdf_line(pdf, f"Formula: {row.get('formula_clean', 'FG')}", size=10)
+        pdf.ln(4)
+
+    return bytes(pdf.output())
