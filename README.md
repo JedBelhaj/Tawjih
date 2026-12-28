@@ -32,7 +32,7 @@ Pipeline:
 ## Run it
 
 ```bash
-git clone -b clean_data https://github.com/JedBelhaj/Tawjih.git
+git clone https://github.com/JedBelhaj/Tawjih.git
 cd Tawjih
 pip install -r requirements.txt
 streamlit run streamlit_app.py
