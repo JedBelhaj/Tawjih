@@ -117,6 +117,13 @@ if LocalStorage is not None:
 # always compute a full, current results table regardless of which page is
 # showing.
 # =====================================================================
+# Streamlit drops a widget's key from session_state when a run doesn't render
+# that widget, so opening any page other than Marks would reset the track and
+# marks to their defaults. Assigning each key to itself keeps the value.
+for _k in (*_LS_SIMPLE_KEYS, *_ls_mark_keys()):
+    if _k in st.session_state:
+        st.session_state[_k] = st.session_state[_k]
+
 st.session_state.setdefault("bac_code", core.BAC_CODE)
 bac_code = st.session_state["bac_code"]
 bac_config = core.BAC_CONFIGS[bac_code]
