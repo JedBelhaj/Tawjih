@@ -165,27 +165,19 @@ BAC_CONFIGS = {
     },
 }
 
-# The user's own real bac marks — the app always boots up pre-filled with
-# these so it doesn't need to be re-entered every session. ESP (Spanish) is
-# included because this student actually sat it as their optional 3rd
-# foreign language — see OPTIONAL_LANGUAGE_SUBJECTS below.
-# TODO: 10.0/10.0 for ESP are placeholders — replace with the real main/
-# control Spanish marks.
+# Example marks the app opens with. Every subject starts at a neutral 10.0/20
+# (main and control) -- an editable placeholder, never a real student's mark.
+# ESP (Spanish) is included because it's the one optional 3rd language the
+# Marks page takes a mark for -- see OPTIONAL_LANGUAGE_SUBJECTS below.
 DEFAULT_MAIN_MARKS = {
-    "MG": 9.16, "M": 7.25, "Algo": 8.5, "SP": 3.75, "STI": 10.4, "F": 8.0, "Ang": 15.0,
-    "ESP": 13.0,
+    "MG": 10.0, "M": 10.0, "Algo": 10.0, "SP": 10.0, "STI": 10.0, "F": 10.0, "Ang": 10.0,
+    "ESP": 10.0,
 }
 
-DEFAULT_CONTROL_MARKS = {
-    "MG": 10.0, "M": 8.0, "Algo": 9.16, "SP": 3.75, "STI": 12.65, "F": 6.25, "Ang": 17.5,
-    "ESP": 13.0,
-}
+DEFAULT_CONTROL_MARKS = dict(DEFAULT_MAIN_MARKS)
 
-# Default marks per track, for the marks-entry UI. INFO uses the real student marks
-# above; the other 6 tracks have no real student behind them (this app was built
-# around one specific INFO student -- see the module docstring), so every subject
-# their own formula references defaults to a neutral 10.0/20 (main and control) --
-# a clearly-editable placeholder, not a guessed real mark.
+# Default marks per track, for the marks-entry UI: the same neutral 10.0/20
+# for every subject the track's own formula references.
 DEFAULT_MARKS_BY_TRACK = {
     "INFO": {"main": DEFAULT_MAIN_MARKS, "control": DEFAULT_CONTROL_MARKS},
 }
@@ -200,15 +192,14 @@ DEFAULT_MARKS_BY_TRACK.update({
 # Full mark set (all subject codes referenced by any program formula), used
 # to backfill formula variables the INFO track itself doesn't collect —
 # e.g. an ECO-track bonus formula referencing Arabic. Defaulted to a neutral
-# 10.0 since these don't belong to this student's actual bac track.
+# 10.0 since these don't belong to the student's own bac track.
 #
 # Deliberately excludes ALL/ESP/IT (the optional 3rd-language codes) — those
-# aren't generic "doesn't apply to this student" subjects like Arabic or
+# aren't generic "doesn't apply to this track" subjects like Arabic or
 # Economics; they're subjects a student either specifically took or didn't,
 # and giving them a free filler mark would misrepresent real eligibility.
-# ESP has a real tracked mark (DEFAULT_MAIN_MARKS/DEFAULT_CONTROL_MARKS)
-# because this student took it; programs requiring ALL or IT are excluded
-# entirely instead — see OPTIONAL_LANGUAGE_SUBJECTS / prep_data().
+# ESP has its own mark input on the Marks page; programs requiring ALL or IT
+# are excluded entirely instead — see OPTIONAL_LANGUAGE_SUBJECTS / prep_data().
 OTHER_SUBJECT_DEFAULTS = {
     "A": 10.0, "PH": 10.0, "EP": 10.0, "HG": 10.0, "SVT": 10.0,
     "SB": 10.0, "TE": 10.0, "Ec": 10.0, "Ge": 10.0, "SpSport": 10.0,
@@ -232,8 +223,7 @@ FULL_SUBJECT_DEFAULTS = {**OTHER_SUBJECT_DEFAULTS, "M": 10.0, "SP": 10.0, "STI":
 # neutral default mark to backfill.
 OPTIONAL_LANGUAGE_SUBJECTS = {"ALL", "ESP", "IT"}
 
-# Which of OPTIONAL_LANGUAGE_SUBJECTS this specific test student actually
-# sat. Programs whose formula needs a different one are excluded from the
+# Which of OPTIONAL_LANGUAGE_SUBJECTS the app currently takes a mark for. Programs whose formula needs a different one are excluded from the
 # eligible-programs table by prep_data() rather than given a fake bonus.
 STUDENT_OPTIONAL_SUBJECTS = {"ESP"}
 
@@ -399,21 +389,10 @@ for _a, _b in _GOVERNORATE_BORDERS:
 # between runs for no good reason.
 GOVERNORATE_ADJACENCY = {gov: tuple(sorted(neighbors)) for gov, neighbors in _adjacency_sets.items()}
 
-# This student's home governorate (governorate of the lycée where they sat
-# the bac) — drives the geographic bonus. Same pattern as the ESP marks
-# above: a placeholder until the real value is filled in.
-# TODO: replace with the real home governorate.
-STUDENT_GOVERNORATE = "مدنين"
-
-# This student's real, official rank from the Ministry (رتبة المجموعة,
-# a.k.a. "group"/FG rank — confirmed 2026-07-26 to be the same ranking as
-# "rank by FG", not a separate metric) among all 9906 Bac Info candidates
-# nationally. Unlike STUDENT_GOVERNORATE/ESP marks above, this isn't a
-# placeholder — it's a real confirmed value, used to anchor
-# add_rank_prediction_columns()'s rank estimate (see RANK-BASED ADMISSION
-# PREDICTION below) since cross-checking the model against it found the
-# curve's own absolute-position estimate ~2% off.
-STUDENT_KNOWN_RANK = 7407
+# Home governorate selected when the app opens (the governorate of the lycée
+# where the student sat the bac) -- drives the geographic bonus. Just a
+# starting value: each student picks their own on the Marks page.
+STUDENT_GOVERNORATE = "تونس"
 
 
 def nearest_offering_governorate(home_governorate, offering_governorates, adjacency=None):
@@ -666,7 +645,7 @@ def prep_data(app_db, formulas_df, selected_bac_code, fallback_label_ar=None, ta
     )
 
     # Drop programs whose bonus formula requires an optional 3rd-language
-    # subject this student didn't take — see OPTIONAL_LANGUAGE_SUBJECTS.
+    # subject the student didn't take — see OPTIONAL_LANGUAGE_SUBJECTS.
     filtered_db = filtered_db[
         filtered_db["formula_clean"].apply(
             lambda f: is_eligible_for_optional_subjects(f, taken_optional_subjects)

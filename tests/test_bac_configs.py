@@ -81,12 +81,9 @@ def test_sport_uses_spsport_not_sp_dash_sport():
     assert "Sp-sport" not in codes
 
 
-def test_non_info_default_marks_are_neutral_placeholders():
-    # There's no real student behind the other 6 tracks (unlike INFO) --
-    # every default should be the flat 10.0 filler, not a guessed real mark.
+def test_default_marks_are_neutral_placeholders():
+    # The app must never open with a real student's marks, on any track.
     for track in ALL_TRACKS:
-        if track == "INFO":
-            continue
         defaults = core.DEFAULT_MARKS_BY_TRACK[track]
         assert all(v == 10.0 for v in defaults["main"].values())
         assert all(v == 10.0 for v in defaults["control"].values())

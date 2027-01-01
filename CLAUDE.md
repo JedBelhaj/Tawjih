@@ -11,9 +11,9 @@ seat capacity per program. This project reproduces that logic so a student
 can explore "what programs am I actually eligible for" before the official
 results come out.
 
-The user (owner of this repo) is themselves a Bac Info (علوم الإعلامية)
-student — the app currently initializes with their real marks pre-filled so
-they can validate the tool against their own case first, then generalize it.
+The app opens with neutral example marks (10/20 everywhere), and each student
+enters their own. Never commit a real student's marks, rank or home
+governorate to this repo, in code, tests or docs.
 
 Priorities and current task breakdown live in [todo.md](todo.md) — always
 check it before starting work; it's ordered by priority.
@@ -32,10 +32,8 @@ check it before starting work; it's ordered by priority.
   matches the already-validated `BAC_CONFIG` exactly, and the image's
   control-session averaging box matches `calculate_final_mark()` exactly.
   `DEFAULT_MARKS_BY_TRACK` holds default marks per track for the marks-entry
-  UI — INFO uses the real student's marks (`DEFAULT_MAIN_MARKS`/
-  `DEFAULT_CONTROL_MARKS`); the other 6 tracks have no real student behind
-  them, so every subject defaults to a neutral 10.0/20 placeholder, editable
-  on the Marks screen. `build_eval_variables()`'s subject-code backfill
+  UI — every subject on every track defaults to a neutral 10.0/20
+  placeholder, editable on the Marks screen. `build_eval_variables()`'s subject-code backfill
   (`FULL_SUBJECT_DEFAULTS`, a superset of `OTHER_SUBJECT_DEFAULTS` that also
   covers M/SP/STI/Algo) exists because those four used to be implicitly
   guaranteed present when INFO was the only supported track; generalizing to
@@ -94,16 +92,15 @@ check it before starting work; it's ordered by priority.
 - **Optional 3rd-language subjects (`ALL`/`ESP`/`IT`)**: German/Spanish/
   Italian. Unlike the other bonus-formula subjects (Arabic, Philosophy,
   etc.), which get a neutral filler mark via `OTHER_SUBJECT_DEFAULTS` since
-  they don't apply to this student's track but everyone still gets *some*
+  they don't apply to the student's track but everyone still gets *some*
   grade in them, these are subjects a student may or may not have chosen to
-  sit at all — no neutral default makes sense. Decided 2026-07-26: this
-  student took Spanish (ESP) — real mark still a placeholder, see TODO in
-  `DEFAULT_MAIN_MARKS`/`DEFAULT_CONTROL_MARKS` — so programs needing ESP are
+  sit at all — no neutral default makes sense. Decided 2026-07-26: the
+  app takes a mark for Spanish (ESP) only, so programs needing ESP are
   scored normally, while programs needing ALL or IT are **excluded** from
   the eligible-programs table entirely (`STUDENT_OPTIONAL_SUBJECTS` /
   `is_eligible_for_optional_subjects()` / `prep_data()`), not given a fake
-  bonus. If this app is ever generalized past this one student (todo item
-  7), `STUDENT_OPTIONAL_SUBJECTS` needs to become a real user input.
+  bonus. `STUDENT_OPTIONAL_SUBJECTS` still needs to become a real user
+  input, so students can say which language they took.
 - **Orientation score / cutoff (`orientation_score`, `score_2025`)**: the
   minimum score that got someone into that program last cycle (2025). A
   program is "new" (`is_new`, 🆕 badge) only if **no bac type at all** has a
@@ -145,8 +142,8 @@ check it before starting work; it's ordered by priority.
   via the source data's `has_geographic_bonus` column — that part needed no
   extra work. Implemented 2026-07-26 in `tawjih_core.py`:
   - `GOVERNORATES` (24 governorates) / `GOVERNORATE_ADJACENCY` (border
-    graph) / `STUDENT_GOVERNORATE` (this student's home governorate — a
-    placeholder like the ESP marks; TODO: fill in the real one).
+    graph) / `STUDENT_GOVERNORATE` (the starting value of the
+    governorate selector; each student picks their own).
   - `nearest_offering_governorate()`: BFS over `GOVERNORATE_ADJACENCY` for
     the closest governorate offering a given specialization. This is a
     **known approximation** — the real rule is based on actual distance to
@@ -232,23 +229,16 @@ check it before starting work; it's ordered by priority.
     in "Match" — sigmoids approach but never hit 0/100, spreading results
     more forgivingly. `PREDICTION_BANDS` thresholds loosened slightly
     alongside this (70/30 instead of 75/35).
-  - **Validated against real ground truth (2026-07-26)**: this student's
-    actual official Ministry rank is 7407 out of 9906 Bac Info candidates
-    nationally, by FG (رتبة المجموعة — confirmed to be the same ranking as
-    "rank by FG", not a separate metric). Two checks against this:
-    summed `capacity_2026` across all 433 INFO-eligible program rows is
-    9320 (9153 restricted to rows with a real cutoff) — within ~6-8% of
-    the real 9906, validating the capacity-sum-as-population-proxy
-    approach. Plugging this student's real FG (92.79, from
-    `DEFAULT_MAIN_MARKS`/`DEFAULT_CONTROL_MARKS`) into the raw
-    (unanchored) curve gives an estimated rank of ~7571 — within ~2% of
-    the real 7407, and pinned as a regression test
-    (`test_rank_curve_estimate_stays_close_to_real_official_rank`).
+  - **Checked against a real total (2026-07-26)**: there were 9906 Bac Info
+    candidates nationally. Summed `capacity_2026` across all 433
+    INFO-eligible program rows is 9320 (9153 restricted to rows with a real
+    cutoff) — within ~6-8% of that total, which supports using summed
+    capacity as a stand-in for the applicant pool. The raw curve was also
+    compared once with a real official rank and came out ~2% off.
   - **Known rank, used directly**: since the curve has that ~2%
     absolute-position error, `add_rank_prediction_columns()` accepts
-    `known_rank` — when a student has a real official rank (this one
-    does: `STUDENT_KNOWN_RANK = 7407`, a real confirmed value, not a
-    placeholder like `STUDENT_GOVERNORATE`), it's used directly as
+    `known_rank` — when a student enters their official rank (رتبة
+    المجموعة, the ranking by FG), it's used directly as
     `estimated_rank` for *every* program, with no per-program adjustment.
     An earlier version tried to guess how much each program's own bonus
     formula would shift the student's rank (via the curve's local
@@ -260,7 +250,7 @@ check it before starting work; it's ordered by priority.
     (`rank_needed`), and check whether the student's rank is small enough
     to still have a seat by the time the walk reaches a given program.
     Wired into `app_pages/marks.py` as an optional "Official Rank" toggle,
-    on by default for this student.
+    off by default.
 - **Reach / Match / Safety**: framing used both in the Browse screen's
   admission-chance filter and in the rule-based recommender
   (`app_pages/recommend.py`, todo item 7) — students get 10 official
@@ -463,9 +453,9 @@ Pytest suite over `tawjih_core.py`, run with `pytest` from the project root
   with a plain score-vs-cutoff comparison for the same program; the
   known-rank direct-use math; `compute_prediction_score()`'s blending
   (boundary at 50, never hits hard 0/100, a good score margin can offset
-  a bad rank cushion, monotonic in both inputs); and a regression pin
-  checking the raw curve estimate stays within 20% of this student's real
-  official rank.
+  a bad rank cushion, monotonic in both inputs); and a check on
+  the real program data that a better score never gets a worse estimated
+  rank.
 - `test_new_program_estimation.py`: `estimate_new_program_cutoffs()`'s
   comparator blending (institution-only, specialization-only, both, and
   the track-median fallback with zero comparators), and that

@@ -86,7 +86,7 @@ st.caption(
 )
 use_known_rank = st.toggle("I have my official FG/group rank", key="use_known_rank")
 if use_known_rank:
-    st.number_input("Official FG/group rank", min_value=1, step=1, key="known_rank_input")
+    st.number_input("Official FG/group rank", min_value=1, step=1, value=None, key="known_rank_input")
 
 with st.container(border=True):
     st.metric(label="Your global formula score (FG)", value=f"{st.session_state['FG']:.2f} / 20", border=False)
