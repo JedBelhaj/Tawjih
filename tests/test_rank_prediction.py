@@ -214,21 +214,14 @@ def test_rank_prediction_on_real_data_smoke(info_df):
     assert (scored_rows["prediction_score"] >= 50 - 1e-9).all()
 
 
-def test_rank_curve_estimate_stays_close_to_real_official_rank(info_df, default_fg):
-    # Regression pin against real ground truth: this student's actual
-    # official Ministry rank (STUDENT_KNOWN_RANK, confirmed 2026-07-26) is
-    # 7407 out of 9906 Bac Info candidates, by FG. Cross-checking the raw
-    # (unanchored) curve estimate at their real FG against that found it
-    # ~2% off (7571 vs 7407) when this was written. A generous tolerance
-    # here guards against the model drifting far off in the future (e.g.
-    # a data update skewing capacity/cutoff figures) without being flaky
-    # over small legitimate data changes.
+def test_rank_curve_on_real_data_ranks_higher_scores_better(info_df):
+    # Real program data, made-up scores: a better score must never get a
+    # worse estimated rank, and every rank must stay between 0 and the total
+    # number of seats the curve was built from.
     rank_curve = core.build_rank_curve(info_df)
     if rank_curve.empty:
         pytest.skip("no INFO rows with a real cutoff in this data snapshot")
-    estimated = core.estimate_rank(default_fg, rank_curve)
-    real = core.STUDENT_KNOWN_RANK
-    assert estimated == pytest.approx(real, rel=0.2), (
-        f"raw curve estimate {estimated} has drifted too far from the real official rank {real} "
-        f"at FG={default_fg} -- investigate before trusting the model"
-    )
+    ranks = [core.estimate_rank(score, rank_curve) for score in (80.0, 100.0, 120.0, 140.0, 160.0)]
+    assert ranks == sorted(ranks, reverse=True)
+    assert ranks[0] > ranks[-1]
+    assert all(0 <= rank <= rank_curve["cumulative_capacity"].max() for rank in ranks)

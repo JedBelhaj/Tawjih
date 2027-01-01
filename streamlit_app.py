@@ -129,10 +129,9 @@ bac_code = st.session_state["bac_code"]
 bac_config = core.BAC_CONFIGS[bac_code]
 track_defaults = core.DEFAULT_MARKS_BY_TRACK[bac_code]
 
-st.session_state.setdefault("sat_control_session", True)
+st.session_state.setdefault("sat_control_session", False)
 st.session_state.setdefault("student_governorate", core.STUDENT_GOVERNORATE)
-st.session_state.setdefault("use_known_rank", True)
-st.session_state.setdefault("known_rank_input", core.STUDENT_KNOWN_RANK)
+st.session_state.setdefault("use_known_rank", False)
 st.session_state.setdefault("saved_programs", [])
 
 # Marks are track-scoped (f"{bac_code}_{code}_main"/"_ctrl") so switching
@@ -168,7 +167,7 @@ for code in sorted(core.STUDENT_OPTIONAL_SUBJECTS):
 
 FG = core.compute_fg(calculated_marks, bac_config["terms"])
 eval_variables = core.build_eval_variables(calculated_marks, FG)
-known_rank = st.session_state["known_rank_input"] if st.session_state["use_known_rank"] else None
+known_rank = st.session_state.get("known_rank_input") if st.session_state["use_known_rank"] else None
 
 results_df = core.prep_data(
     app_db_raw, formulas_raw, bac_code, bac_config["label_ar"],
